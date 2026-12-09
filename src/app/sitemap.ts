@@ -55,7 +55,7 @@ const routeRevisionDates: Readonly<Record<string, string>> = {
   "/developers/auth-webhooks": "2026-10-07",
   "/developers/protocols": "2026-10-08",
   "/developers/verify": "2026-10-08",
-  "/faq": "2026-10-09",
+  "/faq": "2026-12-09",
   "/about": "2026-10-09",
   "/merchants": "2026-10-09",
   "/merchant-gateway-for-agent-native-commerce": "2026-10-09",
