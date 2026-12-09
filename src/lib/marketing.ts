@@ -293,7 +293,7 @@ export const faqItems = [
   {
     question: "Which agent commerce protocols does Pivota support?",
     answer:
-      "As of 8 October 2026: MCP (Model Context Protocol) has four public read-only research tools at mcp.pivota.cc/mcp, plus a keyed endpoint with scoped capabilities. UCP (Universal Commerce Protocol) has a live seller door for discovery and catalog search; checkout through it is limited. ACP (Agentic Commerce Protocol) and AP2 (Agent Payments Protocol) workflows are internal beta, not self-serve. Visa Intelligent Commerce, Visa Trusted Agent Protocol and Mastercard Agent Pay are not supported. Pivota does not author any of these standards.",
+      "MCP (Model Context Protocol) has four public read-only research tools at mcp.pivota.cc/mcp, plus a keyed endpoint with scoped capabilities. UCP (Universal Commerce Protocol) has a live seller door for discovery and catalog search; checkout through it is limited. ACP (Agentic Commerce Protocol) and AP2 (Agent Payments Protocol) workflows are internal beta, not self-serve. Pivota supports Visa Intelligent Commerce (VIC) and Mastercard Agent Pay. Pivota has completed its first real agent-initiated transaction using VIC. Integration is now open for merchants and agent platforms. To get started, contact contact@pivota.cc. Visa Trusted Agent Protocol is not supported. Pivota does not author any of these standards.",
   },
   {
     question: "What happens after the first successful call?",
