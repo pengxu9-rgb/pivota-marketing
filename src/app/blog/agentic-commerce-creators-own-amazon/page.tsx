@@ -115,8 +115,7 @@ export default function CreatorsOwnAmazonPost() {
             The merchant handles fulfillment and returns.
           </p>
           <p>
-            Explore <Link href={routePaths.creatorAgents}>creator agents</Link>, the{" "}
-            <Link href={routePaths.merchantGateway}>Pivota platform</Link> and{" "}
+            Explore the <Link href={routePaths.merchantGateway}>Pivota platform</Link> and{" "}
             <Link href={routePaths.merchantNativeCheckout}>merchant-native checkout</Link>.
           </p>
         </div>

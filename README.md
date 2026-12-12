@@ -35,14 +35,9 @@ The easiest way to deploy your Next.js app is to use the [Vercel Platform](https
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
 
-## Environment variables
-
-- `CREATOR_AGENT_BASE_URL` (optional): base URL for Creator Agent demo links (defaults to `https://creator.pivota.cc`).
-- `NEXT_PUBLIC_CREATOR_AGENT_BASE_URL` (optional): same, but safe for client-side usage if needed later.
-
 ## Brand System
 
-This app uses Pivota Brand Kit v2.0 from `public/pivota-brand/`. Brand tokens live in `public/pivota-brand/pivota-brand.css`; logo and favicon files are in `public/pivota-brand/svg/` and `public/pivota-brand/icons/`.
+The portal uses Pivota Brand Kit v2.0 in `public/pivota-brand/`. The header and footer use the ink wordmark. The media kit serves the original 2048 px ink and white PNGs from `public/pivota-brand/wordmarks/`. Product logos for light and dark backgrounds live in `public/merchpaz/` and `public/agenpaz/`.
 
 ## IndexNow
 

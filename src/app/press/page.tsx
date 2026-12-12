@@ -131,14 +131,86 @@ function Story({ item, featured }: { item: PressAnnouncement; featured: boolean 
   );
 }
 
-const mediaFiles = [
-  { name: "Pivota logo", file: "/press/pivota-logo.png", detail: "PNG · 1280 × 320" },
-  { name: "Pivota app icon", file: "/pivota-brand/icons/icon-gradient-1024.png", preview: "/pivota-brand/icons/icon-gradient-128.png", detail: "PNG · 1024 × 1024" },
-  { name: "Pivota mark", file: "/pivota-brand/icons/mark-ink-1024.png", detail: "PNG · 1024 × 1024" },
-  { name: "Company artwork", file: defaultOgImage, detail: "PNG · 1200 × 630" },
-  { name: "AgenPaz logo", file: "/agenpaz/agenpaz-lockup-light.svg", detail: "SVG · Light backgrounds" },
-  { name: "AgenPaz logo", file: "/agenpaz/agenpaz-lockup-dark.svg", detail: "SVG · Dark backgrounds", dark: true },
-];
+function BrandAssets() {
+  const logos = [
+    {
+      name: "Pivota wordmark",
+      detail: "PNG · 2048 × 655",
+      light: "/pivota-brand/wordmarks/wordmark-ink-2048.png",
+      dark: "/pivota-brand/wordmarks/wordmark-white-2048.png",
+    },
+    {
+      name: "MerchPaz logo",
+      detail: "SVG",
+      light: "/merchpaz/merchpaz-lockup-light.svg",
+      dark: "/merchpaz/merchpaz-lockup-dark.svg",
+    },
+    {
+      name: "AgenPaz logo",
+      detail: "SVG",
+      light: "/agenpaz/agenpaz-lockup-light.svg",
+      dark: "/agenpaz/agenpaz-lockup-dark.svg",
+    },
+  ];
+  const artwork = [
+    { name: "App icon", file: "/pivota-brand/icons/icon-gradient-1024.png", preview: "/pivota-brand/icons/icon-gradient-128.png", size: "1024 × 1024" },
+    { name: "Pivota mark", file: "/pivota-brand/icons/mark-white-1024.png", size: "1024 × 1024", dark: true },
+    { name: "Company artwork", file: defaultOgImage, size: "1200 × 630" },
+  ];
+
+  return (
+    <div>
+      <h3 className="text-2xl font-semibold tracking-tight">Brand assets</h3>
+      <ul className="mt-2 divide-y divide-black/10">
+        {logos.map((logo) => (
+          <li key={logo.name} className="grid grid-cols-2 items-center gap-3 py-4 sm:grid-cols-[1.15fr_1fr_1fr]">
+            <div className="col-span-2 flex flex-wrap items-baseline justify-between gap-x-2 sm:col-span-1 sm:block">
+              <p className="font-medium">{logo.name}</p>
+              <p className="text-[13px] text-zinc-600 sm:mt-1">{logo.detail}</p>
+            </div>
+            {(["light", "dark"] as const).map((theme) => (
+              <a
+                key={theme}
+                download
+                href={logo[theme]}
+                aria-label={`Download ${logo.name} for ${theme} backgrounds`}
+                className="group text-[13px] font-medium text-zinc-600 hover:text-primary"
+              >
+                <span className={`grid h-16 place-items-center rounded-lg px-3 group-hover:ring-1 group-hover:ring-primary ${theme === "dark" ? "bg-[#211f37]" : "bg-white"}`}>
+                  <Image unoptimized src={logo[theme]} width={140} height={44} alt="" className="h-11 w-full object-contain" />
+                </span>
+                <span className="mt-1.5 flex items-center justify-between">
+                  On {theme} <Download size={15} aria-hidden />
+                </span>
+              </a>
+            ))}
+          </li>
+        ))}
+      </ul>
+      <ul className="grid grid-cols-2 gap-3 border-t border-black/10 pt-5 sm:grid-cols-3">
+        {artwork.map(({ name, file, preview, size, dark }) => (
+          <li key={file} className="last:col-span-2 sm:last:col-span-1">
+            <a
+              download
+              href={file}
+              className={`group text-sm font-medium hover:text-primary ${file === defaultOgImage ? "grid grid-cols-2 items-center gap-3 sm:block" : "block"}`}
+            >
+              <span className={`grid h-20 place-items-center rounded-lg px-2 group-hover:ring-1 group-hover:ring-primary ${dark ? "bg-[#211f37]" : "bg-white"}`}>
+                <Image unoptimized src={preview ?? file} width={128} height={64} alt="" className="h-16 w-full object-contain" />
+              </span>
+              <span className="mt-2 block">
+                <span className="flex items-center justify-between gap-1">
+                  <span className="sr-only">Download </span>{name} <Download size={15} className="shrink-0" aria-hidden />
+                </span>
+                <span className="mt-1 block text-xs font-normal text-zinc-600">PNG · {size}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 export default function PressPage() {
   return (
@@ -189,25 +261,7 @@ export default function PressPage() {
                   ))}
                 </dl>
               </div>
-              <div>
-                <h3 className="text-2xl font-semibold tracking-tight">Brand assets</h3>
-                <ul className="mt-4 divide-y divide-black/10">
-                  {mediaFiles.map(({ name, file, preview, detail, dark }) => (
-                    <li key={file}>
-                      <a download href={file} className="flex items-center gap-4 py-3 hover:text-primary">
-                        <span className={`grid h-16 w-20 shrink-0 place-items-center rounded-lg px-1.5 sm:h-20 sm:w-28 ${dark ? "bg-[#211f37]" : "bg-white"}`}>
-                          <Image unoptimized src={preview ?? file} width={96} height={60} alt="" className="h-12 w-full object-contain sm:h-14" />
-                        </span>
-                        <span className="flex-1 font-medium">
-                          {name}<span className="mt-1 block text-[13px] font-normal text-zinc-600">{detail}</span>
-                        </span>
-                        <span className="sr-only">Download</span>
-                        <Download size={19} aria-hidden />
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              <BrandAssets />
             </div>
             <div className="mt-12 grid gap-8 border-t border-black/10 pt-8 md:grid-cols-2 lg:gap-20">
               <div className="space-y-2 text-sm leading-6 text-zinc-600">

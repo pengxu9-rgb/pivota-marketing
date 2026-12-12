@@ -1,4 +1,5 @@
 import Link from "next/link";
+import PivotaWordmark from "@/components/PivotaWordmark";
 import { footerColumns, routePaths, valueProposition } from "@/lib/marketing";
 
 export default function Footer() {
@@ -7,9 +8,8 @@ export default function Footer() {
       <div className="portal-width">
         <div className="grid grid-cols-2 gap-x-5 gap-y-10 py-14 lg:grid-cols-[1.5fr_1fr_1fr_0.85fr]">
           <div className="col-span-2 lg:col-span-1">
-            <Link href="/" className="pv-lockup" aria-label="Pivota home">
-              <span className="pv-logo pv-logo--gradient pv-logo--md" aria-hidden />
-              <span className="pv-wordmark">Pivota</span>
+            <Link href="/" className="-ml-1.5 inline-flex shrink-0" aria-label="Pivota home">
+              <PivotaWordmark />
             </Link>
             <p className="mb-5 mt-4 max-w-[15rem] text-base text-zinc-900">{valueProposition}</p>
             <a href="mailto:contact@pivota.cc" className="hover:underline">

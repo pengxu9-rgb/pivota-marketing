@@ -34,8 +34,6 @@ export const routePaths = {
   howPivotaWorks: "/how-pivota-works",
   merchantNativeCheckout: "/merchant-native-checkout",
   merchants: "/merchants",
-  shoppingAgent: "/shopping-agent",
-  creatorAgents: "/creator-agents",
   developers: "/developers",
   developersFirstCall: "/developers/first-call",
   developersRequestTypes: "/developers/request-types",

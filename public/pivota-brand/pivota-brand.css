@@ -8,7 +8,7 @@
      <span class="pv-logo pv-logo--gradient pv-logo--lg" aria-label="Pivota"></span>
    ───────────────────────────────────────────────────────────────────── */
 
-/* The portal supplies Inter and Fredoka through next/font. */
+/* The portal loads Inter through next/font and uses the exported PNG wordmark. */
 
 :root {
   /* ─── Brand · Purple (PRIMARY) ─────────────────────────────────── */

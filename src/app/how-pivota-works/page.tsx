@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { ArrowRight, Network, Store } from "lucide-react";
-import { AgenPazLogo } from "@/components/AgenPazLogo";
+import { ArrowRight, Store } from "lucide-react";
+import { ProductLogo } from "@/components/ProductLogo";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import JsonLd from "@/components/JsonLd";
@@ -35,14 +35,14 @@ const serviceJsonLd = buildServiceJsonLd({
 
 const roles = [
   {
-    label: <><Network className="size-5" aria-hidden /> MerchPaz</>,
+    label: <ProductLogo product="MerchPaz" height={28} />,
     title: "Which store has the right pair?",
     body: "MerchPaz connects each size and color to the stores that carry it. The agent can compare offers for that exact pair, including prices, promotions, and stock. On qualifying purchases, MerchPaz credits the referring agent platform with a cost-per-sale (CPS) commission.",
     link: "Explore more shopping examples",
     href: routePaths.useCases,
   },
   {
-    label: <AgenPazLogo height={28} />,
+    label: <ProductLogo product="AgenPaz" height={28} />,
     title: "How much can the store charge?",
     body: "The buyer approves one order at one store, including a maximum charge for the item, tax, and shipping. AgenPaz then automates checkout through a payment partner. Here the buyer approves up to $28 and the store charges $26.50.",
     link: "See supported cards and wallets",

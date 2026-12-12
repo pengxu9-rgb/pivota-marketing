@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { Check, CheckCircle2, ChevronRight, Sparkles } from "lucide-react";
-import { AgenPazMark } from "@/components/AgenPazLogo";
+import { ProductMark } from "@/components/ProductLogo";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import runner from "@/assets/runner.webp";
 
@@ -84,7 +84,7 @@ export default function ShoppingExample() {
             </p>
             <div className="mr-auto mt-4 w-[95%] rounded-2xl rounded-tl-sm bg-white p-5 shadow-[var(--pv-shadow-pop)]">
               <div className="mb-3 flex items-center gap-2 text-sm font-medium text-[var(--pv-primary)]">
-                <Sparkles className="size-4" aria-hidden /> Shopping agent
+                <Sparkles className="size-4" aria-hidden /> AI assistant
               </div>
               {id === "find" && (
                 <>
@@ -110,7 +110,10 @@ export default function ShoppingExample() {
                   <div className="flex justify-between pl-6">
                     City Sport <span>$26</span>
                   </div>
-                  <p className="mt-4 text-sm text-zinc-600">Both stores have size 9 in stock.</p>
+                  <p className="mt-4 flex items-start gap-2 text-sm leading-6 text-zinc-600">
+                    <ProductMark product="MerchPaz" />
+                    MerchPaz found size 9 in stock at both stores.
+                  </p>
                 </>
               )}
               {id === "approval" && (
@@ -120,7 +123,7 @@ export default function ShoppingExample() {
                     Stride Supply <strong>$22</strong>
                   </div>
                   <p className="flex items-start gap-2 text-sm leading-6 text-zinc-600">
-                    <AgenPazMark />
+                    <ProductMark product="AgenPaz" />
                     Review your delivery address and approve up to $28, including tax and shipping, in
                     AgenPaz.
                   </p>

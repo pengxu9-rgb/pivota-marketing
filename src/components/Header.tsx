@@ -2,9 +2,10 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
+import PivotaWordmark from "@/components/PivotaWordmark";
 import { usePathname } from "next/navigation";
-import { ArrowRight, ChevronDown, Layers, Menu, Network, X } from "lucide-react";
-import { AgenPazMark } from "@/components/AgenPazLogo";
+import { ArrowRight, ChevronDown, Layers, Menu, X } from "lucide-react";
+import { ProductMark } from "@/components/ProductLogo";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -48,8 +49,8 @@ function isAiReadinessAdTraffic(search: string) {
 }
 
 const productNavItems = [
-  { label: "MerchPaz", icon: <Network aria-hidden className="size-5 text-[var(--pv-primary)]" />, href: "/#merchpaz" },
-  { label: "AgenPaz", icon: <AgenPazMark />, href: "/#agenpaz" },
+  { label: "MerchPaz", icon: <ProductMark product="MerchPaz" />, href: "/#merchpaz" },
+  { label: "AgenPaz", icon: <ProductMark product="AgenPaz" />, href: "/#agenpaz" },
   { label: "Platform overview", icon: <Layers aria-hidden className="size-5" />, href: routePaths.merchantGateway },
 ] as const;
 
@@ -189,9 +190,8 @@ const Header = () => {
         aria-label="Main"
         className={`portal-width flex items-center justify-between text-[15px] font-medium tracking-[-0.02em] text-zinc-800 ${isAiReadinessPage ? "h-12" : "h-16 lg:h-20"}`}
       >
-        <Link href="/" className="pv-lockup" aria-label="Pivota home" onClick={() => setIsOpen(false)}>
-          <span className="pv-logo pv-logo--gradient pv-logo--md" aria-hidden />
-          <span className="pv-wordmark">Pivota</span>
+        <Link href="/" className="-ml-1.5 inline-flex shrink-0" aria-label="Pivota home" onClick={() => setIsOpen(false)}>
+          <PivotaWordmark />
         </Link>
 
         <div className="hidden items-center gap-7 lg:flex xl:gap-9">

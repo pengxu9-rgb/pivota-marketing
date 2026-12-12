@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fredoka, Geist, Geist_Mono, Inter } from "next/font/google";
+import { Geist, Geist_Mono, Inter } from "next/font/google";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 import JsonLd from "@/components/JsonLd";
 import {
@@ -17,7 +17,6 @@ import "../../public/pivota-brand/pivota-brand.css";
 import "./globals.css";
 
 const brandSans = Inter({ variable: "--font-inter", subsets: ["latin"] });
-const wordmark = Fredoka({ variable: "--font-fredoka", weight: "600", subsets: ["latin"] });
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -83,7 +82,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${brandSans.variable} ${wordmark.variable}`}>
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${brandSans.variable}`}>
       <head>
         <link rel="icon" type="image/svg+xml" href="/pivota-brand/svg/favicon.svg" />
         <link rel="icon" type="image/png" sizes="32x32" href="/pivota-brand/icons/favicon-32.png" />

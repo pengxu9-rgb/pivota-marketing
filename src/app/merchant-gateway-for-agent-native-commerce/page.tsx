@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { ArrowRight, Network } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import ComparisonTable from "@/components/ComparisonTable";
-import { AgenPazLogo } from "@/components/AgenPazLogo";
+import { ProductLogo } from "@/components/ProductLogo";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import JsonLd from "@/components/JsonLd";
@@ -34,7 +34,7 @@ const serviceJsonLd = buildServiceJsonLd({
 
 const products = [
   {
-    label: <><Network aria-hidden /> MerchPaz</>,
+    label: <ProductLogo product="MerchPaz" />,
     heading: "Choose an offer for the exact item.",
     details: [
       "MerchPaz connects products, variants and merchant offers in a commerce graph. Its decision layer lets your agent compare current prices, stock and promotions across stores.",
@@ -44,7 +44,7 @@ const products = [
     path: routePaths.developersVerify,
   },
   {
-    label: <AgenPazLogo />,
+    label: <ProductLogo product="AgenPaz" />,
     heading: "Place the order the buyer approved.",
     details: [
       "The buyer confirms the store, items, quantity, delivery details and maximum charge. At participating stores, AgenPaz then places the order through a payment partner and reports its status.",
@@ -114,8 +114,7 @@ export default function MerchantGatewayCategoryPage() {
           <div className="flex flex-wrap gap-x-8 gap-y-4 font-medium text-primary">
             <Link href={routePaths.pivotaVsShopify} className="hover:underline">Pivota and Shopify</Link>
             <Link href={routePaths.howPivotaWorks} className="hover:underline">How it works</Link>
-            <Link href={routePaths.shoppingAgent} className="hover:underline">Shopping agents</Link>
-            <Link href={routePaths.creatorAgents} className="hover:underline">Creator agents</Link>
+            <Link href={routePaths.useCases} className="hover:underline">Use cases</Link>
           </div>
         </section>
       </main>

@@ -320,10 +320,6 @@
   margin-inline: auto;
 }
 
-.portal-width .pv-wordmark {
-  font-size: 1.75rem;
-}
-
 .portal-header :focus-visible,
 .portal-width :focus-visible {
   outline: 2px solid var(--pv-primary);

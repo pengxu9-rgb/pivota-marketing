@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Network, Plus, Store } from "lucide-react";
+import { ArrowRight, Plus, Store } from "lucide-react";
 import globe from "@/assets/shoppable-web.webp";
 import ContactSection from "@/components/ContactSection";
-import { AgenPazLogo } from "@/components/AgenPazLogo";
+import { ProductLogo } from "@/components/ProductLogo";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import JsonLd from "@/components/JsonLd";
@@ -85,9 +85,7 @@ export default async function Home({ searchParams }: { searchParams?: Promise<Se
 
         <div className="portal-width grid gap-14 py-16 md:grid-cols-2 md:gap-10 lg:gap-20 lg:py-24">
           <section id="merchpaz" className={styles.product}>
-            <h2>
-              <Network aria-hidden /> MerchPaz
-            </h2>
+            <h2><ProductLogo product="MerchPaz" /></h2>
             <h3 className={styles.subheading}>Recommend the right offer. Earn on the sale.</h3>
             <p>
               MerchPaz is Pivota’s commerce graph and decision layer. It connects products, variants, and
@@ -104,7 +102,7 @@ export default async function Home({ searchParams }: { searchParams?: Promise<Se
           </section>
 
           <section id="agenpaz" className={styles.product}>
-            <h2><AgenPazLogo /></h2>
+            <h2><ProductLogo product="AgenPaz" /></h2>
             <h3 className={styles.subheading}>The buyer approves. AgenPaz checks out.</h3>
             <p>
               The buyer reviews the store, items, shipping details, and spending limit. Once they approve,
