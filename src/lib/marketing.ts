@@ -160,7 +160,7 @@ export const merchantFaqItems = [
 export const developerFaqItems = [
   {
     question: "How do I integrate MerchPaz and AgenPaz?",
-    answer: "Sign up in the self-service developer portal, create a test API key and use the REST API to list the merchants you can access. Test a quote and checkout in the sandbox. Pivota enables live purchases separately for each partner.",
+    answer: "Create an API key in the developer portal and call search_catalog to check your connection. To simulate an AgenPaz purchase, request a separate sandbox key and register your buyer token issuer with Pivota. Pivota enables live purchases separately for each partner.",
   },
   {
     question: "Which protocols can I use?",

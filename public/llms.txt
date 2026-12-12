@@ -4,7 +4,7 @@
 
 - [MerchPaz](https://pivota.cc/#merchpaz) is Pivota’s commerce graph and decision layer. Agents can compare variants, stock, prices, and promotions. Agent platforms earn direct cost-per-sale (CPS) commissions on eligible attributed sales.
 - [AgenPaz](https://pivota.cc/#agenpaz) automates checkout through a payment partner after the buyer approves the merchant, items, shipping details, and maximum charge. Only the buyer can approve the purchase. Read the order status before reporting success.
-- [Self-service developer signup](https://developer.pivota.cc/signup) starts setup for both products. Test purchases in the sandbox. Live purchases require partner activation and an eligible merchant. The AgenPaz pilot is invitation-only.
+- [Self-service developer signup](https://developer.pivota.cc/signup) provides a production API key for catalog search. Request separate sandbox credentials from Pivota for simulated purchases. Live purchases require partner activation and an eligible merchant. The AgenPaz pilot is invitation-only.
 
 For complete route discovery, see [sitemap.xml](https://pivota.cc/sitemap.xml).
 
@@ -12,7 +12,7 @@ For complete route discovery, see [sitemap.xml](https://pivota.cc/sitemap.xml).
 
 - [Homepage](https://pivota.cc/): How Pivota connects AI agents to online stores, from product discovery through checkout.
 - [Product / category page](https://pivota.cc/merchant-gateway-for-agent-native-commerce): How MerchPaz compares merchant offers and attributes eligible sales, and how AgenPaz automates buyer-approved orders.
-- [Agent integration](https://pivota.cc/agent-integration): REST, MCP, authentication, webhooks, and execution flows for agent builders; the pivota-agent PyPI package is not maintained, so use REST.
+- [Agent integration](https://pivota.cc/agent-integration) covers MCP, REST, authentication, webhooks and checkout. The pivota-agent PyPI package is unmaintained.
 - [Merchant onboarding](https://pivota.cc/merchant-onboarding): Practical onboarding paths for merchants connecting agent demand to existing systems.
 - [AI readiness](https://pivota.cc/ai-readiness): Readiness check for catalog, offer, checkout, payment, and write-back blockers.
 - [How Pivota works](https://pivota.cc/how-pivota-works): An example shopping journey from product search and comparison to approval and order confirmation.
@@ -24,7 +24,8 @@ For complete route discovery, see [sitemap.xml](https://pivota.cc/sitemap.xml).
 
 - [Verify Pivota](https://pivota.cc/developers/verify): A three-lane verification path covering commerce index, decision layer and checkout routing, with the expected result for each call. The four public read-only tools at https://mcp.pivota.cc/mcp — search_catalog, get_product, get_alternatives and get_intel — require no credentials. Lane 2 also includes recommend_products, which requires an API key on the authenticated native endpoint at https://commerce.mcp.pivota.cc/mcp and is absent from the UCP dialect. Checkout routing requires scoped access, buyer identity and merchant readiness; a ready session or payment link is not proof of payment.
 - [Developer overview](https://pivota.cc/agent-integration): Developer entry point for Pivota's agent integration surface.
-- [First call](https://pivota.cc/developers/first-call): First authenticated API call and first order path.
+- [First call](https://pivota.cc/developers/first-call) uses search_catalog at https://commerce.mcp.pivota.cc/mcp with X-Agent-API-Key for a read-only account check.
+- [Simulated checkout](https://pivota.cc/developers/first-call#sandbox) uses https://sandbox.mcp.pivota.cc/mcp with a separate ak_test_ key in X-Agent-API-Key. Check tools/list and result._meta.sandbox, then use search_catalog, get_product, start_purchase and get_order. Buyer calls require X-Agent-User-JWT from a registered issuer. Forward next_action.action_url unchanged and poll get_order until a terminal status. Only completed confirms success. The sandbox sends no webhooks.
 - [Request types](https://pivota.cc/developers/request-types): Search, recommendation, cart, checkout, order, status, event, webhook, and payment-aware request families.
 - [Authentication and webhooks](https://pivota.cc/developers/auth-webhooks): API keys, webhook signature verification, webhook delivery, and lifecycle signals.
 - [Protocols](https://pivota.cc/developers/protocols): Current protocol support status (see below).

@@ -132,9 +132,9 @@ export default async function Home({ searchParams }: { searchParams?: Promise<Se
             <div>
               <h2 className={styles.heading}>Start in one click.</h2>
               <p className="mt-5 max-w-lg leading-7 text-white/80">
-                Connect MerchPaz and AgenPaz through one self-service portal. Get an API key and test the
-                full shopping flow in the sandbox. Pivota enables live purchases for each partner
-                separately.
+                Get an API key in the self-service portal and start searching with MerchPaz.
+                Request separate sandbox access to test AgenPaz checkout.
+                Pivota enables live purchases for each partner.
               </p>
             </div>
             <div className="flex flex-col items-start gap-5 md:justify-self-center">

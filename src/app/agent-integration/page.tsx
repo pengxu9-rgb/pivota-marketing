@@ -3,14 +3,13 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import JsonLd from "@/components/JsonLd";
+import McpExample from "@/components/McpExample";
+import { portalSearch } from "@/lib/first-call.mjs";
 import {
   buildMarketingMetadata, developerSignupPath, developerLoginPath, routePaths,
 } from "@/lib/marketing";
 import { buildBreadcrumbJsonLd, buildSoftwareApplicationJsonLd } from "@/lib/schema";
 import styles from "../home.module.css";
-
-const publicQuickstartSnippet = `curl https://api.pivota.cc/agent/v1/merchants \\
-  -H "X-API-Key: YOUR_API_KEY"`;
 
 const requestSnippet = `curl -X POST "https://api.pivota.cc/agent/v1/checkout/intents" \\
   -H "Content-Type: application/json" \\
@@ -34,8 +33,8 @@ Confirm the order and payment through order reads or
 webhooks before reporting success.
 Without quote_id the call returns 400 QUOTE_REQUIRED_BEFORE_PURCHASE.
 
-API checked 7 November 2026. Example IDs are placeholders.
-Run only with a coordinated sandbox merchant and test credentials.`;
+Production REST example. IDs are placeholders.
+For simulated purchases, use the separate MCP sandbox.`;
 
 export const metadata = buildMarketingMetadata({
   title: "Integrate MerchPaz and AgenPaz | Pivota for developers",
@@ -107,25 +106,15 @@ export default function AgentIntegrationPage() {
             <h1 className="portal-title">Add shopping and checkout to <span className="text-primary">your AI agent.</span></h1>
             <p className="mt-6 max-w-xl text-lg leading-8 text-zinc-600">
               Compare merchant offers with MerchPaz and automate buyer-approved purchases
-              with AgenPaz. Get a test API key through the self-service developer portal.
+              with AgenPaz. Create a key in the developer portal and set
+              <code> PIVOTA_API_KEY</code> to try a read-only catalog search.
             </p>
             <div className={styles.actions}>
               <a href={developerSignupPath} className={styles.primary}>Start building <ArrowRight aria-hidden /></a>
               <Link href={routePaths.developersFirstCall}>First API call</Link>
             </div>
           </div>
-          <section className="min-w-0 rounded-2xl bg-[#211f37] p-6 text-white sm:p-9">
-            <p className="mb-6 font-mono text-sm text-[#c8c2ff]">GET /agent/v1/merchants</p>
-            <h2 className="text-3xl font-medium tracking-[-0.04em]">Check your merchant access</h2>
-            <pre className="my-6 overflow-x-auto border-y border-white/15 py-6 text-sm leading-7"><code>{publicQuickstartSnippet}</code></pre>
-            <p className="leading-7 text-white/80">
-              Choose a confirmed sandbox merchant from the response. Use test credentials
-              until Pivota activates live purchases for your integration.
-            </p>
-            <a href="https://api.pivota.cc/agent/docs/openapi.json" className="mt-6 inline-flex items-center gap-2 font-medium hover:underline">
-              OpenAPI specification <ArrowUpRight size={16} aria-hidden />
-            </a>
-          </section>
+          <McpExample name="search_catalog" command={portalSearch} />
         </section>
 
         <section className="grid gap-10 border-y border-border py-14 lg:grid-cols-[1fr_1.45fr] lg:gap-20 lg:py-20">
@@ -150,7 +139,7 @@ export default function AgentIntegrationPage() {
 
         <section className="grid gap-10 py-14 lg:grid-cols-[1fr_1.25fr] lg:gap-20 lg:py-20">
           <div className="space-y-6 leading-7 text-zinc-600">
-            <p className="font-semibold text-primary">REST API example</p>
+            <p className="font-semibold text-primary">Production REST example</p>
             <h2 className="portal-heading text-foreground">Create a hosted checkout link</h2>
             <p>
               First request a quote using <code>POST /agent/v1/quotes/preview</code>.
@@ -162,12 +151,17 @@ export default function AgentIntegrationPage() {
               associate the order with a signed-in user. Checkout via MCP or UCP requires a verified buyer.
             </p>
             <p>
-              Use REST for production. The unmaintained <code>pivota-agent</code> package on PyPI
-              points to a retired host. There is no supported Python SDK today.
+              For a simulated purchase, request separate sandbox credentials from Pivota.
+              The unmaintained <code>pivota-agent</code> package on PyPI points to a retired host.
             </p>
-            <Link href={routePaths.developersFirstCall} className="inline-flex items-center gap-2 font-medium text-primary hover:underline">
-              Test a sandbox order <ArrowRight size={16} aria-hidden />
-            </Link>
+            <div className="flex flex-wrap gap-5 text-sm font-medium text-primary">
+              <Link href={routePaths.developersFirstCall + "#sandbox"} className="inline-flex items-center gap-2 hover:underline">
+                Test a sandbox order <ArrowRight size={16} aria-hidden />
+              </Link>
+              <a href="https://api.pivota.cc/agent/docs/openapi.json" className="inline-flex items-center gap-2 hover:underline">
+                REST reference <ArrowUpRight size={16} aria-hidden />
+              </a>
+            </div>
           </div>
           <div className="min-w-0 space-y-5">
             <pre className="overflow-x-auto rounded-2xl bg-[#211f37] p-5 text-[13px] leading-6 text-white sm:p-7"><code>{requestSnippet}</code></pre>
