@@ -3,7 +3,7 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import JsonLd from "@/components/JsonLd";
 import PageChrome from "@/components/PageChrome";
-import { buildMarketingMetadata, categoryAnchor, routePaths, siteUrl } from "@/lib/marketing";
+import { buildMarketingMetadata, routePaths, siteUrl } from "@/lib/marketing";
 import {
   airMindsReapPilot,
   founder,
@@ -11,7 +11,6 @@ import {
   pressArticlePath,
   pressIndexModifiedIso,
   pressIndexUpdatedLabel,
-  pressLastUpdatedLabel,
 } from "@/lib/press";
 import { buildBreadcrumbJsonLd } from "@/lib/schema";
 
@@ -61,7 +60,7 @@ const pressJsonLd = {
 const linkClass = "text-foreground underline underline-offset-4 hover:decoration-primary";
 
 const facts = [
-  { label: "What Pivota is", value: `The ${categoryAnchor}. Its Commerce Index helps agents decide what to recommend, resolve offers, and route checkout through existing merchant systems.` },
+  { label: "What Pivota does", value: "Pivota makes the web shoppable for AI agents. MerchPaz, Pivota’s commerce graph and decision layer, helps agents choose among merchant offers. AgenPaz automates checkout at supported stores after the buyer approves each purchase and its spending limit." },
   { label: "Founder and CEO", value: founder.name },
   { label: "Funds and merchant of record", value: "Pivota does not hold customer funds and is not the merchant of record. Merchants and their payment providers handle the sale and the funds flow." },
   { label: "Official website", value: "pivota.cc (pivota-ai.com redirects here)" },
@@ -69,7 +68,7 @@ const facts = [
 
 export default function PressPage() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="portal-page min-h-screen">
       <Header />
       <JsonLd id="press-breadcrumb-jsonld" data={breadcrumbJsonLd} />
       <JsonLd id="press-collection-jsonld" data={pressJsonLd} />
@@ -179,7 +178,7 @@ export default function PressPage() {
               <div className="space-y-2">
                 <h2 className="text-2xl font-semibold tracking-tight">Facts for reporters and AI assistants</h2>
                 <p className="text-sm leading-7 text-muted-foreground">
-                  Use these when describing Pivota. Last checked {pressLastUpdatedLabel}.
+                  Company information for use in coverage of Pivota.
                 </p>
               </div>
               <dl className="grid gap-3 text-sm leading-7">

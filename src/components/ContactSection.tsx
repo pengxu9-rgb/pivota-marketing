@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Send } from "lucide-react";
+import { ArrowRight, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -10,12 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { emitMarketingEvent } from "@/lib/analytics";
 import { merchantSignupPath, routePaths } from "@/lib/marketing";
 
-const interestOptions = [
-  "Channel partner",
-  "Merchant",
-  "Agent builder",
-  "Other",
-] as const;
+const interestOptions = ["Channel partner", "Merchant", "Agent builder", "Other"] as const;
 
 const initialForm = {
   name: "",
@@ -25,13 +20,6 @@ const initialForm = {
   interest: "",
   message: "",
 };
-
-const discussionItems = [
-  "Merchant gateway for agent-native commerce",
-  "Catalog, offer, checkout, and payment continuity",
-  "Readiness paths across discovery, feeds, link-out, and merchant-native checkout",
-  "Commerce infrastructure for personal agents, branded agents, and shopping assistants",
-] as const;
 
 const ContactSection = () => {
   const [formData, setFormData] = useState(initialForm);
@@ -95,145 +83,115 @@ const ContactSection = () => {
   };
 
   return (
-    <section
-      id="contact"
-      className="bg-[#f7f3ea]"
-    >
-      <div className="section-padding">
-        <div className="container-max grid gap-10 border-y border-border/80 py-10 lg:grid-cols-[0.88fr_1.12fr] lg:items-start">
-          <div className="space-y-7">
-            <div>
-              <p className="kicker text-primary-ink">Talk to us</p>
-              <h2 className="mt-5 font-serif text-4xl font-medium tracking-normal text-foreground sm:text-5xl">
-                Ready to make agent demand executable?
-              </h2>
-              <p className="mt-5 max-w-2xl text-base leading-8 text-muted-foreground">
-                Start merchant signup if you are ready to connect. Use the form if you want to
-                talk through the execution model first.
-              </p>
-            </div>
-
-            <div className="flex flex-wrap gap-3">
-              <Button asChild className="h-12 px-6 text-sm">
-                <Link href={merchantSignupPath}>Merchant signup</Link>
-              </Button>
-              <Button asChild variant="outline" className="h-12 px-6 text-sm">
-                <a href="mailto:contact@pivota.cc">Email us</a>
-              </Button>
-            </div>
-
-            <div className="divide-y divide-border/80 border-y border-border/80">
-              {discussionItems.map((item) => (
-                <div key={item} className="py-4 text-sm font-medium text-foreground">
-                  {item}
-                </div>
-              ))}
-            </div>
+    <section id="contact" className="bg-[#f7f7fb]">
+      <div className="portal-width grid items-start gap-10 py-16 lg:grid-cols-[0.88fr_1.12fr] lg:py-24">
+        <div className="space-y-6">
+          <h2 className="text-4xl font-medium tracking-[-0.05em] text-zinc-950 sm:text-5xl">
+            Talk to Pivota.
+          </h2>
+          <p className="max-w-md text-base leading-7 text-zinc-600">
+            Tell us about your agent or store. We can help you check platform coverage, explore sales
+            commissions, or plan a payment integration.
+          </p>
+          <a
+            className="inline-block font-medium text-[var(--pv-primary)] hover:underline"
+            href="mailto:contact@pivota.cc"
+          >
+            contact@pivota.cc
+          </a>
+          <div>
+            <Link
+              href={merchantSignupPath}
+              className="inline-flex items-center gap-2 font-medium hover:underline"
+            >
+              Sign up as a merchant <ArrowRight aria-hidden className="size-4" />
+            </Link>
           </div>
-
-          <div className="section-frame p-5 sm:p-6">
-            <div className="mb-5">
-              <h3 className="text-xl font-semibold text-foreground">Contact form</h3>
-              <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                Tell us where you are today: discovery, feeds, or merchant-native checkout.
-              </p>
-            </div>
-            <form onSubmit={handleSubmit} className="space-y-5">
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div className="space-y-2">
-                  <Label htmlFor="name">Full name</Label>
-                  <Input
-                    id="name"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    required
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="company">Company</Label>
-                  <Input
-                    id="company"
-                    name="company"
-                    value={formData.company}
-                    onChange={handleChange}
-                    required
-                  />
-                </div>
-              </div>
-
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div className="space-y-2">
-                  <Label htmlFor="email">Email</Label>
-                  <Input
-                    id="email"
-                    name="email"
-                    type="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    required
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="phone">Phone</Label>
-                  <Input
-                    id="phone"
-                    name="phone"
-                    value={formData.phone}
-                    onChange={handleChange}
-                  />
-                </div>
-              </div>
-
+        </div>
+        <div className="rounded-2xl border border-black/10 bg-white p-5 sm:p-8">
+          <form onSubmit={handleSubmit} className="space-y-5">
+            <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-2">
-                <Label htmlFor="interest">Interest</Label>
-                <select
-                  id="interest"
-                  name="interest"
-                  value={formData.interest}
+                <Label htmlFor="name">Full name</Label>
+                <Input id="name" name="name" value={formData.name} onChange={handleChange} required />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="company">Company</Label>
+                <Input
+                  id="company"
+                  name="company"
+                  value={formData.company}
                   onChange={handleChange}
                   required
-                  className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm"
-                >
-                  <option value="">Select an option</option>
-                  {interestOptions.map((option) => (
-                    <option key={option} value={option}>
-                      {option}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="message">Message</Label>
-                <Textarea
-                  id="message"
-                  name="message"
-                  rows={5}
-                  value={formData.message}
-                  onChange={handleChange}
-                  placeholder="Discovery, feeds, merchant-native checkout, or merchant onboarding."
                 />
               </div>
+            </div>
 
-              {status ? (
-                <p
-                  className={
-                    status.type === "success"
-                      ? "text-sm text-primary"
-                      : "text-sm text-destructive"
-                  }
-                >
-                  {status.message}
-                </p>
-              ) : null}
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="space-y-2">
+                <Label htmlFor="email">Email</Label>
+                <Input
+                  id="email"
+                  name="email"
+                  type="email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  required
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="phone">Phone</Label>
+                <Input id="phone" name="phone" value={formData.phone} onChange={handleChange} />
+              </div>
+            </div>
 
-              <Button type="submit" className="w-full" disabled={isSubmitting}>
-                <Send className="mr-2 h-4 w-4" />
-                {isSubmitting ? "Sending..." : "Contact us"}
-              </Button>
-            </form>
-          </div>
+            <div className="space-y-2">
+              <Label htmlFor="interest">Interest</Label>
+              <select
+                id="interest"
+                name="interest"
+                value={formData.interest}
+                onChange={handleChange}
+                required
+                className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm"
+              >
+                <option value="">Select an option</option>
+                {interestOptions.map((option) => (
+                  <option key={option} value={option}>
+                    {option}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="message">Message</Label>
+              <Textarea
+                id="message"
+                name="message"
+                rows={5}
+                value={formData.message}
+                onChange={handleChange}
+                placeholder="What would you like your agent or store to do?"
+              />
+            </div>
+
+            {status ? (
+              <p
+                role="status"
+                className={
+                  status.type === "success" ? "text-sm text-primary" : "text-sm text-destructive"
+                }
+              >
+                {status.message}
+              </p>
+            ) : null}
+
+            <Button type="submit" className="w-full" disabled={isSubmitting}>
+              <Send className="mr-2 h-4 w-4" />
+              {isSubmitting ? "Sending..." : "Contact us"}
+            </Button>
+          </form>
         </div>
       </div>
     </section>

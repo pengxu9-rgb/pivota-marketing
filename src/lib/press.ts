@@ -3,8 +3,8 @@ import { routePaths } from "@/lib/marketing";
 // Press announcements and case-study facts. Every statement here must trace to a linked
 // primary source; partner wording is summarised, not extended. Newest announcement first.
 
-export const pressIndexModifiedIso = "2026-11-19";
-export const pressIndexUpdatedLabel = "19 November 2026";
+export const pressIndexModifiedIso = "2026-12-12";
+export const pressIndexUpdatedLabel = "12 December 2026";
 
 export const pressLastUpdatedLabel = "8 October 2026";
 

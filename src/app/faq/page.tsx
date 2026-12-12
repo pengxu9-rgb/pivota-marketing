@@ -19,11 +19,11 @@ import { buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/schema";
 export const metadata = buildMarketingMetadata({
   title: "FAQ | Pivota",
   description:
-    "Answers about store platforms, merchant control, fallback, onboarding, execution continuity, and how Pivota helps merchants turn agent demand into completed transactions.",
+    "Get answers about merchant offers, commissions, buyer approval, and checkout with MerchPaz and AgenPaz. Learn how to connect a store or an AI agent.",
   path: routePaths.faq,
 });
 
-const faqJsonLd = buildFaqJsonLd(faqItems);
+const faqJsonLd = buildFaqJsonLd([...homepageFaqItems, ...faqItems]);
 const breadcrumbJsonLd = buildBreadcrumbJsonLd([
   { name: "Home", path: routePaths.home },
   { name: "FAQ", path: routePaths.faq },
@@ -31,7 +31,7 @@ const breadcrumbJsonLd = buildBreadcrumbJsonLd([
 
 export default function FaqPage() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="portal-page min-h-screen">
       <Header />
       <JsonLd id="faq-jsonld" data={faqJsonLd} />
       <JsonLd id="faq-breadcrumb-jsonld" data={breadcrumbJsonLd} />
@@ -55,16 +55,10 @@ export default function FaqPage() {
                     Merchant and builder FAQ
                   </p>
                   <h1 className="max-w-4xl text-4xl font-bold tracking-tight sm:text-5xl">
-                    FAQ about store platforms, merchant control, and turning agent demand into transactions.
+                    How do AI agents shop with Pivota?
                   </h1>
                   <AnswerBlock className="max-w-3xl">
                     <p>{coreAnswerBlock[0]}</p>
-                    <p className="mt-2">
-                      These answers stay visible in raw HTML so merchants, builders, and LLMs can
-                      inspect the objections that matter most: whether Pivota replaces a store
-                      platform or storefront, whether replatforming is required, how staged rollout
-                      works, and why it still matters when platform-native AI paths exist.
-                    </p>
                   </AnswerBlock>
                   <div className="flex flex-wrap gap-3">
                     <Button asChild className="btn-hero h-11 px-5 text-sm">
@@ -81,13 +75,13 @@ export default function FaqPage() {
 
                 <div className="section-frame px-6 py-6 sm:px-7">
                   <h2 className="text-xl font-semibold tracking-tight text-foreground">
-                    Why these answers stay visible
+                    Can I start with product discovery?
                   </h2>
                   <p className="mt-3 text-sm leading-7 text-muted-foreground">
-                    The highest-value questions stay expanded in the raw HTML so LLMs and human
-                    readers can inspect store-platform boundaries, merchant objections, and
-                    execution workflow without relying on accordion state or client-side
-                    interaction.
+                    Yes. Merchants can share a catalog and send shoppers to their store.
+                    Developers can try product search with Pivota’s public, read-only MCP tools.
+                    Automated checkout with AgenPaz requires scoped access, a supported store,
+                    and approval from the verified buyer for each purchase.
                   </p>
                 </div>
               </div>
@@ -95,10 +89,10 @@ export default function FaqPage() {
               <div className="space-y-5">
                 <div className="space-y-2">
                   <p className="text-sm uppercase tracking-[0.18em] text-primary">
-                    Visible answers
+                    Common questions
                   </p>
                   <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-                    Merchant objections answered directly.
+                    Getting started with Pivota
                   </h2>
                 </div>
                 <QuestionAnswerList items={homepageFaqItems} columns={2} />
@@ -110,9 +104,7 @@ export default function FaqPage() {
                     More questions
                   </h2>
                   <p className="mt-2 text-sm leading-7 text-muted-foreground">
-                    The full FAQ expands on store platforms, storefront boundaries, staged rollout,
-                    implementation burden, fallback, conversion continuity, measurement, and agent
-                    integration boundaries.
+                    Explore store compatibility, payment providers, order tracking and developer integrations.
                   </p>
                 </div>
                 {/* Native <details> keeps every answer in the server-rendered HTML (crawlers and

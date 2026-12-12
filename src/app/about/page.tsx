@@ -9,13 +9,14 @@ import { Button } from "@/components/ui/button";
 import {
   buildMarketingMetadata,
   routePaths,
+  valueProposition,
 } from "@/lib/marketing";
 import { buildBreadcrumbJsonLd } from "@/lib/schema";
 
 export const metadata = buildMarketingMetadata({
-  title: "About Pivota | Commerce Decision and Order Execution Layer for AI Agents",
+  title: `About Pivota | ${valueProposition}`,
   description:
-    "Pivota provides a commerce decision and order execution layer for AI agents, with a Commerce Index and supported interfaces that let agents search and discover merchant products, and route checkout to supported merchants' own payment providers, with order state written back.",
+    "Learn how MerchPaz helps AI agents choose merchant offers and how AgenPaz automates checkout for purchases the buyer approves.",
   path: routePaths.about,
 });
 
@@ -43,18 +44,18 @@ const optimizationPoints = [
   },
   {
     icon: Database,
-    title: "Queryable Commerce Index",
+    title: "Searchable offers",
   },
 ] as const;
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="portal-page min-h-screen">
       <Header />
       <JsonLd id="about-breadcrumb-jsonld" data={breadcrumbJsonLd} />
 
       <main id="main-content" className="overflow-hidden">
-        <section className="marketing-hero relative min-h-[calc(100vh-3.5rem)] sm:min-h-[calc(100vh-4rem)]">
+        <section className="marketing-hero relative">
           <div className="bg-site-grid absolute inset-0 opacity-15" />
 
           <div className="section-padding relative">
@@ -70,18 +71,13 @@ export default function AboutPage() {
                 <div className="space-y-5">
                   <p className="text-sm uppercase tracking-[0.18em] text-primary">About Pivota</p>
                   <h1 className="max-w-4xl text-4xl font-bold tracking-tight sm:text-5xl">
-                    Pivota is the commerce decision and order execution layer for AI agents
+                    {valueProposition}
                   </h1>
                   <AnswerBlock className="max-w-3xl">
                     <p>
-                      Pivota builds the infrastructure between AI agent demand and merchant
-                      systems — catalog queryability, offer resolution, merchant-native checkout
-                      handed off to the merchant&apos;s own payment providers, and order write-back.
-                    </p>
-                    <p className="mt-2">
-                      Merchants connect once. Agents and developers get a structured Commerce
-                      Index they can search and resolve, and supported merchants can route checkout — without
-                      scraping or stitching multiple merchant APIs.
+                      We build tools that let the same AI agent help you choose a product
+                      and buy it. You decide what to order, where it ships, and how much
+                      you’re willing to spend.
                     </p>
                   </AnswerBlock>
                   <div className="flex flex-wrap gap-3">
@@ -99,17 +95,20 @@ export default function AboutPage() {
 
                 <div className="section-frame px-6 py-6 sm:px-7">
                   <h2 className="text-xl font-semibold tracking-tight text-foreground">
-                    Press-ready definition
+                    Pivota at a glance
                   </h2>
                   <div className="mt-4 grid gap-3 text-sm">
                     <div className="rounded-2xl border border-border/70 bg-background/55 px-4 py-3">
-                      Category: commerce decision and order execution layer for AI agents
+                      <strong>MerchPaz</strong> helps agents compare offers across stores
+                      and recommend one that fits the shopper’s needs.
                     </div>
                     <div className="rounded-2xl border border-border/70 bg-background/55 px-4 py-3">
-                      Role: a structured Commerce Index plus checkout routing between agent demand and merchant systems
+                      <strong>AgenPaz</strong> automates checkout at supported stores after
+                      the buyer approves each purchase and its maximum charge.
                     </div>
                     <div className="rounded-2xl border border-border/70 bg-background/55 px-4 py-3">
-                      Boundary: not a marketplace, not an inventory holder, not a checkout-only tool
+                      The merchant sells the product, collects payment through its providers,
+                      and fulfills the order.
                     </div>
                   </div>
                 </div>
@@ -123,27 +122,26 @@ export default function AboutPage() {
             <div className="section-frame p-6 sm:p-8">
               <p className="text-sm uppercase tracking-[0.22em] text-primary-ink">What we believe</p>
               <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">
-                Traffic generation is not enough.
+                A recommendation should lead to the right item.
               </h2>
               <p className="mt-4 text-base leading-8 text-muted-foreground">
-                LLMs and agents can generate demand, but merchant execution still lacks a reliable
-                middle layer. Agentic commerce only becomes credible for merchants when execution
-                stays merchant-native. The long-term opportunity is not just traffic generation. It
-                is creating the gateway that makes agent-native commerce work for merchants.
+                If a shopper asks for a particular shade of lipstick, a link to a page with
+                twenty shades leaves them searching all over again. An agent should be able
+                to identify the shade, check its price and availability, and take the shopper
+                to the store that sells it.
               </p>
             </div>
 
             <div className="section-frame p-6 sm:p-8">
               <p className="text-sm uppercase tracking-[0.22em] text-primary-ink">What we are building</p>
               <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">
-                A commerce decision and order execution layer for AI agents.
+                Shopping tools for agent developers.
               </h2>
               <p className="mt-4 text-base leading-8 text-muted-foreground">
-                Pivota maintains a structured index of merchant catalogs, active offers, variants,
-                and pricing. Agents and developers can search the index, resolve the right product
-                and offer, and, where a merchant supports it, route into merchant-native checkout, payment
-                authorization through the merchant&apos;s own providers, and order write-back — without
-                scraping or stitching multiple merchant APIs.
+                MerchPaz brings together a commerce graph and a decision layer that match
+                products to merchant offers. Agent platforms can earn commissions on eligible
+                sales attributed to their recommendations. Through AgenPaz, a payment partner
+                places the approved order using the store’s own checkout.
               </p>
             </div>
           </div>
@@ -185,7 +183,7 @@ export default function AboutPage() {
             <div className="section-frame px-6 py-8 sm:px-10 sm:py-10">
               <div className="flex flex-wrap gap-4 text-sm">
                 <Link href={routePaths.merchantGateway} className="text-foreground underline underline-offset-4 hover:decoration-primary">
-                  Category page
+                  Explore Pivota Gateway
                 </Link>
                 <Link href={routePaths.howPivotaWorks} className="text-foreground underline underline-offset-4 hover:decoration-primary">
                   How Pivota works

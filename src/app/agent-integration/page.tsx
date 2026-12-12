@@ -69,10 +69,10 @@ const requestFamilies = [
 ] as const;
 
 const firstCallSteps = [
-  "Create a developer account and get a production or test API key.",
-  "Send a first authenticated request against the branded API domain.",
-  "Create the first order or checkout flow and confirm response shape.",
-  "Configure webhook delivery and validate execution updates before promoting traffic.",
+  "Sign up in the self-service developer portal and create a test API key.",
+  "List the merchants your key can access and confirm a sandbox merchant for testing.",
+  "Request a quote and create a checkout intent with test credentials.",
+  "Configure webhooks and verify the order and payment updates before going live.",
 ] as const;
 
 const executionBoundaries = [
@@ -134,11 +134,10 @@ const consoleItems = [
 ] as const;
 
 export const metadata = buildMarketingMetadata({
-  title: "Agent Integration | Pivota",
+  title: "Integrate MerchPaz and AgenPaz | Pivota for developers",
   description:
-    "Build against the merchant-native commerce layer agents call. Public guidance for REST, MCP, auth, webhooks, and execution across the Pivota integration surface.",
+    "Add offer recommendations, sales commissions, and buyer-approved checkout to your AI agent. Sign up with Pivota and test the integration in a sandbox.",
   path: routePaths.agentIntegration,
-  ogImage: "/og-developers.svg",
 });
 
 const breadcrumbJsonLd = buildBreadcrumbJsonLd([
@@ -149,7 +148,7 @@ const breadcrumbJsonLd = buildBreadcrumbJsonLd([
 const softwareJsonLd = buildSoftwareApplicationJsonLd({
   name: "Pivota Agent Integration",
   description:
-    "Public integration hub for the merchant-native commerce layer agents call, including REST, MCP, auth, and webhook guidance.",
+    "Integrate MerchPaz for offer selection and AgenPaz for buyer-approved orders. Explore Pivota’s MCP tools, REST APIs, and webhooks.",
   path: routePaths.agentIntegration,
   featureList: [
     "REST API integration",
@@ -161,7 +160,7 @@ const softwareJsonLd = buildSoftwareApplicationJsonLd({
 
 export default function AgentIntegrationPage() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="portal-page min-h-screen">
       <Header />
       <JsonLd id="agent-integration-breadcrumb-jsonld" data={breadcrumbJsonLd} />
       <JsonLd id="agent-integration-software-jsonld" data={softwareJsonLd} />
@@ -185,23 +184,19 @@ export default function AgentIntegrationPage() {
                     Agent integration
                   </p>
                   <h1 className="max-w-4xl text-4xl font-bold tracking-tight sm:text-5xl">
-                    Build against the merchant path Pivota exposes on top of existing merchant stacks.
+                    Add shopping and checkout to your AI agent.
                   </h1>
                   <AnswerBlock className="max-w-3xl">
                     <p>
-                      Pivota is the builder surface for the commerce decision and order execution layer that sits on top of
-                      existing storefront, checkout, and payment systems.
-                    </p>
-                    <p className="mt-2">
-                      Some merchants start with discovery, feeds, or link-out. When a merchant is
-                      ready for deeper flows, builders use the REST path or MCP to work with
-                      checkout, orders, events, and webhooks.
+                      MerchPaz helps your agent compare merchant offers and recommend the
+                      right one. AgenPaz automates order placement at supported stores
+                      after the buyer approves each purchase.
                     </p>
                   </AnswerBlock>
                   <div className="flex flex-wrap gap-3">
                     <Button asChild className="btn-hero h-11 px-5 text-sm">
                       <a href={developerSignupPath}>
-                        Get API access
+                        Start building
                         <ArrowRight className="ml-1 h-4 w-4" />
                       </a>
                     </Button>
@@ -221,12 +216,21 @@ export default function AgentIntegrationPage() {
 
                 <div className="section-frame px-6 py-6 sm:px-7">
                   <p className="text-sm uppercase tracking-[0.18em] text-primary">
-                    Why this matters
+                    How your platform earns
                   </p>
                   <p className="mt-3 text-sm leading-7 text-muted-foreground">
-                    Merchant onboarding and rollout choice come first. This page describes the
-                    builder surface that sits on top of that merchant path, whether the merchant is
-                    starting with lighter discovery flows or deeper merchant-native checkout.
+                    MerchPaz connects product variants, prices, promotions, and availability
+                    in a commerce graph. Its decision layer helps your agent quickly select
+                    an offer that fits the buyer’s request. Your platform earns a direct
+                    cost-per-sale (CPS) commission on eligible sales attributed to it.
+                  </p>
+                  <p className="mt-5 text-sm uppercase tracking-[0.18em] text-primary">
+                    How the buyer pays
+                  </p>
+                  <p className="mt-3 text-sm leading-7 text-muted-foreground">
+                    One AgenPaz integration supports agentic payment tokens from Visa Intelligent
+                    Commerce and Mastercard Agent Pay. Buyers can also fund purchases with
+                    supported digital wallets worldwide. Options vary by market and provider.
                   </p>
                   <div className="mt-5 flex flex-wrap gap-4 text-sm">
                     <Link href={routePaths.merchantOnboarding} className="text-primary hover:underline">
@@ -248,7 +252,7 @@ export default function AgentIntegrationPage() {
                     Start in 4 steps
                   </p>
                   <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-                    Make the first call path obvious before login.
+                    From self-service signup to a sandbox checkout
                   </h2>
                 </div>
                 <div className="grid gap-6 xl:grid-cols-[0.95fr_1.05fr]">
@@ -269,8 +273,8 @@ export default function AgentIntegrationPage() {
                       ))}
                     </div>
                     <div className="mt-5 rounded-2xl border border-primary/20 bg-primary/[0.08] px-4 py-4 text-sm leading-7 text-foreground">
-                      Test and production keys are supported. Validate the first authenticated
-                      request and webhook loop before promoting traffic.
+                      Pivota enables production access for each partner separately. Use a test
+                      key and a confirmed sandbox merchant until your integration is ready.
                     </div>
                   </div>
 
@@ -279,7 +283,7 @@ export default function AgentIntegrationPage() {
                       Public quickstart
                     </p>
                     <h3 className="mt-3 text-2xl font-semibold tracking-tight">
-                      Start with the branded REST path
+                      Check which stores your key can access
                     </h3>
                     <p className="mt-4 text-sm leading-7 text-muted-foreground">
                       Use the public API base and the
@@ -312,8 +316,12 @@ export default function AgentIntegrationPage() {
                     Choose your integration mode
                   </p>
                   <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-                    REST is the default. MCP adds tool access; there is no maintained SDK.
+                    Start with the REST API or explore MCP tools
                   </h2>
+                  <p className="max-w-3xl text-sm leading-7 text-muted-foreground">
+                    Try product research without an API key using Pivota’s four public,
+                    read-only MCP tools. Use authenticated REST calls for production workflows.
+                  </p>
                 </div>
                 <div className="grid gap-4 md:grid-cols-3">
                   {integrationModes.map((mode) => (
@@ -337,18 +345,17 @@ export default function AgentIntegrationPage() {
                     What can be called today
                   </p>
                   <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-                    Choose request families by their verified scope and access requirements.
+                    What can your agent do?
                   </h2>
                   <p className="max-w-3xl text-sm leading-7 text-muted-foreground">
-                    Not every merchant uses every request family on day one. Search,
-                    recommendation, and lighter handoff paths may come before deeper checkout and
-                    order flows.
+                    Some merchants share a catalog and product links. Others support hosted
+                    checkout, where the buyer follows a link and pays on the merchant’s page.
                   </p>
                   <p className="max-w-3xl text-sm leading-7 text-muted-foreground">
-                    Merchant-native checkout does not mean every agent surface completes checkout
-                    fully inside chat. Depending on merchant readiness and the surface, execution
-                    may continue through link-out or another merchant-controlled handoff while
-                    staying in merchant-controlled systems.
+                    Automated orders through AgenPaz require scoped access, a verified buyer,
+                    and a supported store. The buyer reviews the merchant, item, quantity,
+                    shipping address, and maximum charge for each purchase. Only after approval
+                    can the payment partner place the order within that limit.
                   </p>
                 </div>
                 <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
@@ -376,12 +383,11 @@ export default function AgentIntegrationPage() {
                     Sandbox request and response limits
                   </p>
                   <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-                    Show builders the execution shape, not just the category story.
+                    Create a hosted checkout link
                   </h2>
                   <p className="max-w-2xl text-base leading-8 text-muted-foreground">
-                    Public docs should make the request contract visible before login so a builder
-                    can understand the next action, the merchant-native path, and the event model
-                    without guessing.
+                    This REST example returns a link for the buyer to review and pay.
+                    Check the order status or wait for a webhook before reporting a successful purchase.
                   </p>
                 </div>
 

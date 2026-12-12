@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 
 export const siteName = "Pivota";
 export const siteUrl = "https://pivota.cc";
-export const categoryAnchor = "commerce decision and order execution layer for AI agents";
+export const headlineLines = ["Making the web", "shoppable for", "AI agents."] as const;
+export const valueProposition = headlineLines.join(" ");
 export const merchantSignupPath = "https://merchant.pivota.cc/signup?source=marketing";
 export const developerSignupPath = "https://developer.pivota.cc/signup";
 export const developerLoginPath = "https://developer.pivota.cc/login";
@@ -50,82 +51,73 @@ export const routePaths = {
   caseStudies: "/case-studies",
 } as const;
 
-export const footerDescriptor = "Pivota is the commerce decision and order execution layer for AI agents.";
-
-export const defaultOgTitle = "Pivota — Merchant-Controlled Commerce Layer for AI Commerce";
-export const defaultOgDescription =
-  "Pivota works with Shopify, Wix, WooCommerce, BigCommerce, and other store platforms to add merchant control, execution continuity, and fallback across AI buying surfaces.";
-
-export const homepageTitle = "Pivota | Commerce Decision and Order Execution Layer for AI Agents";
+export const homepageTitle = `${siteName} | ${valueProposition}`;
 export const homepageMetaDescription =
-  "Pivota is the commerce decision and order execution layer for AI agents. Its Commerce Index helps agents decide what to recommend, resolve offers, and route checkout through existing merchant systems.";
+  "Pivota helps AI agents compare merchant offers with MerchPaz, earn commissions on qualifying sales, and automate buyer-approved orders with AgenPaz.";
+export const defaultOgTitle = homepageTitle;
+export const defaultOgDescription = homepageMetaDescription;
+export const defaultOgImage = "/og-shoppable-web.png";
+
 export const aiReadinessTitle = "Can Your Store Win Customers from AI? | Pivota";
 export const aiReadinessMetaDescription =
   "Connect your store to Pivota and see what is blocking the path from AI agent demand to completed transactions across product resolution, offers, checkout, and payments.";
 
-export const primaryNavItems = [
-  {
-    label: "Product",
-    href: routePaths.merchantGateway,
-    aliases: [
-      routePaths.howPivotaWorks,
-      routePaths.pivotaVsShopify,
-      routePaths.whatIsAgentNativeCommerce,
-      routePaths.whatIsAgenticCommerce,
-    ],
-  },
-  {
-    label: "Readiness",
-    href: routePaths.aiReadiness,
-    aliases: [routePaths.promotionReadiness, routePaths.merchantOnboarding],
-  },
-  {
-    label: "Agent Integration",
-    href: routePaths.agentIntegration,
-    aliases: [
-      routePaths.developers,
-      routePaths.developersFirstCall,
-      routePaths.developersRequestTypes,
-      routePaths.developersAuthWebhooks,
-      routePaths.developersProtocols,
-      routePaths.developersVerify,
-      routePaths.apiOverview,
-    ],
-  },
-  { label: "Merchant-native checkout", href: routePaths.merchantNativeCheckout },
-  { label: "FAQ", href: routePaths.faq },
-  { label: "About", href: routePaths.about },
+export const productNavItems = [
+  { label: "MerchPaz", href: "/#merchpaz" },
+  { label: "AgenPaz", href: "/#agenpaz" },
+  { label: "Platform overview", href: routePaths.merchantGateway },
 ] as const;
 
 export const headerNavItems = [
-  primaryNavItems[0],
-  primaryNavItems[1],
-  primaryNavItems[2],
-  { label: "About", href: routePaths.about },
+  {
+    label: "Merchants",
+    href: routePaths.merchants,
+    aliases: [routePaths.aiReadiness, routePaths.promotionReadiness, routePaths.merchantOnboarding],
+  },
+  {
+    label: "Developers",
+    href: routePaths.agentIntegration,
+    aliases: [routePaths.developers],
+  },
 ] as const;
 
-export const footerExploreItems = [
-  ...primaryNavItems,
-  { label: "Merchant Onboarding", href: routePaths.merchantOnboarding },
-  { label: "Promotion Readiness", href: routePaths.promotionReadiness },
+export const resourceNavItems = [
   { label: "How it works", href: routePaths.howPivotaWorks },
-  { label: "Use Cases", href: routePaths.useCases },
-  { label: "Blog", href: routePaths.blog },
-  { label: "Verify Pivota", href: routePaths.developersVerify },
-  { label: "UCP Insights", href: "/ucp/insights" },
-  { label: "Decisions & execution", href: "/decisions-and-execution" },
-  { label: "Press", href: routePaths.press },
+  { label: "Store readiness", href: routePaths.aiReadiness },
+  { label: "Use cases", href: routePaths.useCases },
   { label: "Case studies", href: routePaths.caseStudies },
+  { label: "Blog", href: routePaths.blog },
+  { label: "FAQ", href: routePaths.faq },
+  { label: "Press", href: routePaths.press },
+] as const;
+
+export const footerColumns = [
+  {
+    title: "Merchants",
+    links: [
+      { label: "Overview", href: routePaths.merchants },
+      { label: "Merchant onboarding", href: routePaths.merchantOnboarding },
+      { label: "Merchant-native checkout", href: routePaths.merchantNativeCheckout },
+      { label: "Promotion readiness", href: routePaths.promotionReadiness },
+      { label: "Merchant signup", href: merchantSignupPath },
+    ],
+  },
+  {
+    title: "Developers",
+    links: [
+      { label: "Agent integration", href: routePaths.agentIntegration },
+      { label: "First API call", href: routePaths.developersFirstCall },
+      { label: "Verify Pivota", href: routePaths.developersVerify },
+      { label: "UCP Insights", href: "/ucp/insights" },
+      { label: "Decisions & execution", href: "/decisions-and-execution" },
+    ],
+  },
+  { title: "Resources", links: resourceNavItems },
 ] as const;
 
 export const coreAnswerBlock = [
-  "Pivota is the commerce decision and order execution layer for AI agents.",
-  "It works with store platforms such as Shopify, Wix, WooCommerce, and BigCommerce to add execution continuity, Commerce Index queryability, and fallback across AI buying surfaces.",
-] as const;
-
-export const homepageHeroAnswerBlock = [
-  "Every agentic demand surface needs a reliable way to find products, resolve offers, execute checkout, and optimize outcomes.",
-  "Pivota is the commerce decision and order execution layer for AI agents. Its Commerce Index supplies context over existing merchant systems.",
+  "Pivota makes the web shoppable for AI agents. MerchPaz helps agents compare merchant offers and earn commissions on qualifying sales. AgenPaz automates checkout after the buyer approves each purchase.",
+  "Merchants keep their storefront, payment providers, and fulfillment systems.",
 ] as const;
 
 export const homepageResultStatements = [
@@ -151,7 +143,7 @@ export const productCards = [
   {
     title: "Pivota Gateway",
     eyebrow: undefined,
-    body: "Commerce execution layer for LLM- and agent-driven demand.",
+    body: "Connect MerchPaz and AgenPaz to your store.",
     ctaLabel: "Learn more",
     href: "#pivota-gateway-details",
   },
@@ -197,8 +189,7 @@ export const comparisonRows = [
 export const faqItems = [
   {
     question: "What is Pivota?",
-    answer:
-      "Pivota is the commerce decision and order execution layer for AI agents. It works on top of existing store stacks and helps merchants turn agent demand into merchant-native execution across catalog resolution, offers, checkout, payments, and write-back.",
+    answer: coreAnswerBlock.join(" "),
   },
   {
     question: "Does Pivota replace Shopify, Wix, WooCommerce, or BigCommerce?",
@@ -293,7 +284,7 @@ export const faqItems = [
   {
     question: "Which agent commerce protocols does Pivota support?",
     answer:
-      "MCP (Model Context Protocol) has four public read-only research tools at mcp.pivota.cc/mcp, plus a keyed endpoint with scoped capabilities. UCP (Universal Commerce Protocol) has a live seller door for discovery and catalog search; checkout through it is limited. ACP (Agentic Commerce Protocol) and AP2 (Agent Payments Protocol) workflows are internal beta, not self-serve. Pivota supports Visa Intelligent Commerce (VIC) and Mastercard Agent Pay. Pivota has completed its first real agent-initiated transaction using VIC. Integration is now open for merchants and agent platforms. To get started, contact contact@pivota.cc. Visa Trusted Agent Protocol is not supported. Pivota does not author any of these standards.",
+      "MCP (Model Context Protocol) has four public read-only research tools at mcp.pivota.cc/mcp, plus a keyed endpoint with scoped capabilities. UCP (Universal Commerce Protocol) has a live seller door for discovery and catalog search; checkout through it is limited. ACP (Agentic Commerce Protocol) and AP2 (Agent Payments Protocol) workflows are internal beta, not self-serve. Pivota supports Visa Intelligent Commerce (VIC) and Mastercard Agent Pay. Pivota has completed its first real agent-initiated transaction using VIC. Merchants and agent platforms can start setup in the portal. Contact contact@pivota.cc about production access. Visa Trusted Agent Protocol is not supported. Pivota does not author any of these standards.",
   },
   {
     question: "What happens after the first successful call?",
@@ -344,38 +335,46 @@ export const faqItems = [
 
 export const homepageFaqItems = [
   {
-    question: "Does Pivota replace Shopify, Wix, WooCommerce, or BigCommerce?",
+    question: "How does my agent earn a commission?",
     answer:
-      "No. Pivota works with store platforms such as Shopify, Wix, WooCommerce, BigCommerce, and similar stacks. Merchants keep the storefront platform and operations they already run. Pivota adds a merchant-controlled layer on top of the current stack.",
+      "When your agent recommends an eligible offer and the shopper buys it, MerchPaz attributes the sale to your agent platform. Your platform earns a cost-per-sale (CPS) commission under the merchant’s program terms.",
+  },
+  {
+    question: "What can AgenPaz do after a buyer approves?",
+    answer:
+      "AgenPaz can submit the approved order at a participating store through a payment partner, within the buyer’s spending limit. The agent can then check the result. If the order is still pending, it should wait for confirmation before reporting a sale.",
+  },
+  {
+    question: "How do cards and wallets work with AgenPaz?",
+    answer:
+      "Pivota brings Visa Intelligent Commerce and Mastercard Agent Pay tokens into one integration. A token lets a partner use an eligible card for an approved purchase without sharing the card number with the agent. Supported digital wallets can also serve as funding sources. Availability varies by market, partner, and merchant.",
+  },
+  {
+    question: "How does an AI agent find my products?",
+    answer:
+      "Connect your catalog or share a product feed. Pivota organizes product details, variants, and offers in its Commerce Index so connected agents can match them to a shopper’s request.",
   },
   {
     question: "Do I need to rebuild my store?",
     answer:
-      "No. Pivota layers on top of the storefront, PSP, fulfillment systems, and customer operations merchants already run. No replatforming is required.",
+      "No. You can connect catalogs from Shopify, WooCommerce, Wix, BigCommerce, SHOPLINE, Shoplazza, and Cafe24. Checkout options depend on the store. For marketplaces such as DHgate and Shopee, ask us about coverage for your listings.",
   },
   {
-    question: "Does Pivota replace my storefront?",
+    question: "Can an agent approve a purchase?",
     answer:
-      "No. Pivota is not a storefront replacement. It adds a merchant commerce layer on top of the storefront, checkout, payment, and operations systems already in place.",
+      "No. The agent can request a purchase, but only the buyer can approve it. The current AgenPaz pilot is by invitation for approved agents and stores, with US shipping addresses and payments in US dollars.",
   },
   {
-    question: "What does merchant-native checkout mean here?",
+    question: "What if my store only supports checkout on my site?",
     answer:
-      "It means checkout stays in merchant-controlled systems rather than moving into a marketplace-owned flow. It does not mean every merchant starts there on day one, or that every agent surface runs a fully in-chat checkout. Some flows still use link-out or another merchant-controlled handoff.",
+      "Start with product discovery. Agents can direct shoppers to a product page on your site, where they can use your existing checkout. You can connect more of the checkout process later.",
   },
   {
-    question: "Can I start before merchant-native checkout?",
+    question: "Can I try Pivota without an API key?",
     answer:
-      "Yes. Many merchants start with discovery, feeds, or link-out first. Some merchants are ready to start with merchant-native checkout on day one when their checkout, payment, and execution paths are already in good shape. Pivota works with existing PSP relationships: it routes checkout to the merchant's own payment providers, which authorize the payment, without requiring a storefront rebuild.",
-  },
-  {
-    question: "How much implementation work is required?",
-    answer:
-      "It depends on the rollout stage. Discovery, feeds, and link-out are the lighter starting paths. Deeper checkout, payment, order, and webhook flows usually require more merchant-specific work.",
+      "Yes. The public MCP server lets developers search the catalog, look up products, find alternatives, and read product insights without a key. Orders and checkout require separate access.",
   },
 ] as const;
-
-export const homepageFaqPreviewItems = homepageFaqItems;
 
 export const useCases = [
   {
@@ -448,7 +447,7 @@ export function buildMarketingMetadata({
   path,
   ogTitle = title,
   ogDescription = description,
-  ogImage = "/og-home.svg",
+  ogImage = defaultOgImage,
 }: MarketingMetadataInput): Metadata {
   return {
     title,
@@ -471,7 +470,7 @@ export function buildMarketingMetadata({
           url: ogImage,
           width: 1200,
           height: 630,
-          alt: defaultOgTitle,
+          alt: ogImage === defaultOgImage ? defaultOgTitle : ogTitle,
         },
       ],
     },

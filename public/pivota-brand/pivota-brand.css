@@ -8,7 +8,7 @@
      <span class="pv-logo pv-logo--gradient pv-logo--lg" aria-label="Pivota"></span>
    ───────────────────────────────────────────────────────────────────── */
 
-@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Fredoka:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap");
+/* The portal supplies Inter and Fredoka through next/font. */
 
 :root {
   /* ─── Brand · Purple (PRIMARY) ─────────────────────────────────── */
@@ -61,8 +61,8 @@
   /* NOTE: --p-gradient-logo (pink) from v1 is RETIRED. Do not use. */
 
   /* ─── Type families ────────────────────────────────────────────── */
-  --pv-font-brand:  "Fredoka", -apple-system, BlinkMacSystemFont, system-ui, sans-serif; /* logo + wordmark only */
-  --pv-font-sans:   "Inter", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;   /* product UI */
+  --pv-font-brand:  var(--font-fredoka, "Fredoka"), -apple-system, BlinkMacSystemFont, system-ui, sans-serif; /* logo + wordmark only */
+  --pv-font-sans:   var(--font-inter, "Inter"), -apple-system, BlinkMacSystemFont, system-ui, sans-serif;   /* product UI */
   --pv-font-serif:  "Cormorant Garamond", Georgia, "Times New Roman", serif;             /* editorial display */
   --pv-font-mono:   ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
 

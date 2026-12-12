@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import {
   buildMarketingMetadata,
   comparisonRows,
+  developerSignupPath,
   merchantSignupPath,
   productCards,
   routePaths,
@@ -19,47 +20,47 @@ import { buildBreadcrumbJsonLd, buildServiceJsonLd } from "@/lib/schema";
 const executionLayerFunctions = [
   {
     icon: Database,
-    title: "Commerce Index — structured and queryable",
-    body: "Catalogs, offers, variants, and pricing across connected merchants are indexed so agents can search, resolve, and act — without scraping or polling.",
+    title: "Compare merchant offers with MerchPaz",
+    body: "MerchPaz is Pivota’s commerce graph and decision layer. It connects each product variant to merchant offers, prices, availability, and promotions so agents can quickly choose which offer to recommend.",
   },
   {
     icon: Store,
-    title: "Routes demand into merchant-native checkout",
-    body: "Connects LLM and agent traffic to merchant-controlled checkout and payment flows. Merchants keep their storefront; agents get a clean execution path.",
+    title: "Earn a commission on eligible sales",
+    body: "With MerchPaz’s cost-per-sale (CPS) model, agent platforms earn a commission directly on each eligible sale attributed to their recommendations.",
   },
   {
     icon: CreditCard,
-    title: "Checkout handoff to merchant payment providers",
-    body: "Works with existing PSP relationships instead of replacing the merchant payment stack. Payment state stays synchronized across execution.",
+    title: "Connect payment options through AgenPaz",
+    body: "One integration brings together agentic payment tokens from Visa Intelligent Commerce and Mastercard Agent Pay. Buyers can also fund purchases with supported digital wallets around the world, depending on the market and provider.",
   },
   {
     icon: RefreshCw,
-    title: "Order write-back and measurement",
-    body: "Keeps order state, payment state, and post-purchase continuity connected back to merchant systems. What converted, where it broke, what to fix.",
+    title: "Automate checkout after approval",
+    body: "The buyer reviews the store, item, quantity, shipping address, and maximum charge for each purchase. Once the buyer approves, AgenPaz automates order placement within that limit. Pivota syncs payment and order updates with the store.",
   },
 ] as const;
 
 const heroCapabilityCards = [
   {
     icon: Database,
-    label: "Commerce Index",
-    desc: "Structured, queryable catalog of products, offers, variants, and pricing across connected merchants. Agents search and resolve — no scraping, no polling.",
+    label: "MerchPaz · Offer selection",
+    desc: "Agents compare the same item across stores. Their platforms can earn a commission on eligible sales.",
     iconStyle: "text-primary bg-primary/15 border-primary/30",
     cardStyle: "border-primary/25 bg-gradient-to-br from-primary/10 via-primary/5 to-transparent",
     glow: "shadow-[0_0_24px_rgba(22,163,184,0.12)]",
   },
   {
     icon: Store,
-    label: "Merchant-native checkout",
-    desc: "Agent demand routes into merchant-controlled checkout and payment flows. Merchants keep their storefront; agents get a clean, reliable execution path.",
+    label: "AgenPaz · Automated checkout",
+    desc: "Buyers approve each purchase and its spending limit. AgenPaz places the order through a payment partner.",
     iconStyle: "text-accent bg-accent/15 border-accent/30",
     cardStyle: "border-accent/25 bg-gradient-to-br from-accent/10 via-accent/5 to-transparent",
     glow: "shadow-[0_0_24px_rgba(99,102,241,0.10)]",
   },
   {
     icon: CreditCard,
-    label: "Payment & write-back",
-    desc: "Works with your existing PSP, which authorizes the payment. Payment state and order write-back flow back into your systems — no new payment contract required.",
+    label: "Merchant control",
+    desc: "The store keeps its payment providers, receives order updates, and handles fulfillment and returns.",
     iconStyle: "text-lime-100 bg-lime-200/10 border-lime-200/20",
     cardStyle: "border-white/20 bg-white/[0.055]",
     glow: "shadow-[0_0_24px_rgba(190,242,100,0.08)]",
@@ -75,26 +76,25 @@ const boundaries = [
 ] as const;
 
 export const metadata = buildMarketingMetadata({
-  title: "Merchant Gateway for Agent-Native Commerce | Pivota",
+  title: "MerchPaz and AgenPaz | Pivota Gateway",
   description:
-    "Pivota is the commerce decision and order execution layer for AI agents. It maintains a structured Commerce Index agents can search, routes demand into merchant-native checkout and payment flows, and writes execution state back into existing merchant systems.",
+    "MerchPaz helps AI agents compare offers. Their platforms earn commissions on eligible sales. AgenPaz automates checkout with buyer approval.",
   path: routePaths.merchantGateway,
-  ogImage: "/og-merchants.svg",
 });
 
 const breadcrumbJsonLd = buildBreadcrumbJsonLd([
   { name: "Home", path: routePaths.home },
-  { name: "Commerce execution layer", path: routePaths.merchantGateway },
+  { name: "Pivota Gateway", path: routePaths.merchantGateway },
 ]);
 const serviceJsonLd = buildServiceJsonLd({
-  name: "Pivota Commerce Decision and Order Execution Layer",
+  name: "Pivota Gateway",
   path: routePaths.merchantGateway,
   serviceType: "Commerce decision and order execution layer for AI agents",
 });
 
 export default function MerchantGatewayCategoryPage() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="portal-page min-h-screen">
       <Header />
       <JsonLd id="merchant-gateway-breadcrumb-jsonld" data={breadcrumbJsonLd} />
       <JsonLd id="merchant-gateway-service-jsonld" data={serviceJsonLd} />
@@ -108,35 +108,28 @@ export default function MerchantGatewayCategoryPage() {
               <PageChrome
                 items={[
                   { label: "Home", href: routePaths.home },
-                  { label: "Commerce execution layer" },
+                  { label: "Pivota Gateway" },
                 ]}
               />
 
               <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
                 <div className="space-y-5">
                   <p className="text-sm uppercase tracking-[0.18em] text-primary">
-                    What we build
+                    Pivota Gateway
                   </p>
                   <h1 className="max-w-4xl text-4xl font-bold tracking-tight sm:text-5xl">
-                    The commerce decision and order execution layer for AI agents
+                    From the right offer to an approved order.
                   </h1>
                   <AnswerBlock className="max-w-3xl">
                     <p>
-                      Pivota is the decision and order execution layer between LLM or agent demand and
-                      merchant-native transactions.
-                    </p>
-                    <p className="mt-2">
-                      It maintains a structured Commerce Index agents can search, routes
-                      demand into merchant-native checkout and payment flows, and writes
-                      execution state back into existing merchant systems — without requiring
-                      merchants to rebuild or replatform.
+                      MerchPaz helps AI agents choose the best merchant offer for a shopper’s
+                      needs. At supported stores, AgenPaz automatically places the order once
+                      the shopper approves the purchase and its maximum cost.
                     </p>
                   </AnswerBlock>
                   <p className="max-w-3xl text-sm leading-7 text-foreground/90">
-                    Store platforms such as Shopify, Wix, WooCommerce, and BigCommerce provide
-                    useful native access where available. Pivota adds execution continuity,
-                    Commerce Index queryability, and fallback across checkout, payments, and
-                    write-back.
+                    Pivota works with Shopify, Wix, WooCommerce, and BigCommerce. Merchants
+                    keep their storefront and order management tools.
                   </p>
                   <div className="flex flex-wrap gap-3">
                     <Button asChild className="btn-hero h-11 px-5 text-sm">
@@ -147,6 +140,9 @@ export default function MerchantGatewayCategoryPage() {
                     </Button>
                     <Button asChild variant="outline" className="h-11 px-5 text-sm">
                       <Link href={routePaths.howPivotaWorks}>How Pivota works</Link>
+                    </Button>
+                    <Button asChild variant="outline" className="h-11 px-5 text-sm">
+                      <a href={developerSignupPath}>Developer signup</a>
                     </Button>
                   </div>
                 </div>
@@ -175,25 +171,24 @@ export default function MerchantGatewayCategoryPage() {
                 <div className="grid gap-4 lg:grid-cols-[1fr_1fr] lg:items-start">
                   <div>
                     <p className="text-sm uppercase tracking-[0.18em] text-primary">
-                      Why this layer exists
+                      How it works
                     </p>
                     <h2 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
-                      Merchant execution is still fragmented.
+                      The right offer depends on the details.
                     </h2>
                   </div>
                   <div className="space-y-3 text-sm leading-7 text-muted-foreground">
                     <p>
-                      LLMs and agents can generate demand, but product data, variant logic,
-                      checkout, payment routing, and post-purchase state are not uniformly
-                      available across agent surfaces.
+                      A store might discount a single size or color. A shopper who asks for
+                      another variant needs the price that actually applies to it.
                     </p>
                     <p className="text-foreground/90">
-                      The missing layer is a structured Commerce Index and execution path that
-                      merchants and agents can reliably route through.
+                      MerchPaz uses the Commerce Index to match each store’s price and
+                      promotion to the exact variant the shopper requested.
                     </p>
                     <p>
-                      That is the infrastructure layer that makes agentic commerce executable
-                      for merchants instead of leaving demand stranded at the interface layer.
+                      If the store only supports product links, the shopper can review the
+                      offer and finish the purchase on the merchant’s site.
                     </p>
                   </div>
                 </div>
@@ -203,11 +198,11 @@ export default function MerchantGatewayCategoryPage() {
                 <div className="space-y-2">
                   <p className="text-sm uppercase tracking-[0.18em] text-primary">Products</p>
                   <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-                    Execution layer plus application layer
+                    Build with Pivota or try a shopping agent
                   </h2>
                   <p className="max-w-3xl text-sm leading-7 text-muted-foreground">
-                    Pivota Gateway is the core execution layer product. Shopping Agent and
-                    Creator Agent are application-layer products.
+                    Explore the gateway, see how a shopping agent works, or discover how
+                    creators can share product recommendations.
                   </p>
                 </div>
                 <div className="grid gap-4 md:grid-cols-3">
@@ -261,7 +256,7 @@ export default function MerchantGatewayCategoryPage() {
                 <div className="space-y-2">
                   <p className="text-sm uppercase tracking-[0.18em] text-primary">What Pivota does</p>
                   <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-                    One execution layer across Commerce Index, checkout, and payment-state sync.
+                    How MerchPaz and AgenPaz work together
                   </h2>
                 </div>
                 <div className="grid gap-4 md:grid-cols-2">

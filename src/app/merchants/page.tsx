@@ -2,58 +2,57 @@ import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
-import { buildMarketingMetadata } from "@/lib/marketing";
+import { buildMarketingMetadata, merchantSignupPath } from "@/lib/marketing";
 
 const merchantStages = [
   {
-    title: "Discovery / Link-out",
-    body: "Start fast, make merchant demand paths clearer, and measure incrementality across LLM surfaces.",
+    title: "Share your offers",
+    body: "Connect a catalog feed so MerchPaz can match your prices, available variants, and promotions to a shopper’s request.",
   },
   {
-    title: "Feeds",
-    body: "Improve match accuracy, attribution, and execution controls with more structured catalog inputs.",
+    title: "Reward recommendations",
+    body: "With cost-per-sale (CPS) revenue sharing, agent platforms earn a commission directly on eligible sales attributed to their recommendations.",
   },
   {
-    title: "Merchant-native checkout",
-    body: "Increase conversion while keeping storefront, payment, fulfillment, and customer operations merchant-native.",
+    title: "Accept approved orders",
+    body: "The buyer reviews your store, the item, shipping details, and the maximum charge. After approval, AgenPaz automates checkout within that limit at supported stores.",
   },
 ] as const;
 
 const merchantBoundaries = [
-  "No inventory",
-  "No warehousing",
-  "No last-mile logistics",
-  "No subsidy-driven GMV",
-  "No rebuilding merchant ops",
+  "Inventory and warehousing",
+  "Checkout and payment providers",
+  "Shipping and delivery",
+  "Customer service and returns",
 ] as const;
 
 export const metadata = buildMarketingMetadata({
-  title: "Merchants | Pivota",
+  title: "Make your store shoppable for AI agents | Pivota",
   description:
-    "Connect merchant systems so LLM and agent traffic can route into merchant-native transactions without rebuilding your stack.",
+    "Share offers with AI agents through MerchPaz and accept buyer-approved orders with AgenPaz. Keep your storefront, payment providers, and fulfillment systems.",
   path: "/merchants",
-  ogImage: "/og-merchants.svg",
 });
 
 export default function MerchantsPage() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="portal-page min-h-screen">
       <Header />
 
       <main id="main-content" className="container-max mx-auto px-4 py-16 sm:px-6 lg:px-8">
         <section className="grid gap-10 py-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
           <div className="space-y-6">
-            <p className="text-sm uppercase tracking-[0.24em] text-primary-ink">Merchant surface</p>
+            <p className="text-sm uppercase tracking-[0.24em] text-primary-ink">For merchants</p>
             <h1 className="text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl">
-              Connect merchant systems to LLM and agent demand.
+              Make your store shoppable for AI agents.
             </h1>
             <p className="max-w-3xl text-lg text-muted-foreground">
-              Pivota is the commerce decision and order execution layer for AI agents. It helps merchants become
-              more discoverable, more executable, and more measurable across LLM surfaces.
+              MerchPaz helps agents find and recommend your offers. Start with links to your
+              store or connect AgenPaz to accept automated orders that buyers approve
+              one purchase at a time.
             </p>
             <div className="flex flex-wrap gap-3">
               <Button asChild className="btn-hero">
-                <a href="https://merchant.pivota.cc/login">Merchant Login</a>
+                <a href={merchantSignupPath}>Connect your store</a>
               </Button>
               <Button asChild variant="outline">
                 <Link href="/#contact">Talk to us</Link>
@@ -65,11 +64,11 @@ export default function MerchantsPage() {
                 href="/merchant-gateway-for-agent-native-commerce"
                 className="text-foreground underline underline-offset-4 hover:decoration-primary"
               >
-                how the execution layer works
+                what Pivota connects
               </Link>
-              , how it{" "}
+              ,{" "}
               <Link href="/how-pivota-works" className="text-foreground underline underline-offset-4 hover:decoration-primary">
-                works
+                how it works
               </Link>
               , and why{" "}
               <Link href="/merchant-native-checkout" className="text-foreground underline underline-offset-4 hover:decoration-primary">
@@ -81,11 +80,11 @@ export default function MerchantsPage() {
 
           <div className="card-gradient space-y-4">
             <h2 className="text-2xl font-semibold tracking-tight text-foreground">
-              Built on top of merchant systems
+              What stays under your control
             </h2>
             <p className="text-sm text-muted-foreground">
-              Merchants keep their storefront, fulfillment, and customer operations. Pivota writes
-              orders and payment state back into existing systems.
+              You keep your storefront and the systems you already use. With checkout connected,
+              Pivota sends order and payment updates back to your store.
             </p>
             <ul className="space-y-2 text-sm text-muted-foreground">
               {merchantBoundaries.map((item) => (
@@ -97,7 +96,7 @@ export default function MerchantsPage() {
 
         <section className="space-y-6">
           <h2 className="text-3xl font-bold tracking-tight text-foreground">
-            A practical path to merchant-native transactions
+            How agents bring you sales
           </h2>
           <div className="grid gap-6 md:grid-cols-3">
             {merchantStages.map((stage) => (
