@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import ComparisonTable from "@/components/ComparisonTable";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import JsonLd from "@/components/JsonLd";
@@ -105,28 +106,17 @@ export default function DevelopersRequestTypesPage() {
             </p>
           </div>
 
-          <div className="section-frame overflow-x-auto" tabIndex={0} role="region" aria-label="Request examples">
-            <table className="w-full min-w-[52rem] border-collapse text-left">
-              <thead className="bg-background/80">
-                <tr className="border-b border-border/70">
-                  <th className="px-6 py-4 text-sm font-semibold text-foreground">Request family</th>
-                  <th className="px-6 py-4 text-sm font-semibold text-foreground">Examples</th>
-                  <th className="px-6 py-4 text-sm font-semibold text-foreground">Default path</th>
-                  <th className="px-6 py-4 text-sm font-semibold text-foreground">Why it matters</th>
-                </tr>
-              </thead>
-              <tbody>
-                {requestFamilies.map((item) => (
-                  <tr key={item.family} className="border-b border-border/60 align-top last:border-b-0">
-                    <th scope="row" className="px-6 py-5 text-sm font-medium text-foreground">{item.family}</th>
-                    <td className="px-6 py-5 text-sm leading-7 text-muted-foreground">{item.examples}</td>
-                    <td className="px-6 py-5 text-sm leading-7 text-muted-foreground">{item.path}</td>
-                    <td className="px-6 py-5 text-sm leading-7 text-muted-foreground">{item.summary}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <ComparisonTable
+            label="Request examples"
+            heading="h2"
+            rows={requestFamilies}
+            columns={[
+              { field: "family", label: "Request family" },
+              { field: "examples", label: "Examples" },
+              { field: "path", label: "Default path" },
+              { field: "summary", label: "Why it matters" },
+            ]}
+          />
 
           <div className="flex flex-wrap gap-4 text-sm">
             <Link href={routePaths.developersFirstCall} className="text-primary hover:underline">
