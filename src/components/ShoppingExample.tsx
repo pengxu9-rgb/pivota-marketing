@@ -1,12 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import { Check, CheckCircle2, ChevronRight, Sparkles } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, Check, ChevronRight, RotateCcw, Sparkles } from "lucide-react";
+import { AgenPazDemo } from "@/components/AgenPazDemo";
 import { ProductMark } from "@/components/ProductLogo";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import runner from "@/assets/runner.webp";
 
-const steps = [
+const conversation = [
   {
     id: "find",
     title: "Find a matching product",
@@ -22,14 +24,22 @@ const steps = [
   {
     id: "approval",
     title: "Ask for approval",
-    body: "AgenPaz shows the buyer the store, item, shipping details, and maximum charge. Only the buyer can approve this purchase.",
+    body: "The agent sends an AgenPaz card in the chat. Open it to review the shoes, shipping address, and maximum charge.",
     prompt: "Let’s go with the $22 pair.",
   },
+] as const;
+
+const steps = [
+  ...conversation,
   {
     id: "checkout",
     title: "Place the order",
-    body: "After approval, AgenPaz places the order through a payment partner and returns the result. MerchPaz credits eligible sales to the referring agent for commission.",
-    prompt: "I’ve approved the purchase in AgenPaz.",
+    body: "The buyer approves up to $28, including shipping and tax. AgenPaz then places the order through a payment partner.",
+  },
+  {
+    id: "confirmation",
+    title: "Order confirmation",
+    body: "Stride Supply confirms the order at $26.50. The agent gets the order number, and MerchPaz credits the referral on eligible sales.",
   },
 ] as const;
 
@@ -46,9 +56,49 @@ function ProductSummary() {
 }
 
 export default function ShoppingExample() {
+  const [step, setStep] = useState("find");
+  const [placing, setPlacing] = useState(false);
+  const preview = useRef<HTMLDivElement>(null);
+  const followDemo = useRef(false);
+  const checkout = step === "checkout" || step === "confirmation";
+
+  function selectStep(next: string) {
+    setPlacing(false);
+    setStep(next);
+  }
+
+  function advance(next: string) {
+    followDemo.current = true;
+    selectStep(next);
+  }
+
+  useEffect(() => {
+    if (!placing) return;
+    const timer = window.setTimeout(() => {
+      // Only follow the receipt if the visitor is still watching this demo.
+      const panel = preview.current;
+      if (panel?.contains(document.activeElement)) {
+        const { top, bottom } = panel.getBoundingClientRect();
+        followDemo.current = top < window.innerHeight && bottom > 80;
+      }
+      setPlacing(false);
+      setStep("confirmation");
+    }, 2600);
+    return () => window.clearTimeout(timer);
+  }, [placing]);
+
+  useEffect(() => {
+    if (!followDemo.current && !placing) return;
+    followDemo.current = false;
+    const panel = preview.current?.querySelector<HTMLElement>('[role="tabpanel"][data-state="active"]');
+    panel?.focus({ preventScroll: true });
+    panel?.scrollIntoView({ block: "nearest" });
+  }, [step, placing]);
+
   return (
     <Tabs
-      defaultValue="find"
+      value={step}
+      onValueChange={selectStep}
       orientation="vertical"
       className="mt-10 grid items-center gap-8 md:grid-cols-[0.85fr_1.15fr] lg:gap-20"
     >
@@ -73,8 +123,14 @@ export default function ShoppingExample() {
           </TabsTrigger>
         ))}
       </TabsList>
-      <div className="grid min-h-[420px] content-center rounded-3xl bg-[#f1f0ff] p-4 sm:min-h-[470px] sm:p-8">
-        {steps.map(({ id, prompt }) => (
+      <div
+        ref={preview}
+        className={checkout ? "min-w-0" : "grid min-h-[420px] content-center rounded-3xl bg-[#f1f0ff] p-4 sm:min-h-[470px] sm:p-8"}
+      >
+        <span className="sr-only" aria-live="polite">
+          {placing ? "Placing the sample order." : step === "confirmation" ? "Sample order confirmed for $26.50." : ""}
+        </span>
+        {conversation.map(({ id, prompt }) => (
           <TabsContent key={id} value={id} className="mx-auto mt-0 w-full max-w-[25rem]">
             <p className="mb-4 text-center text-xs font-medium uppercase tracking-[0.14em] text-[var(--pv-primary-800)]">
               Example conversation
@@ -118,32 +174,50 @@ export default function ShoppingExample() {
               )}
               {id === "approval" && (
                 <>
-                  <ProductSummary />
-                  <div className="my-4 flex justify-between border-y border-black/10 py-4">
-                    Stride Supply <strong>$22</strong>
-                  </div>
-                  <p className="flex items-start gap-2 text-sm leading-6 text-zinc-600">
-                    <ProductMark product="AgenPaz" />
-                    Review your delivery address and approve up to $28, including tax and shipping, in
-                    AgenPaz.
+                  <p className="mb-3 text-[15px] leading-6">
+                    Review the $22 pair at Stride Supply and approve up to $28 with shipping and tax.
                   </p>
-                </>
-              )}
-              {id === "checkout" && (
-                <>
-                  <ProductSummary />
-                  <div className="my-4 flex justify-between border-y border-black/10 py-4">
-                    Stride Supply <strong>$26.50 paid</strong>
-                  </div>
-                  <p className="flex items-center gap-2 text-sm font-medium text-[var(--pv-teal-icon)]">
-                    <CheckCircle2 className="size-4 shrink-0" aria-hidden /> Order confirmed by the store
-                  </p>
-                  <p className="mt-2 text-sm text-zinc-600">
-                    Your total includes $4.50 for shipping and tax.
-                  </p>
+                  <button
+                    type="button"
+                    onClick={() => advance("checkout")}
+                    className="group block w-full overflow-hidden rounded-xl border border-black/10 text-left transition-shadow hover:shadow-md"
+                  >
+                    <Image
+                      src="/agenpaz/agenpaz-link-preview-1200x630-white.png"
+                      alt="AgenPaz. Secure checkout, started in chat."
+                      width={1200}
+                      height={630}
+                      unoptimized
+                      className="h-auto w-full"
+                    />
+                    <span className="block border-t border-black/5 bg-zinc-50 p-3">
+                      <span className="flex items-center justify-between gap-2 text-sm font-semibold group-hover:text-primary">
+                        Review your purchase on AgenPaz <ArrowUpRight className="size-4 shrink-0" aria-hidden />
+                      </span>
+                      <span className="mt-1 block text-[13px] text-zinc-600">Stride Supply · 1 item · $28.00</span>
+                    </span>
+                  </button>
                 </>
               )}
             </div>
+          </TabsContent>
+        ))}
+        {(["checkout", "confirmation"] as const).map((id) => (
+          <TabsContent key={id} value={id} className="mt-0 rounded-2xl">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-sm">
+              <p className="font-medium text-primary">Demo only · No real charge</p>
+              <button
+                type="button"
+                onClick={() => advance("approval")}
+                className="inline-flex items-center gap-1.5 py-1 hover:text-primary"
+              >
+                <RotateCcw size={14} aria-hidden /> Replay
+              </button>
+            </div>
+            <AgenPazDemo
+              step={id === "confirmation" ? "done" : placing ? "placing" : "approve"}
+              onApprove={() => setPlacing(true)}
+            />
           </TabsContent>
         ))}
       </div>

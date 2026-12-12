@@ -18,7 +18,6 @@ import {
   developerLoginPath,
   developerSignupPath,
   headerNavItems,
-  merchantSignupPath,
   resourceNavItems,
   routePaths,
 } from "@/lib/marketing";
@@ -101,22 +100,6 @@ const Header = () => {
   const [isAiReadinessCampaignMode, setIsAiReadinessCampaignMode] = useState(false);
   const pathname = normalizePath(usePathname());
   const isAiReadinessPage = pathname === routePaths.aiReadiness;
-  const isDeveloperPage =
-    pathname === routePaths.agentIntegration ||
-    pathname === routePaths.developers ||
-    pathname.startsWith(`${routePaths.developers}/`);
-  const isMerchantPage = [
-    routePaths.merchants, routePaths.merchantOnboarding, routePaths.merchantNativeCheckout,
-    routePaths.promotionReadiness, routePaths.aiReadiness, routePaths.skincareBeautyMerchants,
-    routePaths.doINeedToRebuildMyStore, routePaths.makeProductsDiscoverable,
-    routePaths.startBeforeMerchantNativeCheckout, routePaths.pivotaImplementationEffort,
-    routePaths.pivotaVsShopify, "/help/merchant-app",
-  ].some((url) => pathname === url || pathname.startsWith(`${url}/`));
-  const startHref = isDeveloperPage
-    ? developerSignupPath
-    : isMerchantPage
-      ? merchantSignupPath
-      : pathname === routePaths.home ? "#get-started" : "/#get-started";
 
   useEffect(() => {
     if (!isAiReadinessPage || typeof window === "undefined") {
@@ -215,7 +198,7 @@ const Header = () => {
             asChild
             className="rounded-[10px] bg-zinc-950 px-5 text-sm font-medium text-white hover:bg-[var(--pv-primary)]"
           >
-            <a href={startHref}>
+            <a href={developerSignupPath}>
               Get started <ArrowRight aria-hidden />
             </a>
           </Button>
@@ -260,7 +243,7 @@ const Header = () => {
                 </a>
               ))}
               <a
-                href={startHref}
+                href={developerSignupPath}
                 onClick={() => setIsOpen(false)}
                 className="col-span-2 rounded-lg bg-zinc-950 py-3 text-white"
               >
