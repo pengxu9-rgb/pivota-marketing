@@ -38,7 +38,7 @@ const organizationJsonLd = {
   slogan: valueProposition,
   "@id": `${siteUrl}/#organization`,
   sameAs: ["https://www.linkedin.com/company/pivota-agentic"],
-  logo: `${siteUrl}/pivota-brand/svg/pivota-mark.svg`,
+  logo: `${siteUrl}/pivota-brand/icons/icon-gradient-1024.png`,
   founder: { "@type": "Person", name: founder.name, jobTitle: founder.jobTitle },
 } as const;
 

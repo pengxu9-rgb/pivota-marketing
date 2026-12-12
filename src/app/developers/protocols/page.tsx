@@ -8,26 +8,26 @@ import { buildMarketingMetadata, developerSignupPath, routePaths } from "@/lib/m
 import { buildBreadcrumbJsonLd } from "@/lib/schema";
 
 const protocolLayers = [
-  { title: "MCP (Model Context Protocol)", status: "Public read-only; keyed capabilities are scoped", availability: "Tool and context interface", body: "MCP connects AI applications to tools and context. Pivota exposes four public research tools; keyed checkout requires buyer identity and merchant readiness. MCP does not settle funds or guarantee a tool is implemented.", icon: Cable },
+  { title: "MCP (Model Context Protocol)", status: "Public research · Scoped access", availability: "Tool and context interface", body: "MCP connects AI applications to tools. Pivota offers four public research tools. Checkout requires authentication, a verified buyer and an eligible merchant.", icon: Cable },
   {
     title: "UCP (Universal Commerce Protocol)",
     status: "Live · discovery and search",
-    availability: "Hosted seller door, any agent with a portal API key",
-    body: "Pivota runs a hosted UCP seller door: discover it at commerce.mcp.pivota.cc/.well-known/ucp, then search and read the catalog with your developer-portal key. Checkout through the door is limited: it needs OAuth buyer identity and merchant readiness. Pivota's decision layer is published as the vendor capability cc.pivota.insights.",
+    availability: "Use a developer portal API key",
+    body: "Discover the seller profile at commerce.mcp.pivota.cc/.well-known/ucp and search the catalog. Pivota publishes product insights as cc.pivota.insights. Checkout requires OAuth buyer identity and a supported store.",
     icon: Globe2,
   },
   {
     title: "ACP (Agentic Commerce Protocol)",
     status: "Internal beta",
     availability: "Selected technical-partner workflows",
-    body: "ACP coordinates commerce and checkout interoperability and is a protocol layer used in selected LLM and partner workflows. Core APIs and webhooks remain the production control surface.",
+    body: "ACP helps agents and merchants coordinate checkout. For production integrations, use the REST API and webhooks.",
     icon: Cable,
   },
   {
     title: "AP2 (Agent Payments Protocol)",
     status: "Internal beta",
     availability: "Selected partner and payment workflows",
-    body: "AP2 provides verifiable delegated-payment authorization and trust; it is a protocol layer above standard order and webhook flows. It is not a public self-serve surface in the default developer path.",
+    body: "AP2 lets partners verify delegated payment instructions. Access is limited to selected integrations.",
     icon: ShieldCheck,
   },
   {
@@ -70,7 +70,7 @@ export default function DevelopersProtocolsPage() {
           <div className="bg-site-grid absolute inset-0 opacity-15" />
 
           <div className="section-padding relative">
-            <div className="container-max space-y-6">
+            <div className="container-max space-y-10">
               <PageChrome
                 items={[
                   { label: "Home", href: routePaths.home },
@@ -130,6 +130,7 @@ export default function DevelopersProtocolsPage() {
                     </p>
                   </div>
                   <div className="flex flex-wrap gap-4 text-sm">
+                    <a href={developerSignupPath} className="font-medium text-primary hover:underline">Start building</a>
                     <Link href={routePaths.developersFirstCall} className="text-primary hover:underline">
                       First call
                     </Link>

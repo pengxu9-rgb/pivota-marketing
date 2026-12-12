@@ -58,9 +58,9 @@ export const defaultOgTitle = homepageTitle;
 export const defaultOgDescription = homepageMetaDescription;
 export const defaultOgImage = "/og-shoppable-web.png";
 
-export const aiReadinessTitle = "Can Your Store Win Customers from AI? | Pivota";
+export const aiReadinessTitle = "Can AI agents shop at your store? | Pivota";
 export const aiReadinessMetaDescription =
-  "Connect your store to Pivota and see what is blocking the path from AI agent demand to completed transactions across product resolution, offers, checkout, and payments.";
+  "Check your store URL for agent checkout support. Connect your store for a free review of product variants, promotions, payment options, and order updates.";
 
 export const productNavItems = [
   { label: "MerchPaz", href: "/#merchpaz" },
@@ -120,216 +120,75 @@ export const coreAnswerBlock = [
   "Merchants keep their storefront, payment providers, and fulfillment systems.",
 ] as const;
 
-export const homepageResultStatements = [
-  {
-    title: "Likely blockers",
-    body: "See where catalog, offer, checkout, or payment logic may be getting in the way.",
-  },
-  {
-    title: "What to fix first",
-    body: "Give operators clear next steps instead of a vague score.",
-  },
-  {
-    title: "Continuity gaps",
-    body: "Spot where recommendation, checkout, or payment flows are most likely to drift.",
-  },
-  {
-    title: "Safest next step",
-    body: "Decide whether link-out, feeds, or merchant-native checkout is the right next move.",
-  },
-] as const;
-
-export const productCards = [
-  {
-    title: "Pivota Gateway",
-    eyebrow: undefined,
-    body: "Connect MerchPaz and AgenPaz to your store.",
-    ctaLabel: "Learn more",
-    href: "#pivota-gateway-details",
-  },
-  {
-    title: "Shopping Agent",
-    eyebrow: undefined,
-    body: undefined,
-    urlLabel: "https://www.pivota.cc/shopping-agent",
-    ctaLabel: "Learn more",
-    href: routePaths.shoppingAgent,
-  },
-  {
-    title: "Creator Agent",
-    eyebrow: undefined,
-    body: undefined,
-    urlLabel: "https://www.pivota.cc/creator-agents",
-    ctaLabel: "Learn more",
-    href: routePaths.creatorAgents,
-  },
-] as const;
-
 export const comparisonRows = [
   {
-    label: "Execution layer vs payment gateway",
-    pivota:
-      "Pivota spans merchant discovery, merchant-native checkout handed off to the merchant's own payment providers, and write-back.",
-    alternative: "A payment gateway handles payment processing, not the full commerce execution layer.",
+    label: "Product discovery",
+    pivota: "MerchPaz matches a request to specific variants, prices, stock and promotions across stores.",
+    alternative: "A store search usually compares items in one merchant’s catalog.",
   },
   {
-    label: "Execution layer vs marketplace",
-    pivota:
-      "Pivota routes agent-native demand into merchant-native transactions while merchants keep control of storefront and operations.",
-    alternative: "A marketplace owns the transaction surface and merchant flow.",
+    label: "Recommendations",
+    pivota: "MerchPaz attributes eligible sales to the referring agent platform for a cost-per-sale commission.",
+    alternative: "A product link can direct traffic to a store. Sales attribution requires a separate arrangement.",
   },
   {
-    label: "Execution layer vs checkout-only tool",
-    pivota:
-      "Pivota covers queryability, execution, checkout, payment-state sync, and order write-back.",
-    alternative: "A checkout-only tool covers one step and does not define the execution layer.",
+    label: "Checkout",
+    pivota: "With AgenPaz, the buyer reviews and approves the order. A payment partner helps place it within the approved limit.",
+    alternative: "With a checkout link, the buyer opens the merchant’s site and completes the purchase there.",
   },
 ] as const;
 
-export const faqItems = [
+export const merchantFaqItems = [
   {
-    question: "What is Pivota?",
-    answer: coreAnswerBlock.join(" "),
+    question: "What happens when I connect my store?",
+    answer: "Pivota checks how agents read your product variants, prices, discounts and availability. You can see which details need attention before you share product links or enable checkout.",
   },
   {
-    question: "Does Pivota replace Shopify, Wix, WooCommerce, or BigCommerce?",
-    answer:
-      "No. Pivota works with store platforms such as Shopify, Wix, WooCommerce, BigCommerce, and similar stacks. Merchants keep the storefront platform and operations they already run. Pivota adds a merchant-controlled layer on top of the current stack.",
+    question: "What does merchant-native checkout mean?",
+    answer: "Your store keeps its checkout rules, payment providers, fulfillment and returns. You remain the merchant of record. Pivota routes the purchase through your systems and reports order and payment updates to the agent.",
   },
   {
-    question: "Why connect Pivota if my store platform already supports AI commerce?",
-    answer:
-      "Store-platform access can help merchants reach some AI buying surfaces, whether the storefront runs on Shopify, Wix, WooCommerce, BigCommerce, or another stack. Pivota adds merchant control across product resolution, offer logic, checkout continuity, payments, write-back, measurement, and fallback when native paths are not enough. Platform-native access can be a good starting point. Pivota matters when merchants need more control, continuity, and fallback across more agent surfaces.",
+    question: "How much work does setup take?",
+    answer: "Start by connecting your catalog or sharing a product feed and checking the links to your store. Automated orders also require merchant verification, payment setup and tests for order and payment updates.",
   },
   {
-    question: "Do I need to rebuild my store?",
-    answer:
-      "No. Pivota layers on top of the storefront, PSP, fulfillment systems, and customer operations merchants already run. No replatforming is required.",
+    question: "When is a store’s built-in AI integration enough?",
+    answer: "If the agents you want to reach already have accurate offers and a checkout path you can track, your existing integration may cover your needs. Pivota can help you reach additional agents or handle product matching, promotions and approved orders across channels.",
   },
   {
-    question: "Does Pivota replace my storefront?",
-    answer:
-      "No. Pivota is not a storefront replacement. It adds a merchant commerce layer on top of the storefront, checkout, payment, and operations systems already in place.",
+    question: "Can an agent apply every discount on my site?",
+    answer: "Your store decides which variants, shoppers and carts qualify. For example, a discount shown on a product page may only apply to one size. Promotion readiness checks help you identify those conditions before an agent recommends a price.",
   },
   {
-    question: "Does every merchant get in-agent checkout right away?",
-    answer:
-      "No. Merchant-native checkout is not the universal starting point. Some merchants begin with lighter paths first and deepen later.",
+    question: "Does connecting my catalog guarantee a listing in ChatGPT or another AI app?",
+    answer: "No. Each AI app decides which tools to use and what to recommend. Sharing accurate offers helps agents that use Pivota find and compare your products.",
+  },
+] as const;
+
+export const developerFaqItems = [
+  {
+    question: "How do I integrate MerchPaz and AgenPaz?",
+    answer: "Sign up in the self-service developer portal, create a test API key and use the REST API to list the merchants you can access. Test a quote and checkout in the sandbox. Pivota enables live purchases separately for each partner.",
   },
   {
-    question: "What are the lighter starting paths before deeper checkout?",
-    answer:
-      "Many merchants start with discovery, feeds, or link-out, then expand toward merchant-native checkout when their catalog, checkout, and payment paths are ready.",
+    question: "Which protocols can I use?",
+    answer: "MCP offers four public read-only tools and an authenticated endpoint with additional permissions. UCP supports catalog discovery and search. UCP checkout requires a verified buyer and an eligible store. ACP and AP2 remain in internal beta.",
   },
   {
-    question: "How much implementation work is required?",
-    answer:
-      "It depends on the rollout stage. Discovery, feeds, and link-out are the lighter starting paths. Deeper checkout, payment, order, and webhook flows usually require more merchant-specific work.",
+    question: "Which card network programs does Pivota support?",
+    answer: "Pivota supports Visa Intelligent Commerce and Mastercard Agent Pay. Pivota has completed a live agent-initiated transaction with Visa Intelligent Commerce. Visa Trusted Agent Protocol is separate and remains unsupported.",
   },
   {
-    question: "What does merchant-native checkout mean here?",
-    answer:
-      "It means checkout stays in merchant-controlled systems rather than moving into a marketplace-owned flow. It does not mean every merchant starts there on day one, or that every agent surface runs a fully in-chat checkout. Some flows still use link-out or another merchant-controlled handoff.",
+    question: "How do I know when a purchase succeeds?",
+    answer: "Check order and payment status through the API or verified webhooks. A checkout link only tells you the checkout is ready. Wait for confirmation before telling the buyer the order was placed or paid.",
   },
   {
-    question: "What stays in my current stack if I use Pivota?",
-    answer:
-      "Merchants keep their storefront, PSP relationships, fulfillment systems, and customer operations. Pivota works on top of that stack.",
+    question: "What can I track with webhooks?",
+    answer: "Subscribe to the events available for your account, including order creation, payment updates, cancellations and refunds. Verify each signature and check delivery history in the portal.",
   },
   {
-    question: "When is a store platform alone enough, and when should I add Pivota?",
-    answer:
-      "A store platform can be enough when its native path already fits the business. Merchants add Pivota when they need stronger control, continuity, staged rollout, and fallback across more agent surfaces.",
-  },
-  {
-    question: "What happens after a merchant connects to Pivota?",
-    answer:
-      "After connection, Pivota shows merchants what is blocking conversion from agent-driven traffic, what to fix first, where continuity breaks, and the safest next path across link-out, feeds, or merchant-native checkout.",
-  },
-  {
-    question: "What do merchants get after onboarding?",
-    answer:
-      "Merchants get a merchant-facing operating view of the agent-to-order path: blockers across product resolution, offers, checkout, payments, and write-back, plus the changes most likely to improve conversion and execution continuity.",
-  },
-  {
-    question: "How does Pivota help improve the path from AI agent demand to completed transactions?",
-    answer:
-      "Pivota helps merchants fix upstream gaps once so downstream agents get a cleaner path to recommend, route, and complete transactions. That includes better product and offer resolution, safer checkout continuity, payment-aware execution, and clearer write-back and measurement.",
-  },
-  {
-    question: "Can I start before merchant-native checkout?",
-    answer:
-      "Yes. Many merchants start with discovery, feeds, or link-out first. Some merchants are ready to start with merchant-native checkout on day one when their checkout, payment, and execution paths are already in good shape. Pivota works with existing PSP relationships: it routes checkout to the merchant's own payment providers, which authorize the payment, without requiring a storefront rebuild.",
-  },
-  {
-    question: "What is the difference between a visible offer and an executable offer?",
-    answer:
-      "A visible offer is something a shopper can see on site. An executable offer is one an agent can reliably match, validate, preserve, and route through a real merchant-native checkout path.",
-  },
-  {
-    question: "Is Promotion Readiness a coupon finder?",
-    answer:
-      "No. Promotion Readiness is the offer and incentive layer of the agent-to-order path. It helps merchants fix what prevents agents from carrying the right offer, eligibility logic, and checkout behavior into real transactions.",
-  },
-  {
-    question: "What can agents call through Pivota today?",
-    answer:
-      "Agents and builders can start with the four public read-only MCP research tools, then use the authenticated REST API for deeper flows. Public request families include search and recommendation, cart and checkout intents, orders, order status, order events, webhooks, and payment-aware execution flows.",
-  },
-  {
-    question: "What is the default integration path?",
-    answer:
-      "REST with API keys and webhooks is the default production path. The pivota-agent package on PyPI is not maintained, so build against the REST contract. Pivota hosts remote MCP endpoints: four public read-only research tools, and a keyed door with scoped capabilities.",
-  },
-  {
-    question: "Which agent commerce protocols does Pivota support?",
-    answer:
-      "MCP (Model Context Protocol) has four public read-only research tools at mcp.pivota.cc/mcp, plus a keyed endpoint with scoped capabilities. UCP (Universal Commerce Protocol) has a live seller door for discovery and catalog search; checkout through it is limited. ACP (Agentic Commerce Protocol) and AP2 (Agent Payments Protocol) workflows are internal beta, not self-serve. Pivota supports Visa Intelligent Commerce (VIC) and Mastercard Agent Pay. Pivota has completed its first real agent-initiated transaction using VIC. Merchants and agent platforms can start setup in the portal. Contact contact@pivota.cc about production access. Visa Trusted Agent Protocol is not supported. Pivota does not author any of these standards.",
-  },
-  {
-    question: "What happens after the first successful call?",
-    answer:
-      "After the first successful call, the next steps are to validate response shape, create the first order or checkout flow, configure webhooks, and confirm that execution updates flow back cleanly.",
-  },
-  {
-    question: "How do webhooks fit into execution?",
-    answer:
-      "Webhooks carry execution and lifecycle signals after the initial call. They help builders observe order creation, payment attempts, payment outcomes, completion, refunds, cancellations, and delivery health.",
-  },
-  {
-    question: "What is a commerce decision and order execution layer for AI agents?",
-    answer:
-      "It is the infrastructure between LLM or agent demand and merchant systems. Pivota makes catalogs queryable via a Commerce Index, routes demand into merchant-native checkout and payment flows, and writes execution state back into merchant systems.",
-  },
-  {
-    question: "How do merchants turn LLM traffic into transactions?",
-    answer:
-      "Pivota helps merchants turn LLM and agent traffic into merchant-native transactions by connecting catalog, checkout, payment, and post-purchase systems into one merchant-controlled execution path.",
-  },
-  {
-    question: "How can merchants become discoverable across ChatGPT and other LLM surfaces?",
-    answer:
-      "Pivota helps merchants become more queryable across LLM surfaces by structuring catalogs, offers, and variants so demand can resolve into an executable merchant path.",
-  },
-  {
-    question: "How do AI agents connect to merchant checkout and payment?",
-    answer:
-      "Pivota connects agent demand to merchant-native checkout and payment flows. Merchants keep existing payment relationships: the merchant's own payment providers authorize and process the payment, while Pivota routes checkout to them, syncs payment state, and writes order updates back to merchant systems.",
-  },
-  {
-    question: "What is agentic commerce?",
-    answer:
-      "Agentic commerce is the broader market term for commerce shaped by LLMs and agents. Pivota is focused on the merchant-controlled execution layer that makes that demand useful for merchants.",
-  },
-  {
-    question: "How is agentic commerce different from agent-native commerce?",
-    answer:
-      "Agentic commerce is the broader market term. Agent-native commerce is the more specific merchant-controlled path that connects demand to catalog, checkout, payment, and post-purchase systems.",
-  },
-  {
-    question: "Is Pivota a marketplace or a checkout-only tool?",
-    answer:
-      "No. Pivota is not a marketplace, and it is not a checkout-only tool. It spans queryability, execution, merchant-native checkout, payment-state sync, and write-back.",
+    question: "Is there a supported Python SDK?",
+    answer: "Use the REST API. The pivota-agent package on PyPI is unmaintained and points to a retired host.",
   },
 ] as const;
 
@@ -379,45 +238,57 @@ export const homepageFaqItems = [
 export const useCases = [
   {
     slug: "ingredient-and-variant-clarity",
-    title: "Ingredient and variant clarity",
-    prompt: "Discoverability and variant readiness",
+    title: "Product variants",
+    prompt: "Do they sell this cleanser in a fragrance-free travel size?",
     summary:
-      "A specialty skin care brand could clean up ingredient and variant structure so downstream agents recommend products more reliably.",
+      "A skincare store can list ingredients and sizes for each variant. MerchPaz helps an agent match the exact formula and bottle size to an in-stock offer.",
+    link: "Skincare and beauty stores",
+    href: routePaths.skincareBeautyMerchants,
   },
   {
     slug: "seasonal-promo-complexity",
-    title: "Seasonal promo complexity",
-    prompt: "Offer and promotion readiness",
+    title: "Seasonal promotions",
+    prompt: "Does the extra 20% off apply to the jacket in blue?",
     summary:
-      "A fashion merchant could tighten fragmented promo logic so downstream agents stop guessing which offer really applies.",
+      "A fashion retailer can specify the colors and sizes included in a sale. The agent can then compare the discounted blue jacket with offers from other stores.",
+    link: "Promotion readiness",
+    href: routePaths.promotionReadiness,
   },
   {
     slug: "eligibility-sensitive-pricing",
-    title: "Eligibility-sensitive pricing",
-    prompt: "Offer and promotion readiness",
+    title: "Member pricing",
+    prompt: "What would I pay without a membership?",
     summary:
-      "A merchant with membership pricing could clarify what is executable versus conditional before scaling AI traffic.",
+      "A beauty brand can publish the regular price alongside a members-only offer. The agent can recommend the public price and explain who qualifies for the discount.",
+    link: "Make offers discoverable",
+    href: routePaths.makeProductsDiscoverable,
   },
   {
     slug: "wallet-and-financing-readiness",
-    title: "Wallet and financing readiness",
-    prompt: "Checkout and payment execution",
+    title: "Payment options",
+    prompt: "Can I pay for these earbuds with my digital wallet?",
     summary:
-      "An electronics retailer could clean up wallet and financing logic before moving toward merchant-native checkout.",
+      "An electronics store can tell agents which payment methods it accepts. Where the market, store, and payment partner support it, the buyer can use an eligible wallet to fund an approved order.",
+    link: "Card and wallet support",
+    href: routePaths.developersProtocols,
   },
   {
     slug: "shipping-and-cart-rule-alignment",
-    title: "Shipping and cart-rule alignment",
-    prompt: "Checkout and payment execution",
+    title: "Shipping costs",
+    prompt: "Can I get both mugs for $25, including delivery?",
     summary:
-      "A home goods merchant could improve cart and shipping readiness so recommended paths stay closer to final checkout reality.",
+      "A home goods store can share its shipping thresholds so the agent can compare totals. At a participating store, the buyer can review the maximum charge in AgenPaz before approving checkout.",
+    link: "How checkout works",
+    href: routePaths.howPivotaWorks,
   },
   {
     slug: "reliability-and-write-back-visibility",
-    title: "Reliability and write-back visibility",
-    prompt: "Measurement and write-back",
+    title: "Order confirmation",
+    prompt: "Did my sneaker order go through?",
     summary:
-      "A footwear merchant could improve execution visibility before scaling agent-driven demand.",
+      "An agent can check the store’s order status and report a pending purchase while it waits for confirmation. MerchPaz attributes qualifying sales to the referring agent platform for commission.",
+    link: "Order updates and webhooks",
+    href: routePaths.developersAuthWebhooks,
   },
 ] as const;
 

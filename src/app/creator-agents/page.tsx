@@ -1,11 +1,11 @@
 import CreatorAgentsContent from "@/components/CreatorAgentsContent";
-import { buildMarketingMetadata } from "@/lib/marketing";
+import { buildMarketingMetadata, routePaths } from "@/lib/marketing";
 
 export const metadata = buildMarketingMetadata({
-  title: "Creator Agent Surface | Pivota",
+  title: "Creator Agents | Pivota",
   description:
-    "Creator-facing agent surfaces built on Pivota's commerce decision and order execution layer.",
-  path: "/creator-agents",
+    "Help followers find the exact product a creator recommends, compare offers, and approve an order. Agent platforms earn commissions on qualifying sales.",
+  path: routePaths.creatorAgents,
 });
 
 export default function CreatorAgentsPage() {

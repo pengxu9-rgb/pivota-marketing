@@ -1,18 +1,17 @@
 ---
 id: agentic-commerce-creators-own-amazon
 title: "Creator agents still need a merchant gateway"
-description: "What agentic commerce means for creator agents, and why they still need a merchant gateway that routes agent-native demand into merchant-native transactions."
+description: "How creator agents can match a recommendation to a merchant offer, earn a commission on a qualifying sale and help a buyer place an order."
 date: 2025-12-05
 author: "Pivota Team"
 tags: ["Agentic Commerce", "Creators", "Influencers", "KOLs", "Monetization", "AI Agents"]
-ogImage: /og-merchants.svg
+updated: 2026-12-12
+ogImage: /og-shoppable-web.png
 ---
 
 **By Pivota Marketing**
 
-# Turning Creators into Their Own Amazon in Agentic Era
-
-Pivota is the **merchant gateway for agent-native commerce**. In market language, creator agents are one surface inside **agentic commerce**. But the product category is more specific: merchants still need a gateway that turns demand into merchant-native transactions.
+**Updated 12 December 2026.** A creator’s AI agent can use [MerchPaz](/#merchpaz) to find the exact product featured in a tutorial and compare merchant offers. A qualifying purchase earns the referring platform a cost-per-sale commission. At supported stores, [AgenPaz](/#agenpaz) places the order once the buyer approves it.
 
 For the last two decades, Amazon has done one big thing extremely well:
 

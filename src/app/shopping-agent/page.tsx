@@ -1,102 +1,88 @@
+import Image from "next/image";
 import Link from "next/link";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+import { ArrowRight } from "lucide-react";
+import runner from "@/assets/runner.webp";
 import AgentSurfacesSwitcher from "@/components/AgentSurfacesSwitcher";
-import { Button } from "@/components/ui/button";
-import { buildMarketingMetadata } from "@/lib/marketing";
-
-const shoppingAgentColumns = [
-  {
-    title: "Unified product view",
-    body: "Turn fragmented product information into a clearer agent-facing view so demand can resolve into an executable merchant path.",
-  },
-  {
-    title: "Confidence layer",
-    body: "Add the context needed to reduce mismatch risk before merchant-native checkout.",
-  },
-  {
-    title: "Merchant-native checkout",
-    body: "Route agent demand into merchant-controlled checkout and payment flows while keeping merchant systems in control.",
-  },
-] as const;
+import Footer from "@/components/Footer";
+import Header from "@/components/Header";
+import { buildMarketingMetadata, developerSignupPath, routePaths } from "@/lib/marketing";
+import styles from "../home.module.css";
 
 export const metadata = buildMarketingMetadata({
-  title: "Shopping Agent Surface | Pivota",
+  title: "Shopping Agent | Pivota",
   description:
-    "An agent-facing surface built on Pivota's commerce decision and order execution layer.",
-  path: "/shopping-agent",
+    "See how a shopping agent uses MerchPaz to compare offers for a specific size and color, then checks out with AgenPaz after the buyer approves.",
+  path: routePaths.shoppingAgent,
 });
 
 export default function ShoppingAgentPage() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="portal-page min-h-screen">
       <Header />
-
-      <main id="main-content" className="container-max mx-auto space-y-16 px-4 py-16 sm:px-6 lg:px-8">
-        <AgentSurfacesSwitcher className="mb-2" />
-
-        <section className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
-          <div className="space-y-6">
-            <p className="text-sm uppercase tracking-[0.24em] text-primary-ink">Agent-facing surface</p>
-            <h1 className="text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl">
-              Pivota Shopping Agent
-            </h1>
-            <p className="max-w-3xl text-lg text-muted-foreground">
-              Pivota Shopping Agent is an agent-facing surface built on the commerce decision and order execution
-              layer for AI agents. It helps route LLM and agent demand into merchant-native
-              transactions.
+      <main id="main-content" className="portal-width py-12 lg:py-20">
+        <AgentSurfacesSwitcher />
+        <section className="grid items-center gap-10 py-12 lg:grid-cols-2 lg:gap-16 lg:py-16">
+          <div>
+            <h1 className={styles.heading}>Pivota Shopping Agent</h1>
+            <p className="mt-5 max-w-xl text-lg leading-8 text-muted-foreground">
+              A shopper wants orange sneakers in size 9 for under $30. Their AI agent can find the
+              right pair, compare prices at stores with that size in stock, and ask the shopper
+              to approve an order.
             </p>
-            <div className="flex flex-wrap gap-3">
-              <Button asChild className="btn-hero">
-                <Link href="/how-pivota-works">See how it works</Link>
-              </Button>
-              <Button asChild variant="outline">
-                <Link href="/merchant-native-checkout">Merchant-native checkout</Link>
-              </Button>
+            <div className={styles.actions}>
+              <Link href={routePaths.howPivotaWorks} className={styles.primary}>
+                See the example <ArrowRight aria-hidden />
+              </Link>
+              <a href={developerSignupPath}>Start building</a>
             </div>
           </div>
+          <figure className="rounded-3xl bg-[var(--pv-primary-50)] px-6 py-8 sm:px-10">
+            <figcaption className="text-center text-sm font-medium text-primary">
+              Example offers for the Retro Runner · US 9
+            </figcaption>
+            <Image
+              src={runner}
+              alt="Orange and cream running shoe"
+              unoptimized
+              priority
+              className="mx-auto w-2/3 max-w-[18rem] mix-blend-multiply"
+            />
+            <dl className="mx-auto max-w-sm divide-y divide-black/10 border-y border-black/10">
+              <div className="flex justify-between py-3 font-semibold text-primary">
+                <dt>Stride Supply</dt>
+                <dd>$22</dd>
+              </div>
+              <div className="flex justify-between py-3">
+                <dt>City Sport</dt>
+                <dd>$26</dd>
+              </div>
+            </dl>
+          </figure>
+        </section>
 
-          <div className="card-gradient space-y-4">
-            <h2 className="text-2xl font-semibold tracking-tight text-foreground">
-              One surface on top of the gateway
-            </h2>
-            <p className="text-sm text-muted-foreground">
-              This route describes an agent-facing surface on top of the same execution layer
-              across catalog, checkout, payment, and post-purchase systems.
+        <div className="grid gap-10 border-t border-black/10 pt-12 md:grid-cols-2 lg:gap-20 lg:pt-16">
+          <section className={styles.product}>
+            <h2>MerchPaz</h2>
+            <h3 className={styles.subheading}>Compare the same shoe at both stores.</h3>
+            <p>
+              MerchPaz connects each offer to a specific product, size, and color. Both stores
+              have the pair, so the agent recommends Stride Supply at $4 less. The agent platform
+              can earn a commission on qualifying sales.
             </p>
-          </div>
-        </section>
-
-        <section className="grid gap-6 md:grid-cols-3">
-          {shoppingAgentColumns.map((column) => (
-            <div key={column.title} className="rounded-2xl border border-border/70 bg-card p-6 shadow-[var(--shadow-card)]">
-              <h2 className="text-xl font-semibold text-foreground">{column.title}</h2>
-              <p className="mt-4 text-sm leading-7 text-muted-foreground">{column.body}</p>
-            </div>
-          ))}
-        </section>
-
-        <section className="card-gradient space-y-3">
-          <h2 className="text-2xl font-semibold tracking-tight text-foreground">
-            Related pages
-          </h2>
-          <p className="text-sm text-muted-foreground">
-            See the core category definition on{" "}
-            <Link
-              href="/merchant-gateway-for-agent-native-commerce"
-              className="text-foreground underline underline-offset-4 hover:decoration-primary"
-            >
-              /merchant-gateway-for-agent-native-commerce
-            </Link>
-            , then follow the execution model on{" "}
-            <Link href="/how-pivota-works" className="text-foreground underline underline-offset-4 hover:decoration-primary">
-              /how-pivota-works
-            </Link>
-            .
-          </p>
-        </section>
+            <Link href={routePaths.merchantGateway}>Explore the platform <ArrowRight aria-hidden /></Link>
+          </section>
+          <section className={styles.product}>
+            <h2>AgenPaz</h2>
+            <h3 className={styles.subheading}>Get approval for the full cost.</h3>
+            <p>
+              The buyer reviews the store, delivery details, and maximum charge, including tax
+              and shipping. After approval, AgenPaz checks out at the participating store through
+              a payment partner and reports the order status to the agent.
+            </p>
+            <Link href={routePaths.merchantNativeCheckout}>Explore merchant checkout <ArrowRight aria-hidden /></Link>
+          </section>
+        </div>
       </main>
-
       <Footer />
     </div>
   );

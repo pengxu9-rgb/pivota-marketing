@@ -6,6 +6,7 @@ import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import JsonLd from "@/components/JsonLd";
+import PlatformList from "@/components/PlatformList";
 import ShoppingExample from "@/components/ShoppingExample";
 import {
   buildMarketingMetadata,
@@ -36,18 +37,6 @@ const homepageServiceJsonLd = {
   }),
   description: homepageMetaDescription,
 };
-
-const platforms = [
-  { name: "Shopify", src: "shopify", width: 130, height: 37 },
-  { name: "WooCommerce", src: "woo", width: 90, height: 23 },
-  { name: "Wix", src: "wix", width: 72, height: 28 },
-  { name: "BigCommerce", src: "bigcommerce", width: 166, height: 37 },
-  { name: "SHOPLINE", src: "shopline", width: 125, height: 20 },
-  { name: "Shoplazza", src: "shoplazza", width: 120, height: 28, href: "https://www.shoplazza.com/" },
-  { name: "DHgate", src: "dhgate", width: 118, height: 22 },
-  { name: "Shopee", src: "shopee", width: 110, height: 35 },
-  { name: "Cafe24", src: "cafe24", width: 112, height: 20 },
-];
 
 export default async function Home({ searchParams }: { searchParams?: Promise<SearchParamRecord> }) {
   const readinessHref = appendSearchParamRecordToPath(routePaths.aiReadiness, await searchParams);
@@ -91,23 +80,7 @@ export default async function Home({ searchParams }: { searchParams?: Promise<Se
           />
         </section>
 
-        <section className={`portal-width ${styles.platforms}`} aria-label="Platforms">
-          <p>Store platforms and marketplaces</p>
-          <ul>
-            {platforms.map(({ name, src, width, height, href }) => {
-              const logo = (
-                <Image
-                  unoptimized
-                  src={`/platforms/${src}.svg`}
-                  width={width}
-                  height={height}
-                  alt={name}
-                />
-              );
-              return <li key={src}>{href ? <a href={href}>{logo}</a> : logo}</li>;
-            })}
-          </ul>
-        </section>
+        <PlatformList />
 
         <div className="portal-width grid gap-14 py-16 md:grid-cols-2 md:gap-10 lg:gap-20 lg:py-24">
           <section id="merchpaz" className={styles.product}>

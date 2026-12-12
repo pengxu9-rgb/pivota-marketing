@@ -47,7 +47,7 @@ const cardClass = "rounded-2xl border border-border/70 bg-background/55 px-4 py-
 
 export default function AirMindsReapPilotPage() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="portal-page min-h-screen">
       <Header />
       <JsonLd id="case-study-breadcrumb-jsonld" data={breadcrumbJsonLd} />
       <JsonLd id="case-study-article-jsonld" data={articleJsonLd} />

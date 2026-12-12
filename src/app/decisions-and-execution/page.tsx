@@ -1,4 +1,66 @@
 import EvidencePage from "@/components/EvidencePage";
-import { buildMarketingMetadata } from "@/lib/marketing";
-export const metadata = buildMarketingMetadata({"title": "Decisions, acceptance and execution evidence | Pivota", "description": "Choose a supported merchant path, understand its limits, and distinguish a checkout handoff from a paid and fulfilled order.", "path": "/decisions-and-execution"});
-export default function Page() { return <EvidencePage title={"Decisions, acceptance and execution evidence"} summary={"Choose a supported merchant path, understand its limits, and distinguish a checkout handoff from a paid and fulfilled order."} sections={[{"title": "From intent to a supported execution path", "body": "Pivota joins commerce context with supported execution interfaces. The Commerce Index is an enabling input: an agent still needs to decide which exact offer is eligible, which merchant-controlled channel can execute it, and what evidence establishes the result. Product research and order execution have separate permission and readiness requirements."}, {"title": "A refusal is useful evidence", "body": "If the requested size or shade is unresolved, obtain the variant ID rather than substituting silently. If the cart spans sellers, split it into permitted seller-specific flows. If a promotion cannot be confirmed for that cart, revalidate it with the merchant. If a capability is advertised but unwired, use a documented alternative or return an explicit limitation."}, {"title": "Keep the stages distinct", "body": "Product evidence \u2192 offer eligibility \u2192 buyer authorization \u2192 checkout handoff \u2192 merchant order acceptance \u2192 payment confirmation \u2192 fulfillment. Record each stage independently. An eligibility assessment is not payment approval; payment approval is not fulfillment. Freshness, coverage and missing evidence should accompany the decision."}]} sources={[{"title": "Public verification path and known limits", "url": "/developers/verify"}, {"title": "Current OpenAPI contract", "url": "https://api.pivota.cc/agent/docs/openapi.json"}, {"title": "UCP Insights capability", "url": "/ucp/insights"}]} faqs={[{"question": "How does an agent choose a merchant and channel?", "answer": "Resolve the exact product, variant and seller, then check the market, currency, current offer terms and supported merchant capabilities. Choose a permitted checkout or handoff path. If eligibility is unknown, ask for the missing input or use a supported link-out; do not infer permission from catalog presence."}, {"question": "What is acceptance intelligence?", "answer": "Acceptance intelligence means assessing whether a merchant, channel and payment path can support the intended purchase before attempting execution. Eligibility is a decision input, not a guarantee of authorization or payment approval. Pivota publishes merchant-capability and product-evidence interfaces; universal merchant acceptance coverage and calibrated approval predictions are not established by the public evidence."}, {"question": "What proves an order succeeded?", "answer": "A recommendation, checkout intent, ready_for_payment session or checkout URL proves only that stage. Confirm the merchant order and payment status through supported order reads and verified webhook events. Fulfillment requires its own evidence. Keep failed and unknown states rather than reporting them as completed purchases."}, {"question": "What should an attribution receipt contain?", "answer": "For evaluation, retain the originating agent or channel, exact product and variant, seller, quote or intent reference, timestamp, consent scope and resulting order reference when available. Attach payment and fulfillment evidence separately. This is an evidence checklist, not a promise of a universal Pivota receipt API or a fabricated sample transaction."}, {"question": "Which capabilities can I test today?", "answer": "Public read-only MCP offers search_catalog, get_product, get_alternatives and get_intel. The authenticated surface requires scoped access; checkout also needs buyer identity and merchant readiness. Some listed MCP order tools remain unwired. Payment completion requires coordinated sandbox credentials. ACP and AP2 are internal beta; merchant-wide acceptance prediction and a universal receipt format are not announced production capabilities."}, {"question": "Does buyer authentication create persistent identity?", "answer": "No. A platform API key identifies the application; buyer authentication supports the permitted transaction. Persistent commerce identity is a separate explicit opt-in. Neither a protocol listing nor a buyer token provides blanket authority to make purchases."}]} />; }
+import { buildMarketingMetadata, routePaths } from "@/lib/marketing";
+
+const title = "From offer selection to order confirmation";
+const summary =
+  "Use MerchPaz to compare offers for the exact item a buyer wants. Where AgenPaz checkout is available, the buyer approves the purchase before the agent places the order.";
+
+export const metadata = buildMarketingMetadata({
+  title: `${title} | Pivota`,
+  description: summary,
+  path: "/decisions-and-execution",
+});
+
+const sections = [
+  {
+    title: "Choose an eligible offer",
+    body: "MerchPaz connects each product and variant to the stores selling it. Compare prices, availability and promotions for the buyer’s market. If the buyer asks for a specific shade, confirm the variant ID before quoting a price. Ask for the missing detail if the shade is unclear.",
+  },
+  {
+    title: "Confirm how the buyer can pay",
+    body: "Check the merchant’s supported checkout routes and revalidate promotions for this cart. Split a multi-seller cart into separate checkouts. For a storefront checkout, send the buyer to the store to finish. For an eligible AgenPaz purchase, show the merchant, items, shipping details and spending limit. After the buyer approves, a payment partner places the order.",
+  },
+  {
+    title: "Report what the merchant confirms",
+    body: "Track the offer, buyer approval, checkout handoff, order acceptance, payment and fulfillment separately. A link gives the buyer a place to pay. Wait for payment confirmation before showing a paid status, and check fulfillment separately before reporting shipment. Keep timestamps and flag stale or missing information.",
+  },
+];
+
+const faqs = [
+  {
+    question: "How does an agent choose a merchant and channel?",
+    answer: "Match the exact product, variant and seller, then check the market, currency, offer terms and supported checkout routes. If eligibility is unclear, ask for the missing input or share an available store link. If a listed tool is unavailable, use a documented alternative or explain the limitation.",
+  },
+  {
+    question: "What is acceptance intelligence?",
+    answer: "It is the check an agent makes before checkout to see whether the merchant, channel and payment method support a purchase. Actual authorization depends on the payment provider. Pivota’s public tools describe product and merchant capabilities without predicting approval for every merchant.",
+  },
+  {
+    question: "What proves an order succeeded?",
+    answer: "A checkout intent, ready_for_payment session or checkout URL leaves payment unconfirmed. Check the merchant order and payment status through order reads and verified webhook events. Keep failed and unknown outcomes visible.",
+  },
+  {
+    question: "What should an attribution receipt contain?",
+    answer: "To review a sale for a possible MerchPaz cost-per-sale commission, keep the referring agent or channel, product, variant, seller, quote or intent reference, timestamp, consent scope and resulting order reference where available. Attach payment and fulfillment records separately. This checklist describes records for evaluation. A universal receipt format is outside the published API.",
+  },
+  {
+    question: "Which capabilities can I test today?",
+    answer: "Public MCP tools include search_catalog, get_product, get_alternatives and get_intel. Authenticated tools require scoped access. MCP checkout also needs a verified buyer and a supported merchant. Some MCP order tools remain unavailable. Coordinate sandbox credentials before completing a test payment. ACP and AP2 are in internal beta.",
+  },
+  {
+    question: "Does buyer authentication create a persistent identity?",
+    answer: "No. An API key identifies the application. Buyer authentication applies to a permitted transaction. Persistent commerce identity requires separate explicit opt-in, and each AgenPaz purchase requires the buyer’s approval.",
+  },
+];
+
+const sources = [
+  { title: "Verify Pivota and check current limits", url: routePaths.developersVerify },
+  { title: "OpenAPI reference", url: "https://api.pivota.cc/agent/docs/openapi.json" },
+  { title: "UCP Insights", url: "/ucp/insights" },
+];
+
+export default function DecisionsAndExecutionPage() {
+  return (
+    <EvidencePage title={title} summary={summary} sections={sections} sources={sources} faqs={faqs} />
+  );
+}

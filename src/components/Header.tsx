@@ -96,11 +96,18 @@ const Header = () => {
     pathname === routePaths.agentIntegration ||
     pathname === routePaths.developers ||
     pathname.startsWith(`${routePaths.developers}/`);
+  const isMerchantPage = [
+    routePaths.merchants, routePaths.merchantOnboarding, routePaths.merchantNativeCheckout,
+    routePaths.promotionReadiness, routePaths.aiReadiness, routePaths.skincareBeautyMerchants,
+    routePaths.doINeedToRebuildMyStore, routePaths.makeProductsDiscoverable,
+    routePaths.startBeforeMerchantNativeCheckout, routePaths.pivotaImplementationEffort,
+    routePaths.pivotaVsShopify, "/help/merchant-app",
+  ].some((url) => pathname === url || pathname.startsWith(`${url}/`));
   const startHref = isDeveloperPage
     ? developerSignupPath
-    : pathname === routePaths.home
-      ? "#get-started"
-      : merchantSignupPath;
+    : isMerchantPage
+      ? merchantSignupPath
+      : pathname === routePaths.home ? "#get-started" : "/#get-started";
 
   useEffect(() => {
     if (!isAiReadinessPage || typeof window === "undefined") {

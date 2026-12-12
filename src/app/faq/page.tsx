@@ -1,17 +1,14 @@
 import Link from "next/link";
-import { ArrowRight, ChevronDown } from "lucide-react";
-import AnswerBlock from "@/components/AnswerBlock";
+import { ArrowRight, Plus } from "lucide-react";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import JsonLd from "@/components/JsonLd";
-import PageChrome from "@/components/PageChrome";
-import QuestionAnswerList from "@/components/QuestionAnswerList";
-import { Button } from "@/components/ui/button";
 import {
   buildMarketingMetadata,
   coreAnswerBlock,
-  faqItems,
+  developerFaqItems,
   homepageFaqItems,
+  merchantFaqItems,
   routePaths,
 } from "@/lib/marketing";
 import { buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/schema";
@@ -23,7 +20,47 @@ export const metadata = buildMarketingMetadata({
   path: routePaths.faq,
 });
 
-const faqJsonLd = buildFaqJsonLd([...homepageFaqItems, ...faqItems]);
+const groups = [
+  {
+    id: "getting-started",
+    title: "Getting started",
+    items: [{ question: "What is Pivota?", answer: coreAnswerBlock.join(" ") }, ...homepageFaqItems],
+    links: [
+      ["How Pivota works", routePaths.howPivotaWorks],
+      ["Use cases", routePaths.useCases],
+      ["What is agentic commerce?", routePaths.whatIsAgenticCommerce],
+      ["What is agent-native commerce?", routePaths.whatIsAgentNativeCommerce],
+    ],
+  },
+  {
+    id: "merchants",
+    title: "For merchants",
+    items: merchantFaqItems,
+    links: [
+      ["Merchant onboarding", routePaths.merchantOnboarding],
+      ["Product discovery", routePaths.makeProductsDiscoverable],
+      ["Store compatibility", routePaths.doINeedToRebuildMyStore],
+      ["Getting started with product links", routePaths.startBeforeMerchantNativeCheckout],
+      ["Implementation steps", routePaths.pivotaImplementationEffort],
+      ["Beauty and skincare", routePaths.skincareBeautyMerchants],
+      ["Promotion readiness", routePaths.promotionReadiness],
+      ["Pivota and Shopify", routePaths.pivotaVsShopify],
+    ],
+  },
+  {
+    id: "developers",
+    title: "For developers",
+    items: developerFaqItems,
+    links: [
+      ["Agent integration", routePaths.agentIntegration],
+      ["First API call", routePaths.developersFirstCall],
+      ["Protocols and payments", routePaths.developersProtocols],
+      ["Authentication and webhooks", routePaths.developersAuthWebhooks],
+    ],
+  },
+] as const;
+
+const faqJsonLd = buildFaqJsonLd(groups.flatMap(({ items }) => [...items]));
 const breadcrumbJsonLd = buildBreadcrumbJsonLd([
   { name: "Home", path: routePaths.home },
   { name: "FAQ", path: routePaths.faq },
@@ -35,139 +72,35 @@ export default function FaqPage() {
       <Header />
       <JsonLd id="faq-jsonld" data={faqJsonLd} />
       <JsonLd id="faq-breadcrumb-jsonld" data={breadcrumbJsonLd} />
-
-      <main id="main-content" className="overflow-hidden">
-        <section className="marketing-hero relative">
-          <div className="bg-site-grid absolute inset-0 opacity-15" />
-
-          <div className="section-padding relative">
-            <div className="container-max space-y-6">
-              <PageChrome
-                items={[
-                  { label: "Home", href: routePaths.home },
-                  { label: "FAQ" },
-                ]}
-              />
-
-              <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
-                <div className="space-y-5">
-                  <p className="text-sm uppercase tracking-[0.18em] text-primary">
-                    Merchant and builder FAQ
-                  </p>
-                  <h1 className="max-w-4xl text-4xl font-bold tracking-tight sm:text-5xl">
-                    How do AI agents shop with Pivota?
-                  </h1>
-                  <AnswerBlock className="max-w-3xl">
-                    <p>{coreAnswerBlock[0]}</p>
-                  </AnswerBlock>
-                  <div className="flex flex-wrap gap-3">
-                    <Button asChild className="btn-hero h-11 px-5 text-sm">
-                      <Link href={routePaths.aiReadiness}>
-                        See what to fix first
-                        <ArrowRight className="ml-1 h-4 w-4" />
-                      </Link>
-                    </Button>
-                    <Button asChild variant="outline" className="h-11 px-5 text-sm">
-                      <Link href={routePaths.agentIntegration}>Agent Integration</Link>
-                    </Button>
-                  </div>
-                </div>
-
-                <div className="section-frame px-6 py-6 sm:px-7">
-                  <h2 className="text-xl font-semibold tracking-tight text-foreground">
-                    Can I start with product discovery?
-                  </h2>
-                  <p className="mt-3 text-sm leading-7 text-muted-foreground">
-                    Yes. Merchants can share a catalog and send shoppers to their store.
-                    Developers can try product search with Pivota’s public, read-only MCP tools.
-                    Automated checkout with AgenPaz requires scoped access, a supported store,
-                    and approval from the verified buyer for each purchase.
-                  </p>
-                </div>
-              </div>
-
-              <div className="space-y-5">
-                <div className="space-y-2">
-                  <p className="text-sm uppercase tracking-[0.18em] text-primary">
-                    Common questions
-                  </p>
-                  <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-                    Getting started with Pivota
-                  </h2>
-                </div>
-                <QuestionAnswerList items={homepageFaqItems} columns={2} />
-              </div>
-
-              <div className="section-frame overflow-hidden px-6 py-4 sm:px-8">
-                <div className="mb-2">
-                  <h2 className="text-2xl font-semibold tracking-tight text-foreground">
-                    More questions
-                  </h2>
-                  <p className="mt-2 text-sm leading-7 text-muted-foreground">
-                    Explore store compatibility, payment providers, order tracking and developer integrations.
-                  </p>
-                </div>
-                {/* Native <details> keeps every answer in the server-rendered HTML (crawlers and
-                    the FAQPage JSON-LD see the same text) and stays collapsible without JS. */}
-                <div>
-                  {faqItems.map((item) => (
-                    <details key={item.question} className="group border-b">
-                      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-left text-base font-medium text-foreground hover:underline [&::-webkit-details-marker]:hidden">
-                        {item.question}
-                        <ChevronDown
-                          aria-hidden="true"
-                          className="h-4 w-4 shrink-0 transition-transform duration-200 group-open:rotate-180"
-                        />
-                      </summary>
-                      <div className="pb-4 text-sm leading-7 text-muted-foreground">{item.answer}</div>
-                    </details>
-                  ))}
-                </div>
-              </div>
-
-              <div className="flex flex-wrap gap-4 text-sm">
-                <Link href={routePaths.merchantOnboarding} className="text-primary hover:underline">
-                  Merchant onboarding
-                </Link>
-                <Link href={routePaths.agentIntegration} className="text-primary hover:underline">
-                  Agent Integration
-                </Link>
-                <Link href={routePaths.useCases} className="text-primary hover:underline">
-                  Use cases
-                </Link>
-                <Link href={routePaths.doINeedToRebuildMyStore} className="text-primary hover:underline">
-                  Do I need to rebuild my store?
-                </Link>
-                <Link href={routePaths.makeProductsDiscoverable} className="text-primary hover:underline">
-                  How to make products discoverable to AI shopping agents
-                </Link>
-                <Link href={routePaths.startBeforeMerchantNativeCheckout} className="text-primary hover:underline">
-                  Can I start before merchant-native checkout?
-                </Link>
-                <Link href={routePaths.pivotaImplementationEffort} className="text-primary hover:underline">
-                  How much implementation work is required?
-                </Link>
-                <Link href={routePaths.skincareBeautyMerchants} className="text-primary hover:underline">
-                  Skincare & beauty merchants
-                </Link>
-                <Link href={routePaths.promotionReadiness} className="text-primary hover:underline">
-                  Promotion readiness
-                </Link>
-                <Link href={routePaths.pivotaVsShopify} className="text-primary hover:underline">
-                  Pivota with Shopify and other store platforms
-                </Link>
-                <Link href={routePaths.whatIsAgenticCommerce} className="text-primary hover:underline">
-                  What is agentic commerce?
-                </Link>
-                <Link href={routePaths.whatIsAgentNativeCommerce} className="text-primary hover:underline">
-                  What is agent-native commerce?
-                </Link>
-              </div>
+      <main id="main-content" className="portal-width">
+        <header className="py-14 lg:py-20">
+          <h1 className="portal-title">Frequently asked <span className="text-primary">questions</span></h1>
+          <nav aria-label="FAQ sections" className="mt-8 flex flex-wrap gap-x-8 gap-y-3 font-medium text-primary">
+            {groups.map(({ id, title }) => <a key={id} href={`#${id}`} className="hover:underline">{title}</a>)}
+          </nav>
+        </header>
+        {groups.map(({ id, title, items, links }) => (
+          <section key={id} id={id} className="grid gap-8 border-t border-border py-12 md:grid-cols-[1fr_1.75fr] md:grid-rows-[auto_1fr] lg:gap-x-20 lg:py-16">
+            <h2 className="text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">{title}</h2>
+            <div className="divide-y divide-border md:col-start-2 md:row-span-2">
+              {items.map(({ question, answer }) => (
+                <details key={question} className="group">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-5 py-5 text-lg font-medium tracking-tight hover:text-primary group-first:pt-1 [&::-webkit-details-marker]:hidden">
+                    {question}<Plus className="size-5 shrink-0 group-open:rotate-45" aria-hidden />
+                  </summary>
+                  <p className="pb-6 pr-5 leading-7 text-zinc-600">{answer}</p>
+                </details>
+              ))}
             </div>
-          </div>
-        </section>
+            <nav aria-label={`${title} guides`} className="grid content-start justify-items-start gap-3 text-sm font-medium text-primary md:col-start-1 md:row-start-2">
+              {links.map(([label, href]) => <Link className="hover:underline" key={href} href={href}>{label}</Link>)}
+            </nav>
+          </section>
+        ))}
+        <Link href="/#contact" className="mb-16 inline-flex items-center gap-2 text-lg font-medium text-primary hover:underline">
+          Still have questions? Contact us <ArrowRight size={18} aria-hidden />
+        </Link>
       </main>
-
       <Footer />
     </div>
   );

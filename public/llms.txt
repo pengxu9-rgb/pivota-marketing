@@ -11,11 +11,11 @@ For complete route discovery, see [sitemap.xml](https://pivota.cc/sitemap.xml).
 ## Primary pages
 
 - [Homepage](https://pivota.cc/): How Pivota connects AI agents to online stores, from product discovery through checkout.
-- [Product / category page](https://pivota.cc/merchant-gateway-for-agent-native-commerce): What the commerce decision and order execution layer does: Commerce Index, checkout routing and write-back over existing merchant systems.
+- [Product / category page](https://pivota.cc/merchant-gateway-for-agent-native-commerce): How MerchPaz compares merchant offers and attributes eligible sales, and how AgenPaz automates buyer-approved orders.
 - [Agent integration](https://pivota.cc/agent-integration): REST, MCP, authentication, webhooks, and execution flows for agent builders; the pivota-agent PyPI package is not maintained, so use REST.
 - [Merchant onboarding](https://pivota.cc/merchant-onboarding): Practical onboarding paths for merchants connecting agent demand to existing systems.
 - [AI readiness](https://pivota.cc/ai-readiness): Readiness check for catalog, offer, checkout, payment, and write-back blockers.
-- [How Pivota works](https://pivota.cc/how-pivota-works): Execution model from demand to discovery, checkout, payment, and measurement.
+- [How Pivota works](https://pivota.cc/how-pivota-works): An example shopping journey from product search and comparison to approval and order confirmation.
 - [FAQ](https://pivota.cc/faq): Plain answers about Pivota, merchant-native checkout, rollout paths, and integrations.
 - [About](https://pivota.cc/about): Company positioning and what Pivota is building.
 - [Blog](https://pivota.cc/blog): Pivota writing on agentic commerce and merchant-controlled execution.
@@ -57,7 +57,9 @@ Pivota does not author any of these standards.
 
 ## Press and announcements
 
-- [Press](https://pivota.cc/press): Dated announcements about Pivota with links to primary sources, and facts for describing Pivota. Founder and CEO: Peng Xu. Pivota does not hold customer funds and is not the merchant of record.
+- [Press](https://pivota.cc/press): Newsroom, partner announcements, [media kit](https://pivota.cc/press#media-kit) and press contact. Founder and CEO: Peng Xu. Pivota does not hold customer funds and is not the merchant of record.
+- 18 November 2026 — [Visa names Pivota among Asia-Pacific collaborators exploring agentic commerce](https://pivota.cc/press/visa-pivota-agentic-commerce-asia-pacific).
+- 5 November 2026 — [Reap, Meitu’s EveLab Insight and Pivota sign a memorandum of understanding on AI beauty shopping](https://pivota.cc/press/reap-meitu-evelab-pivota-agentic-beauty-commerce).
 - 8 October 2026 — [Animoca Brands' AIR and Minds partner with Reap and Pivota to enable identity-powered personalized agentic commerce](https://www.animocabrands.com/announcement/animoca-brands-air-and-minds-partner-with-reap-and-pivota-to-enable-identity-powered-personalized-agentic-commerce) (Animoca Brands press release; also the [AIR blog](https://air3.com/blog/air-minds-reap-pivota-agentic-commerce)). In the proposed architecture, Pivota will provide the merchant decision and order execution layer.
 
 ## Case studies

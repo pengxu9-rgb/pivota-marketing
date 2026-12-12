@@ -1,23 +1,28 @@
+import { ArrowDown, ArrowRight, ArrowUpRight, ChevronDown, Download, Mail } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import JsonLd from "@/components/JsonLd";
-import PageChrome from "@/components/PageChrome";
-import { buildMarketingMetadata, routePaths, siteUrl } from "@/lib/marketing";
+import { buildMarketingMetadata, defaultOgImage, routePaths, siteUrl, valueProposition } from "@/lib/marketing";
 import {
   airMindsReapPilot,
+  companyDescription,
   founder,
   pressAnnouncements,
   pressArticlePath,
+  pressEmail,
   pressIndexModifiedIso,
   pressIndexUpdatedLabel,
+  type PressAnnouncement,
 } from "@/lib/press";
 import { buildBreadcrumbJsonLd } from "@/lib/schema";
+import CopyDescription from "./CopyDescription";
 
 export const metadata = buildMarketingMetadata({
-  title: "Press and announcements | Pivota",
+  title: "Pivota Newsroom | Press and media kit",
   description:
-    "Read Pivota’s latest company news and agentic commerce announcements, including Visa’s Asia-Pacific ecosystem collaboration and the Reap and EveLab Insight beauty commerce MOU.",
+    "Read Pivota news and partner announcements. Find company facts, a media kit, and press contacts for coverage of MerchPaz, AgenPaz, and AI shopping.",
   path: routePaths.press,
 });
 
@@ -30,7 +35,7 @@ const pressJsonLd = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
   "@id": `${siteUrl}${routePaths.press}#page`,
-  name: "Pivota press and announcements",
+  name: "Pivota Newsroom",
   url: `${siteUrl}${routePaths.press}`,
   dateModified: pressIndexModifiedIso,
   about: { "@id": `${siteUrl}/#organization` },
@@ -52,19 +57,86 @@ const pressJsonLd = {
         citation: item.slug ? item.url : undefined,
         mentions: { "@id": `${siteUrl}/#organization` },
         description: item.summary,
+        image: item.slug ? `${siteUrl}${item.image}` : undefined,
       },
     })),
   },
-} as const;
+};
 
-const linkClass = "text-foreground underline underline-offset-4 hover:decoration-primary";
+const textLink = "inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline underline-offset-4";
 
-const facts = [
-  { label: "What Pivota does", value: "Pivota makes the web shoppable for AI agents. MerchPaz, Pivota’s commerce graph and decision layer, helps agents choose among merchant offers. AgenPaz automates checkout at supported stores after the buyer approves each purchase and its spending limit." },
-  { label: "Founder and CEO", value: founder.name },
-  { label: "Funds and merchant of record", value: "Pivota does not hold customer funds and is not the merchant of record. Merchants and their payment providers handle the sale and the funds flow." },
-  { label: "Official website", value: "pivota.cc (pivota-ai.com redirects here)" },
-] as const;
+function Story({ item, featured }: { item: PressAnnouncement; featured: boolean }) {
+  const href = item.slug ? pressArticlePath(item.slug) : item.caseStudyPath ?? item.url;
+  const otherSources = [...item.sources.slice(1), ...(item.socialPosts ?? [])];
+  return (
+    <article
+      id={item.id}
+      className={featured
+        ? "grid items-center gap-7 border-b border-border pb-12 md:col-span-2 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:pb-16"
+        : "space-y-6"}
+    >
+      <Link href={href} tabIndex={-1} aria-label={item.headline} className="group block overflow-hidden rounded-2xl">
+        <Image
+          src={item.image}
+          alt=""
+          width={1200}
+          height={675}
+          unoptimized
+          priority={featured}
+          className={`w-full object-cover motion-safe:transition-transform motion-safe:duration-500 group-hover:scale-[1.025] ${featured ? "aspect-video lg:aspect-[1.55]" : "aspect-video"}`}
+        />
+      </Link>
+      <div>
+        <p className="flex flex-wrap items-center gap-x-3 text-sm text-zinc-600">
+          <span className="font-semibold text-primary">{item.publisher}</span>
+          <span aria-hidden>·</span>
+          <time dateTime={item.dateIso}>{item.dateLabel}</time>
+        </p>
+        <h2 className={`mt-4 text-balance font-semibold leading-[1.13] tracking-[-0.045em] ${featured ? "text-[clamp(1.875rem,3vw,2.625rem)]" : "text-[clamp(1.5rem,2.2vw,1.9rem)]"}`}>
+          <Link className="hover:text-primary" href={href}>{item.headline}</Link>
+        </h2>
+        <p className="mt-4 max-w-2xl leading-7 text-zinc-600">
+          {item.deck}
+        </p>
+        <div className="mt-6 flex flex-wrap gap-x-6 gap-y-4">
+          <Link href={href} className={textLink}>
+            {item.caseStudyPath ? "Read the case study" : "Read the story"} <ArrowRight size={16} aria-hidden />
+          </Link>
+          <a href={item.url} className={textLink}>
+            {item.publisher} release <ArrowUpRight size={16} aria-hidden />
+          </a>
+        </div>
+        {otherSources.length > 0 && (
+          <details className="group mt-5 text-sm">
+            <summary className="inline-flex cursor-pointer items-center gap-2 font-medium text-zinc-600 hover:text-primary">
+              Pilot quote, sources and translations <ChevronDown size={15} className="group-open:rotate-180" aria-hidden />
+            </summary>
+            {item.caseStudyPath === airMindsReapPilot.path && (
+              <figure className="my-5 border-l-2 border-primary pl-4 leading-6">
+                <blockquote>“{airMindsReapPilot.peng.quote}”</blockquote>
+                <figcaption className="mt-3 text-zinc-600">
+                  {founder.name}, {founder.jobTitle} · {airMindsReapPilot.peng.source}
+                </figcaption>
+              </figure>
+            )}
+            <ul className="mt-3 space-y-2">
+              {otherSources.map((link) => (
+                <li key={link.href}><a className="hover:underline" href={link.href}>{link.label}</a></li>
+              ))}
+            </ul>
+          </details>
+        )}
+      </div>
+    </article>
+  );
+}
+
+const mediaFiles = [
+  { name: "Pivota logo", file: "/press/pivota-logo.png", size: "1280 × 320" },
+  { name: "Pivota app icon", file: "/pivota-brand/icons/icon-gradient-1024.png", preview: "/pivota-brand/icons/icon-gradient-128.png", size: "1024 × 1024" },
+  { name: "Pivota mark", file: "/pivota-brand/icons/mark-ink-1024.png", size: "1024 × 1024" },
+  { name: "Company artwork", file: defaultOgImage, size: "1200 × 630" },
+];
 
 export default function PressPage() {
   return (
@@ -72,157 +144,87 @@ export default function PressPage() {
       <Header />
       <JsonLd id="press-breadcrumb-jsonld" data={breadcrumbJsonLd} />
       <JsonLd id="press-collection-jsonld" data={pressJsonLd} />
-
-      <main id="main-content" className="overflow-hidden">
-        <section className="marketing-hero relative">
-          <div className="bg-site-grid absolute inset-0 opacity-15" />
-          <div className="section-padding relative">
-            <div className="container-max space-y-6">
-              <PageChrome items={[{ label: "Home", href: routePaths.home }, { label: "Press" }]} />
-              <div className="space-y-4">
-                <p className="text-sm uppercase tracking-[0.18em] text-primary">Press</p>
-                <h1 className="max-w-4xl text-4xl font-bold tracking-tight sm:text-5xl">
-                  Pivota press and announcements
-                </h1>
-                <p className="max-w-3xl text-base leading-8 text-muted-foreground">
-                  Company news and collaboration announcements, with links to official releases.
-                </p>
-                <p className="text-sm text-muted-foreground">
-                  Last updated <time dateTime={pressIndexModifiedIso}>{pressIndexUpdatedLabel}</time>.
-                </p>
+      <main id="main-content">
+        <div className="portal-width">
+          <header className="flex flex-wrap items-center justify-between gap-6 pb-10 pt-12 sm:pb-14 sm:pt-16">
+            <div>
+              <h1 className="text-[clamp(3rem,6vw,5rem)] font-semibold leading-[1.08] tracking-[-0.06em]">
+                Newsroom<span className="text-primary">.</span>
+              </h1>
+              <p className="mt-3 text-lg text-zinc-600 sm:text-xl">{valueProposition}</p>
+            </div>
+            <div className="flex flex-wrap items-center gap-6">
+              <a href="#media-kit" className="inline-flex items-center gap-2 text-[15px] font-medium hover:text-primary">
+                Media kit <ArrowDown size={17} aria-hidden />
+              </a>
+              <a href={`mailto:${pressEmail}`} className="inline-flex items-center gap-2 rounded-[10px] bg-primary px-4 py-3 text-[15px] font-medium text-white hover:bg-[var(--pv-primary-800)] sm:px-5">
+                <Mail size={17} aria-hidden /> Contact press
+              </a>
+            </div>
+          </header>
+          <section aria-label="Announcements" className="grid gap-x-12 gap-y-12 pb-16 md:grid-cols-2 lg:gap-y-16 lg:pb-24">
+            {pressAnnouncements.map((item, index) => (
+              <Story key={item.id} item={item} featured={index === 0} />
+            ))}
+          </section>
+        </div>
+        <section id="media-kit" className="bg-[#f6f5ff] py-16 lg:py-20">
+          <div className="portal-width">
+            <h2 className="portal-heading">Media kit</h2>
+            <div className="mt-10 grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
+              <div className="space-y-5">
+                <h3 className="text-2xl font-semibold tracking-tight">About Pivota</h3>
+                <CopyDescription text={companyDescription} />
+                <dl className="divide-y divide-black/10 border-y border-black/10 text-[15px]">
+                  {[
+                    ["Founder and CEO", founder.name],
+                    ["Website", <a key="website" className="hover:underline" href={siteUrl}>pivota.cc</a>],
+                    ["Press contact", <a key="contact" className="break-all hover:underline" href={`mailto:${pressEmail}`}>{pressEmail}</a>],
+                  ].map(([label, value]) => (
+                    <div key={String(label)} className="flex flex-wrap justify-between gap-x-5 gap-y-1 py-3.5">
+                      <dt className="text-zinc-600">{label}</dt><dd className="font-medium">{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+              <div>
+                <h3 className="text-2xl font-semibold tracking-tight">Brand assets</h3>
+                <ul className="mt-4 divide-y divide-black/10">
+                  {mediaFiles.map(({ name, file, preview, size }) => (
+                    <li key={file}>
+                      <a download href={file} className="group flex items-center gap-4 py-4 hover:text-primary">
+                        <span className="grid h-16 w-20 shrink-0 place-items-center rounded-lg bg-white sm:h-20 sm:w-28">
+                          <Image unoptimized src={preview ?? file} width={96} height={60} alt="" className="h-12 w-full object-contain sm:h-14" />
+                        </span>
+                        <span className="flex-1 font-medium">
+                          {name}<span className="mt-1 block text-[13px] font-normal text-zinc-600">PNG · {size}</span>
+                        </span>
+                        <span className="sr-only">Download</span>
+                        <Download size={19} aria-hidden />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
-          </div>
-        </section>
-
-        <section className="section-padding bg-gradient-to-b from-card to-background">
-          <div className="container-max space-y-6">
-            <h2 className="text-2xl font-semibold tracking-tight">Announcements</h2>
-            {pressAnnouncements.map((item) => (
-              <article key={item.id} id={item.id} className="section-frame space-y-5 px-6 py-8 sm:px-10">
-                <div className="space-y-2">
-                  <p className="text-sm uppercase tracking-[0.18em] text-primary-ink">
-                    <time dateTime={item.dateIso}>{item.dateLabel}</time> · {item.publisher}
-                    {item.category ? ` · ${item.category}` : null}
-                  </p>
-                  <h3 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
-                    {item.slug ? (
-                      <Link href={pressArticlePath(item.slug)} className={linkClass}>
-                        {item.title}
-                      </Link>
-                    ) : (
-                      <a href={item.url} className={linkClass}>
-                        {item.title}
-                      </a>
-                    )}
-                  </h3>
-                </div>
-                <p className="text-base leading-8 text-muted-foreground">{item.summary}</p>
-                <dl className="text-sm leading-7">
-                  <div className="rounded-2xl border border-border/70 bg-background/55 px-4 py-3">
-                    <dt className="font-semibold text-foreground">Pivota&apos;s role</dt>
-                    <dd className="mt-1 text-muted-foreground">{item.pivotaRole}</dd>
-                  </div>
-                </dl>
-                {item.caseStudyPath === airMindsReapPilot.path ? (
-                  <figure className="border-l-2 border-primary-ink pl-5">
-                    <blockquote className="text-base italic leading-8 text-foreground">
-                      &ldquo;{airMindsReapPilot.peng.quote}&rdquo;
-                    </blockquote>
-                    <figcaption className="mt-2 text-sm text-muted-foreground">
-                      {founder.name}, {founder.jobTitle}, Pivota ({airMindsReapPilot.peng.source})
-                    </figcaption>
-                  </figure>
-                ) : null}
-                <div className="space-y-3 text-sm">
-                  {item.caseStudyPath ? (
-                    <p>
-                      <Link href={item.caseStudyPath} className={linkClass}>
-                        Read the case study
-                      </Link>
-                    </p>
-                  ) : null}
-                  <p className="text-muted-foreground">
-                    Sources:{" "}
-                    {item.sources.map((source, index) => (
-                      <span key={source.href}>
-                        {index > 0 ? " · " : null}
-                        <a href={source.href} className={linkClass}>
-                          {source.label}
-                        </a>
-                      </span>
-                    ))}
-                  </p>
-                  {item.socialPosts && item.socialPosts.length > 0 ? (
-                    <p className="text-muted-foreground">
-                      Posts:{" "}
-                      {item.socialPosts.map((post, index) => (
-                        <span key={post.href}>
-                          {index > 0 ? " · " : null}
-                          <a href={post.href} className={linkClass}>
-                            {post.label}
-                          </a>
-                        </span>
-                      ))}
-                    </p>
-                  ) : null}
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="section-padding bg-gradient-to-b from-background to-card">
-          <div className="container-max">
-            <div className="section-frame space-y-6 px-6 py-8 sm:px-10">
-              <div className="space-y-2">
-                <h2 className="text-2xl font-semibold tracking-tight">Facts for reporters and AI assistants</h2>
-                <p className="text-sm leading-7 text-muted-foreground">
-                  Company information for use in coverage of Pivota.
+            <div className="mt-12 grid gap-8 border-t border-black/10 pt-8 md:grid-cols-2 lg:gap-20">
+              <div className="space-y-2 text-sm leading-6 text-zinc-600">
+                <p>
+                  The store remains the merchant of record. Its payment providers handle the funds.
+                  Pivota does not hold customer funds.
                 </p>
+                <p>Updated <time dateTime={pressIndexModifiedIso}>{pressIndexUpdatedLabel}</time>.</p>
               </div>
-              <dl className="grid gap-3 text-sm leading-7">
-                {facts.map((fact) => (
-                  <div key={fact.label} className="rounded-2xl border border-border/70 bg-background/55 px-4 py-3">
-                    <dt className="font-semibold text-foreground">{fact.label}</dt>
-                    <dd className="mt-1 text-muted-foreground">{fact.value}</dd>
-                  </div>
-                ))}
-                <div className="rounded-2xl border border-border/70 bg-background/55 px-4 py-3">
-                  <dt className="font-semibold text-foreground">Protocol support</dt>
-                  <dd className="mt-1 text-muted-foreground">
-                    Pivota does not author MCP, ACP, AP2 or UCP. Current support status is on the{" "}
-                    <Link href={routePaths.developersProtocols} className={linkClass}>
-                      protocols and compatibility page
-                    </Link>
-                    .
-                  </dd>
-                </div>
-                <div className="rounded-2xl border border-border/70 bg-background/55 px-4 py-3">
-                  <dt className="font-semibold text-foreground">Press contact</dt>
-                  <dd className="mt-1 text-muted-foreground">
-                    <a href="mailto:contact@pivota.cc" className={linkClass}>
-                      contact@pivota.cc
-                    </a>
-                  </dd>
-                </div>
-              </dl>
-              <div className="flex flex-wrap gap-4 text-sm">
-                <Link href={routePaths.about} className={linkClass}>
-                  About Pivota
-                </Link>
-                <Link href={routePaths.caseStudies} className={linkClass}>
-                  Case studies
-                </Link>
-                <Link href={routePaths.developersVerify} className={linkClass}>
-                  Verify Pivota
-                </Link>
+              <div className="flex flex-wrap content-start items-start gap-x-6 gap-y-3">
+                <Link href={routePaths.about} className={textLink}>About Pivota</Link>
+                <Link href={routePaths.caseStudies} className={textLink}>Case studies</Link>
+                <Link href={routePaths.developersProtocols} className={textLink}>Payment support</Link>
+                <Link href={routePaths.developersVerify} className={textLink}>Verify Pivota</Link>
               </div>
             </div>
           </div>
         </section>
       </main>
-
       <Footer />
     </div>
   );

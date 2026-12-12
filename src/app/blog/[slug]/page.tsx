@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import JsonLd from "@/components/JsonLd";
 import { getPostBySlug } from "@/lib/blog";
@@ -45,9 +46,12 @@ export default async function BlogPostPage({ params }: ParamsPromise) {
   } as const;
 
   return (
-    <main id="main-content" className="container-max mx-auto px-4 py-16 sm:px-6 lg:px-8">
+    <main id="main-content" className="portal-width py-10 sm:py-16">
       <JsonLd id="article-jsonld" data={jsonLd} />
-      <article className="prose prose-neutral max-w-3xl rounded-lg border border-border/70 bg-card/80 p-6 shadow-[0_18px_44px_-32px_rgba(34,25,14,0.36)] prose-headings:text-foreground prose-p:text-muted-foreground prose-li:text-muted-foreground prose-strong:text-foreground prose-a:text-foreground prose-a:underline prose-a:underline-offset-4 prose-code:rounded prose-code:bg-background/80 prose-code:px-1.5 prose-code:py-0.5 prose-code:text-foreground prose-pre:border prose-pre:border-border/70 prose-pre:bg-background/80 prose-pre:text-foreground sm:p-8">
+      <div className="mx-auto mb-8 max-w-3xl">
+        <Link href="/blog" className="font-medium text-primary hover:underline">← All articles</Link>
+      </div>
+      <article className="prose prose-neutral mx-auto max-w-3xl prose-h1:tracking-[-0.045em] prose-h1:font-semibold prose-h1:text-[clamp(2rem,4vw,3.25rem)] prose-headings:text-foreground prose-p:text-muted-foreground prose-li:text-muted-foreground prose-strong:text-foreground prose-a:text-foreground prose-a:underline prose-a:underline-offset-4 prose-code:rounded prose-code:bg-background/80 prose-code:px-1.5 prose-code:py-0.5 prose-code:text-foreground prose-pre:border prose-pre:border-border/70 prose-pre:bg-background/80 prose-pre:text-foreground">
         <h1>{post.title}</h1>
         <p className="text-sm text-muted-foreground">
           {new Date(post.date).toLocaleDateString()} · {(post.readingMinutes ?? 3)} min read
