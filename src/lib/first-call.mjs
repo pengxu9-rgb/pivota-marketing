@@ -1,0 +1,54 @@
+// Static shell examples only. Never interpolate application data or real credentials.
+const search = { name: "search_catalog", arguments: { query: "niacinamide serum", market: "US" } };
+
+function example(endpoint, headers, id, params) {
+  const body = params
+    ? { jsonrpc: "2.0", id, method: "tools/call", params }
+    : { jsonrpc: "2.0", id, method: "tools/list" };
+  return [
+    `curl -sS https://${endpoint}/mcp`,
+    '-H "Content-Type: application/json"',
+    ...headers.map(header => `-H "${header}"`),
+    `--data '${JSON.stringify(body, null, 2).replaceAll("\n", "\n  ")}'`,
+  ].join(" \\\n  ");
+}
+
+export const publicSearch = example("mcp.pivota.cc", ["Accept: application/json, text/event-stream"], 1, search);
+export const portalSearch = example("commerce.mcp.pivota.cc", ["X-Agent-API-Key: $PIVOTA_API_KEY"], 1, search);
+
+const sandbox = "sandbox.mcp.pivota.cc";
+const agent = ["X-Agent-API-Key: $PIVOTA_SANDBOX_KEY"];
+const buyer = [...agent, "X-Agent-User-JWT: $PIVOTA_BUYER_JWT"];
+const offer = { merchant_id: "SELLER_ID", product_id: "PRODUCT_ID" };
+
+export const sandboxExamples = {
+  list: example(sandbox, agent, 1),
+  search: example(sandbox, agent, 2, search),
+  product: example(sandbox, agent, 3, { name: "get_product", arguments: offer }),
+  purchase: example(sandbox, buyer, 4, {
+    name: "start_purchase",
+    arguments: {
+      idempotency_key: "UNIQUE_PURCHASE_KEY",
+      ...offer,
+      variant_id: "VARIANT_ID",
+      quantity: 1,
+      expected_unit_price_minor: 1999,
+      expected_currency: "USD",
+      consent_version: "ACCEPTED_TERMS_VERSION",
+      customer_email: "buyer@example.com",
+      shipping_address: {
+        name: "Alex Sample",
+        phone: "+14155550123",
+        address_line1: "123 Example St",
+        city: "San Francisco",
+        state: "CA",
+        postal_code: "94105",
+        country: "US",
+      },
+    },
+  }),
+  order: example(sandbox, buyer, 5, {
+    name: "get_order",
+    arguments: { order_id: "ORDER_ID" },
+  }),
+};

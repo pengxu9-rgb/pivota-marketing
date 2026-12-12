@@ -85,7 +85,9 @@ export default function DevelopersAuthWebhooksPage() {
                   API key auth
                 </h2>
                 <p className="mt-3 text-sm leading-7 text-muted-foreground">
-                  Send your key in the <code className="rounded bg-background px-1.5 py-1 font-mono text-xs text-foreground">X-API-Key</code> header for authenticated REST requests to /agent/v1.
+                  Send <code>X-API-Key</code> for REST requests to /agent/v1.
+                  For MCP API keys, send <code>X-Agent-API-Key</code>.
+                  Sandbox buyer calls also require <code>X-Agent-User-JWT</code>.
                 </p>
               </div>
               <div className="section-frame px-5 py-5">
@@ -96,7 +98,9 @@ export default function DevelopersAuthWebhooksPage() {
                   Webhook lifecycle
                 </h2>
                 <p className="mt-3 text-sm leading-7 text-muted-foreground">
-                  Set a destination URL and subscribe to events. Send a test event, inspect delivery history and retry failures in the developer portal.
+                  For production events, set a destination URL and test delivery in the developer portal.
+                  The <Link href={routePaths.developersFirstCall + "#sandbox"} className="text-primary underline">partner sandbox</Link>{" "}
+                  uses <code>get_order</code> polling and sends no webhooks.
                 </p>
               </div>
             </div>

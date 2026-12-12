@@ -72,7 +72,9 @@ export default function HowPivotaWorksPage() {
             Follow an AI agent shopping for a pair of sneakers. MerchPaz helps it find the right
             offer. Once the buyer approves, AgenPaz places the order at a participating store.
           </p>
-          <ShoppingExample />
+          <div className="mt-8">
+            <ShoppingExample />
+          </div>
         </section>
 
         <section aria-label="How the purchase works" className="grid gap-10 border-y border-black/10 py-14 lg:grid-cols-3 lg:gap-12 lg:py-20">
@@ -93,7 +95,7 @@ export default function HowPivotaWorksPage() {
         <section className="pt-14 lg:pt-20">
           <h2 className={styles.heading}>Try it with your agent or store.</h2>
           <p className="mt-5 max-w-2xl leading-7 text-muted-foreground">
-            Developers can get an API key and test the shopping flow in the sandbox. Merchants
+            Developers can get a catalog API key and request separate sandbox access for checkout. Merchants
             can start with a product feed or a link to their store. Pivota enables live checkout
             separately for each partner.
           </p>

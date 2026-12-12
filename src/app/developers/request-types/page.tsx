@@ -9,6 +9,18 @@ import { buildBreadcrumbJsonLd } from "@/lib/schema";
 
 const requestFamilies = [
   {
+    family: "First authenticated call",
+    examples: "search_catalog",
+    path: "Commerce MCP with X-Agent-API-Key",
+    summary: "Use the production key from the developer portal to run a read-only catalog search.",
+  },
+  {
+    family: "Simulated purchase",
+    examples: "tools/list, search_catalog, get_product, start_purchase, get_order",
+    path: "Partner sandbox MCP",
+    summary: "Use a separate test key and a signed buyer token for checkout. Pass approval links to the buyer and poll get_order for the outcome.",
+  },
+  {
     family: "Authentication and merchant context",
     examples: "GET /agent/v1/merchants",
     path: "REST with X-API-Key",
@@ -23,20 +35,20 @@ const requestFamilies = [
   {
     family: "Cart validation",
     examples: "POST /agent/v1/cart/validate",
-    path: "REST (sandbox for writes)",
+    path: "Production REST",
     summary: "Check items and quantities before starting checkout.",
   },
   {
     family: "Checkout intents",
     examples: "POST /agent/v1/checkout/intents",
-    path: "REST (sandbox for writes)",
+    path: "Production REST",
     summary: "Start checkout with a supported merchant. Check the payment status separately.",
   },
   {
     family: "Orders",
     examples: "POST /agent/v1/orders/create, GET /agent/v1/orders",
     path: "REST",
-    summary: "Create an order from a current quote and check its status with the merchant.",
+    summary: "Get a quote from POST /agent/v1/quotes/preview. Keep items and shipping details identical when you submit the order.",
   },
   {
     family: "Order events",

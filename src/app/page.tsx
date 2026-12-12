@@ -120,10 +120,11 @@ export default async function Home({ searchParams }: { searchParams?: Promise<Se
           </section>
         </div>
 
-        <section className="portal-width border-t border-black/10 py-16 lg:py-24" id="how-it-works">
-          <p className={styles.eyebrow}>How it works</p>
-          <h2 className={styles.heading}>From a question to an order.</h2>
-          <ShoppingExample />
+        <section className="portal-width border-t border-black/10 py-10 lg:py-14" id="how-it-works">
+          <ShoppingExample>
+            <p className="mb-2 text-sm font-semibold text-primary">How it works</p>
+            <h2 className={styles.journeyHeading}>From a question to an order.</h2>
+          </ShoppingExample>
         </section>
 
         <section id="get-started" className="bg-[#211f37] text-white">
@@ -131,9 +132,9 @@ export default async function Home({ searchParams }: { searchParams?: Promise<Se
             <div>
               <h2 className={styles.heading}>Start in one click.</h2>
               <p className="mt-5 max-w-lg leading-7 text-white/80">
-                Connect MerchPaz and AgenPaz through one self-service portal. Get an API key and test the
-                full shopping flow in the sandbox. Pivota enables live purchases for each partner
-                separately.
+                Get an API key in the self-service portal and start searching with MerchPaz.
+                Request separate sandbox access to test AgenPaz checkout.
+                Pivota enables live purchases for each partner.
               </p>
             </div>
             <div className="flex flex-col items-start gap-5 md:justify-self-center">

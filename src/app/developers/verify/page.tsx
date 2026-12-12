@@ -96,12 +96,12 @@ const lanes: Lane[] = [
     title: "Check the route to payment",
     auth: "API key and a buyer identity",
     summary:
-      "These are previously observed responses from authenticated checkout. A payment link leaves the order awaiting payment. Coordinate sandbox credentials before completing a test payment. For automated orders through AgenPaz, the buyer must approve each purchase.",
+      "This example covers production hosted checkout. A payment link leaves the order awaiting payment. Use the separate partner sandbox to simulate a purchase with AgenPaz.",
     steps: [
       {
         call: "initialize, then tools/list",
         expect:
-          "200 on both. This door is stateless: no session header is returned and none is required on later calls. tools/list returns fourteen tools.",
+          "Check the response for errors, then confirm which checkout tools your key can use. The available tools depend on your permissions.",
       },
       {
         call: "get_product",
@@ -156,7 +156,7 @@ const notFailures = [
 
 const knownLimits = [
   "Coverage is strongest in beauty and personal care. Other categories can return few matches, irrelevant results or missing prices. Check relevance for your target category and contact us early if you need more coverage.",
-  "The MCP tools get_order, request_after_sales and cancel_checkout_session appear in tools/list but are currently unavailable. To read order status, use GET /agent/v2/orders/{order_id}.",
+  "For production hosted payment links, check GET /agent/v2/orders/{order_id}. For a simulated purchase started with start_purchase in the partner sandbox, poll get_order.",
   "Use the native MCP endpoint for create_payment_link, recommend_products and variant selection. These are currently unavailable through UCP.",
   "get_alternatives can return fewer alternatives than the requested limit, and an alternative's currency field is currently null — read the anchor's currency until we populate it.",
 ];
@@ -283,7 +283,8 @@ export default function DevelopersVerifyPage() {
                   {lane.id === "checkout" ? (
                     <>
                       <p className="mt-6 text-sm leading-7 text-muted-foreground">
-                        Check the order over REST. The MCP order status tool is currently unavailable.
+                        Check this hosted checkout over REST. For a simulated order, follow the{" "}
+                        <Link href={routePaths.developersFirstCall + "#sandbox"} className="text-primary underline">sandbox guide</Link>.
                       </p>
                       <pre className="mt-3 overflow-x-auto rounded-xl bg-[#211f37] p-4 text-sm leading-6 text-zinc-100">
                         <code>{orderReadSnippet}</code>
@@ -334,8 +335,7 @@ export default function DevelopersVerifyPage() {
                 ))}
               </div>
               <p className="mt-6 text-sm leading-7 text-muted-foreground">
-                Before paying on the hosted page, ask Pivota to confirm that the demo merchant
-                is using test payment credentials.
+                Use a separate sandbox key for simulated purchases. Production checkout can charge a real card.
               </p>
             </div>
           </div>

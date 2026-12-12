@@ -88,8 +88,8 @@ export default function DevelopersProtocolsPage() {
                 </h1>
                 <p className="max-w-3xl text-base leading-8 text-muted-foreground">
                   Search the catalog with public MCP tools. Use the developer portal to set
-                  up authenticated access, test a purchase in the sandbox, and configure
-                  order updates. Live purchases require partner activation and buyer approval.
+                  up authenticated access and configure order updates. Request separate sandbox
+                  credentials to test a purchase. Live purchases require partner activation and buyer approval.
                 </p>
                 <p className="text-sm text-muted-foreground">
                   Updated 12 December 2026. Pivota does not author any of these standards.
@@ -125,7 +125,7 @@ export default function DevelopersProtocolsPage() {
                       Start with the developer portal.
                     </h2>
                     <p className="mt-3 max-w-3xl text-sm leading-7 text-muted-foreground">
-                      Create an API key and try a test order. The portal shows which tools
+                      Create an API key and try a catalog search. The portal shows which tools
                       your agent can use and how to subscribe to order events.
                     </p>
                   </div>
