@@ -1,38 +1,56 @@
-type ComparisonRow = {
+type Column<Row> = { field: keyof Row; label: string };
+
+type ComparisonTableProps<Row> = {
   label: string;
-  pivota: string;
-  alternative: string;
+  rows: readonly Row[];
+  columns: readonly [Column<Row>, ...Column<Row>[]];
+  heading: "h2" | "h3";
 };
 
-type ComparisonTableProps = {
-  rows: readonly ComparisonRow[];
-};
-
-const ComparisonTable = ({ rows }: ComparisonTableProps) => {
+export default function ComparisonTable<Row extends Record<string, string>>({
+  label,
+  rows,
+  columns: [topic, ...details],
+  heading: Heading,
+}: ComparisonTableProps<Row>) {
   return (
-    <div className="section-frame overflow-x-auto" tabIndex={0} role="region" aria-label="Store integration comparison">
-      <table className="w-full min-w-[42rem] border-collapse text-left">
+    <section className="section-frame overflow-hidden text-sm" aria-label={label}>
+      <ul className="divide-y divide-border lg:hidden">
+        {rows.map((row) => (
+          <li key={row[topic.field]} className="p-5 sm:p-6">
+            <Heading className="text-lg font-semibold tracking-tight">{row[topic.field]}</Heading>
+            <dl className="mt-3 grid gap-3 sm:auto-cols-fr sm:grid-flow-col sm:gap-6">
+              {details.map(({ field, label }) => (
+                <div key={label} className="min-w-0">
+                  <dt className="font-semibold text-primary">{label}</dt>
+                  <dd className="mt-1 leading-relaxed text-muted-foreground">{row[field]}</dd>
+                </div>
+              ))}
+            </dl>
+          </li>
+        ))}
+      </ul>
+
+      <table aria-label={label} className="hidden w-full table-fixed border-collapse text-left lg:table">
         <thead className="bg-background/80">
           <tr className="border-b border-border/70">
-            <th className="px-6 py-4 text-sm font-semibold text-foreground">Comparison</th>
-            <th className="px-6 py-4 text-sm font-semibold text-foreground">Pivota</th>
-            <th className="px-6 py-4 text-sm font-semibold text-foreground">Alternative</th>
+            <th scope="col" className="w-48 px-6 py-4 font-semibold">{topic.label}</th>
+            {details.map(({ label }) => (
+              <th key={label} scope="col" className="px-6 py-4 font-semibold">{label}</th>
+            ))}
           </tr>
         </thead>
         <tbody>
           {rows.map((row) => (
-            <tr key={row.label} className="border-b border-border/60 align-top last:border-b-0">
-              <td className="px-6 py-5 text-sm font-medium text-foreground">{row.label}</td>
-              <td className="px-6 py-5 text-sm leading-7 text-muted-foreground">{row.pivota}</td>
-              <td className="px-6 py-5 text-sm leading-7 text-muted-foreground">
-                {row.alternative}
-              </td>
+            <tr key={row[topic.field]} className="border-b border-border/60 align-top last:border-b-0">
+              <th scope="row" className="px-6 py-5 font-medium">{row[topic.field]}</th>
+              {details.map(({ field, label }) => (
+                <td key={label} className="px-6 py-5 leading-7 text-muted-foreground">{row[field]}</td>
+              ))}
             </tr>
           ))}
         </tbody>
       </table>
-    </div>
+    </section>
   );
-};
-
-export default ComparisonTable;
+}

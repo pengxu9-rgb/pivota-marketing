@@ -110,7 +110,16 @@ export default function MerchantGatewayCategoryPage() {
             Start with product links or connect checkout. You remain the merchant of record and
             keep your existing payment providers, inventory, fulfillment and customer service.
           </p>
-          <ComparisonTable rows={comparisonRows} />
+          <ComparisonTable
+            label="Store integration comparison"
+            heading="h3"
+            rows={comparisonRows}
+            columns={[
+              { field: "label", label: "Comparison" },
+              { field: "pivota", label: "Pivota" },
+              { field: "alternative", label: "Alternative" },
+            ]}
+          />
           <div className="flex flex-wrap gap-x-8 gap-y-4 font-medium text-primary">
             <Link href={routePaths.pivotaVsShopify} className="hover:underline">Pivota and Shopify</Link>
             <Link href={routePaths.howPivotaWorks} className="hover:underline">How it works</Link>
