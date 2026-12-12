@@ -1,28 +1,32 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Check, ChevronRight, RotateCcw, Sparkles } from "lucide-react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { ArrowUpRight, Check, RotateCcw, Sparkles } from "lucide-react";
 import { AgenPazDemo } from "@/components/AgenPazDemo";
 import { ProductMark } from "@/components/ProductLogo";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import runner from "@/assets/runner.webp";
+import styles from "./ShoppingExample.module.css";
 
 const conversation = [
   {
     id: "find",
+    label: "Find",
     title: "Find a matching product",
     body: "MerchPaz matches the shopper’s request to the right product and size across connected stores.",
     prompt: "Find me orange sneakers in size 9 for under $30.",
   },
   {
     id: "compare",
+    label: "Compare",
     title: "Compare offers",
     body: "The agent uses MerchPaz to compare the same pair at two stores. Both have size 9, so it recommends the lower price.",
     prompt: "Which store has the best price in my size?",
   },
   {
     id: "approval",
+    label: "Review",
     title: "Ask for approval",
     body: "The agent sends an AgenPaz card in the chat. Open it to review the shoes, shipping address, and maximum charge.",
     prompt: "Let’s go with the $22 pair.",
@@ -33,11 +37,13 @@ const steps = [
   ...conversation,
   {
     id: "checkout",
+    label: "Approve",
     title: "Place the order",
     body: "The buyer approves up to $28, including shipping and tax. AgenPaz then places the order through a payment partner.",
   },
   {
     id: "confirmation",
+    label: "Receipt",
     title: "Order confirmation",
     body: "Stride Supply confirms the order at $26.50. The agent gets the order number, and MerchPaz credits the referral on eligible sales.",
   },
@@ -55,12 +61,22 @@ function ProductSummary() {
   );
 }
 
-export default function ShoppingExample() {
+export default function ShoppingExample({ children }: { children?: ReactNode }) {
   const [step, setStep] = useState("find");
+  const [horizontal, setHorizontal] = useState(false);
   const [placing, setPlacing] = useState(false);
   const preview = useRef<HTMLDivElement>(null);
   const followDemo = useRef(false);
   const checkout = step === "checkout" || step === "confirmation";
+
+  useEffect(() => {
+    // Keep Radix keyboard navigation aligned with the visible step controls.
+    const narrow = window.matchMedia("(max-width: 959px)");
+    const update = () => setHorizontal(narrow.matches);
+    update();
+    narrow.addEventListener("change", update);
+    return () => narrow.removeEventListener("change", update);
+  }, []);
 
   function selectStep(next: string) {
     setPlacing(false);
@@ -99,34 +115,24 @@ export default function ShoppingExample() {
     <Tabs
       value={step}
       onValueChange={selectStep}
-      orientation="vertical"
-      className="mt-10 grid items-center gap-8 md:grid-cols-[0.85fr_1.15fr] lg:gap-20"
+      orientation={horizontal ? "horizontal" : "vertical"}
+      className={styles.journey}
     >
-      <TabsList
-        aria-label="Example shopping journey"
-        className="h-auto flex-col items-stretch justify-start rounded-none border-t border-black/10 bg-transparent p-0"
-      >
-        {steps.map((step, index) => (
-          <TabsTrigger
-            key={step.id}
-            value={step.id}
-            className="group grid grid-cols-[auto_1fr_auto] items-center justify-start gap-x-4 gap-y-2 whitespace-normal rounded-none border-b border-black/10 px-0 py-5 text-left text-zinc-600 data-[state=active]:text-[var(--pv-primary)] data-[state=active]:shadow-none lg:py-7"
-          >
-            <span className="font-mono text-sm">0{index + 1}</span>
-            <span className="text-lg font-semibold tracking-tight group-hover:text-[var(--pv-primary)] lg:text-2xl">
-              {step.title}
-            </span>
-            <ChevronRight className="size-5 group-data-[state=active]:rotate-90" aria-hidden />
-            <span className="col-start-2 hidden text-base font-normal leading-7 text-zinc-600 group-data-[state=active]:block">
-              {step.body}
-            </span>
-          </TabsTrigger>
-        ))}
-      </TabsList>
-      <div
-        ref={preview}
-        className={checkout ? "min-w-0" : "grid min-h-[420px] content-center rounded-3xl bg-[#f1f0ff] p-4 sm:min-h-[470px] sm:p-8"}
-      >
+      <div className={children ? "min-[960px]:pt-4" : "self-center"}>
+        {children}
+        <TabsList aria-label="Example shopping journey" className={styles.steps}>
+          {steps.map(({ id, title, label, body }, index) => (
+            <TabsTrigger key={id} value={id} className={styles.step}>
+              <span className={styles.number} aria-hidden>{index + 1}</span>
+              <span className={styles.short}>{label}</span>
+              <span className={styles.title}>{title}</span>
+              <span className={styles.description}>{body}</span>
+            </TabsTrigger>
+          ))}
+        </TabsList>
+        <p className={styles.caption}>{steps.find(({ id }) => id === step)?.body}</p>
+      </div>
+      <div ref={preview} className={styles.preview} data-checkout={checkout}>
         <span className="sr-only" aria-live="polite">
           {placing ? "Placing the sample order." : step === "confirmation" ? "Sample order confirmed for $26.50." : ""}
         </span>
@@ -204,12 +210,12 @@ export default function ShoppingExample() {
         ))}
         {(["checkout", "confirmation"] as const).map((id) => (
           <TabsContent key={id} value={id} className="mt-0 rounded-2xl">
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-sm">
+            <div className="mb-1 flex flex-wrap items-center justify-between gap-2 text-[13px]">
               <p className="font-medium text-primary">Demo only · No real charge</p>
               <button
                 type="button"
                 onClick={() => advance("approval")}
-                className="inline-flex items-center gap-1.5 py-1 hover:text-primary"
+                className="inline-flex min-h-8 items-center gap-1.5 px-1 hover:text-primary"
               >
                 <RotateCcw size={14} aria-hidden /> Replay
               </button>

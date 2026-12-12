@@ -34,10 +34,10 @@ function Summary({ step }: { step: CheckoutStep }) {
         </dl>
       )}
       <div className={styles.item}>
-        <Image src={runner} unoptimized width={56} height={56} alt="" className="size-14 rounded-xl bg-white object-cover" />
+        <Image src={runner} unoptimized width={44} height={44} alt="" className="size-11 rounded-lg bg-white object-contain" />
         <div>
           <p className="font-semibold">Retro Runner</p>
-          <p className="mt-0.5 text-[13px] opacity-75">Orange / Cream · US 9 · Qty 1</p>
+          <p className="mt-0.5 text-balance text-xs opacity-75">Orange / Cream · US&nbsp;9 · Qty&nbsp;1</p>
         </div>
       </div>
     </div>
@@ -53,7 +53,7 @@ function Approval({ onApprove }: { onApprove: () => void }) {
         <div><dt>Pay with</dt><dd>{card}</dd></div>
         <div>
           <dt>Ship to</dt>
-          <dd>Alex Sample<br />123 Example St<br />Portland ME 04101<br />US</dd>
+          <dd>Alex Sample<br />123 Example St<br />Portland ME 04101, US</dd>
         </div>
       </dl>
       <button type="button" className={styles.approve} onClick={onApprove}>
@@ -70,8 +70,10 @@ function Approval({ onApprove }: { onApprove: () => void }) {
 function Receipt() {
   return (
     <>
-      <span className={styles.success} aria-hidden />
-      <h3>Your order is placed</h3>
+      <h3 className={styles.confirmed}>
+        <span className={styles.success} aria-hidden />
+        Your order is placed
+      </h3>
       <p>Your order at {store} is confirmed.</p>
       <dl className={styles.rows}>
         <div><dt>Order number</dt><dd>#1024</dd></div>
@@ -91,7 +93,7 @@ export function AgenPazDemo({ step, onApprove }: { step: CheckoutStep; onApprove
   return (
     <div className={styles.shell}>
       <div className={styles.bar}>
-        <ProductLogo product="AgenPaz" height={28} />
+        <ProductLogo product="AgenPaz" height={22} />
         <span><LockKeyhole size={14} aria-hidden /> Secure</span>
       </div>
       <p className={styles.context}>Started in your chat</p>
