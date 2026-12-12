@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { ArrowRight, Network, ShieldCheck } from "lucide-react";
+import { ArrowRight, Network } from "lucide-react";
 import ComparisonTable from "@/components/ComparisonTable";
+import { AgenPazLogo } from "@/components/AgenPazLogo";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import JsonLd from "@/components/JsonLd";
@@ -33,8 +34,7 @@ const serviceJsonLd = buildServiceJsonLd({
 
 const products = [
   {
-    name: "MerchPaz",
-    icon: Network,
+    label: <><Network aria-hidden /> MerchPaz</>,
     heading: "Choose an offer for the exact item.",
     details: [
       "MerchPaz connects products, variants and merchant offers in a commerce graph. Its decision layer lets your agent compare current prices, stock and promotions across stores.",
@@ -44,8 +44,7 @@ const products = [
     path: routePaths.developersVerify,
   },
   {
-    name: "AgenPaz",
-    icon: ShieldCheck,
+    label: <AgenPazLogo />,
     heading: "Place the order the buyer approved.",
     details: [
       "The buyer confirms the store, items, quantity, delivery details and maximum charge. At participating stores, AgenPaz then places the order through a payment partner and reports its status.",
@@ -96,9 +95,9 @@ export default function MerchantGatewayCategoryPage() {
           </aside>
         </section>
         <div id="pivota-gateway-details" className="grid gap-14 border-y border-border py-14 md:grid-cols-2 lg:gap-20 lg:py-20">
-          {products.map(({ name, icon: Icon, heading, details, link, path }) => (
-            <section key={name} className={styles.product}>
-              <h2><Icon aria-hidden /> {name}</h2>
+          {products.map(({ label, heading, details, link, path }) => (
+            <section key={path} className={styles.product}>
+              <h2>{label}</h2>
               <h3 className={styles.subheading}>{heading}</h3>
               {details.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
               <Link href={path}>{link} <ArrowRight aria-hidden /></Link>

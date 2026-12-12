@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Layers, Menu, Network, X } from "lucide-react";
+import { AgenPazMark } from "@/components/AgenPazLogo";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -17,7 +18,6 @@ import {
   developerSignupPath,
   headerNavItems,
   merchantSignupPath,
-  productNavItems,
   resourceNavItems,
   routePaths,
 } from "@/lib/marketing";
@@ -47,6 +47,12 @@ function isAiReadinessAdTraffic(search: string) {
   );
 }
 
+const productNavItems = [
+  { label: "MerchPaz", icon: <Network aria-hidden className="size-5 text-[var(--pv-primary)]" />, href: "/#merchpaz" },
+  { label: "AgenPaz", icon: <AgenPazMark />, href: "/#agenpaz" },
+  { label: "Platform overview", icon: <Layers aria-hidden className="size-5" />, href: routePaths.merchantGateway },
+] as const;
+
 const about = { label: "About", href: routePaths.about };
 const logins = [
   { label: "Developer login", href: developerLoginPath },
@@ -58,7 +64,7 @@ function MenuLinks({
   items,
 }: {
   label: string;
-  items: readonly { label: string; href: string }[];
+  items: readonly { label: string; href: string; icon?: ReactNode }[];
 }) {
   return (
     <DropdownMenu>
@@ -77,7 +83,9 @@ function MenuLinks({
             asChild
             className="cursor-pointer rounded-lg px-3 py-2.5 focus:bg-[var(--pv-primary-50)] focus:text-[var(--pv-primary-800)]"
           >
-            <Link href={item.href}>{item.label}</Link>
+            <Link href={item.href} className="gap-2.5">
+              {item.icon}{item.label}
+            </Link>
           </DropdownMenuItem>
         ))}
       </DropdownMenuContent>
@@ -239,8 +247,9 @@ const Header = () => {
                 href={item.href}
                 onClick={() => setIsOpen(false)}
                 aria-current={pathname === item.href ? "page" : undefined}
-                className="py-2.5 text-base font-medium aria-[current=page]:text-[var(--pv-primary)]"
+                className="flex items-center gap-2.5 py-2.5 text-base font-medium aria-[current=page]:text-[var(--pv-primary)]"
               >
+                {"icon" in item && item.icon}
                 {item.label}
               </Link>
             ))}

@@ -1,8 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Network, Plus, ShieldCheck, Store } from "lucide-react";
+import { ArrowRight, Network, Plus, Store } from "lucide-react";
 import globe from "@/assets/shoppable-web.webp";
 import ContactSection from "@/components/ContactSection";
+import { AgenPazLogo } from "@/components/AgenPazLogo";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import JsonLd from "@/components/JsonLd";
@@ -103,9 +104,7 @@ export default async function Home({ searchParams }: { searchParams?: Promise<Se
           </section>
 
           <section id="agenpaz" className={styles.product}>
-            <h2>
-              <ShieldCheck aria-hidden /> AgenPaz
-            </h2>
+            <h2><AgenPazLogo /></h2>
             <h3 className={styles.subheading}>The buyer approves. AgenPaz checks out.</h3>
             <p>
               The buyer reviews the store, items, shipping details, and spending limit. Once they approve,

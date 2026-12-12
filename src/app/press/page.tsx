@@ -132,10 +132,12 @@ function Story({ item, featured }: { item: PressAnnouncement; featured: boolean 
 }
 
 const mediaFiles = [
-  { name: "Pivota logo", file: "/press/pivota-logo.png", size: "1280 × 320" },
-  { name: "Pivota app icon", file: "/pivota-brand/icons/icon-gradient-1024.png", preview: "/pivota-brand/icons/icon-gradient-128.png", size: "1024 × 1024" },
-  { name: "Pivota mark", file: "/pivota-brand/icons/mark-ink-1024.png", size: "1024 × 1024" },
-  { name: "Company artwork", file: defaultOgImage, size: "1200 × 630" },
+  { name: "Pivota logo", file: "/press/pivota-logo.png", detail: "PNG · 1280 × 320" },
+  { name: "Pivota app icon", file: "/pivota-brand/icons/icon-gradient-1024.png", preview: "/pivota-brand/icons/icon-gradient-128.png", detail: "PNG · 1024 × 1024" },
+  { name: "Pivota mark", file: "/pivota-brand/icons/mark-ink-1024.png", detail: "PNG · 1024 × 1024" },
+  { name: "Company artwork", file: defaultOgImage, detail: "PNG · 1200 × 630" },
+  { name: "AgenPaz logo", file: "/agenpaz/agenpaz-lockup-light.svg", detail: "SVG · Light backgrounds" },
+  { name: "AgenPaz logo", file: "/agenpaz/agenpaz-lockup-dark.svg", detail: "SVG · Dark backgrounds", dark: true },
 ];
 
 export default function PressPage() {
@@ -190,14 +192,14 @@ export default function PressPage() {
               <div>
                 <h3 className="text-2xl font-semibold tracking-tight">Brand assets</h3>
                 <ul className="mt-4 divide-y divide-black/10">
-                  {mediaFiles.map(({ name, file, preview, size }) => (
+                  {mediaFiles.map(({ name, file, preview, detail, dark }) => (
                     <li key={file}>
-                      <a download href={file} className="group flex items-center gap-4 py-4 hover:text-primary">
-                        <span className="grid h-16 w-20 shrink-0 place-items-center rounded-lg bg-white sm:h-20 sm:w-28">
+                      <a download href={file} className="flex items-center gap-4 py-3 hover:text-primary">
+                        <span className={`grid h-16 w-20 shrink-0 place-items-center rounded-lg px-1.5 sm:h-20 sm:w-28 ${dark ? "bg-[#211f37]" : "bg-white"}`}>
                           <Image unoptimized src={preview ?? file} width={96} height={60} alt="" className="h-12 w-full object-contain sm:h-14" />
                         </span>
                         <span className="flex-1 font-medium">
-                          {name}<span className="mt-1 block text-[13px] font-normal text-zinc-600">PNG · {size}</span>
+                          {name}<span className="mt-1 block text-[13px] font-normal text-zinc-600">{detail}</span>
                         </span>
                         <span className="sr-only">Download</span>
                         <Download size={19} aria-hidden />

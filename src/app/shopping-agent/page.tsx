@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import runner from "@/assets/runner.webp";
 import AgentSurfacesSwitcher from "@/components/AgentSurfacesSwitcher";
+import { AgenPazLogo } from "@/components/AgenPazLogo";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import { buildMarketingMetadata, developerSignupPath, routePaths } from "@/lib/marketing";
@@ -72,7 +73,7 @@ export default function ShoppingAgentPage() {
             <Link href={routePaths.merchantGateway}>Explore the platform <ArrowRight aria-hidden /></Link>
           </section>
           <section className={styles.product}>
-            <h2>AgenPaz</h2>
+            <h2><AgenPazLogo /></h2>
             <h3 className={styles.subheading}>Get approval for the full cost.</h3>
             <p>
               The buyer reviews the store, delivery details, and maximum charge, including tax

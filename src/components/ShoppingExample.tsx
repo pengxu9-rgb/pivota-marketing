@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { Check, CheckCircle2, ChevronRight, LockKeyhole, Sparkles } from "lucide-react";
+import { Check, CheckCircle2, ChevronRight, Sparkles } from "lucide-react";
+import { AgenPazMark } from "@/components/AgenPazLogo";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import runner from "@/assets/runner.webp";
 
@@ -119,7 +120,7 @@ export default function ShoppingExample() {
                     Stride Supply <strong>$22</strong>
                   </div>
                   <p className="flex items-start gap-2 text-sm leading-6 text-zinc-600">
-                    <LockKeyhole className="mt-1 size-4 shrink-0" aria-hidden />
+                    <AgenPazMark />
                     Review your delivery address and approve up to $28, including tax and shipping, in
                     AgenPaz.
                   </p>

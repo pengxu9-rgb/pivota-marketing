@@ -62,12 +62,6 @@ export const aiReadinessTitle = "Can AI agents shop at your store? | Pivota";
 export const aiReadinessMetaDescription =
   "Check your store URL for agent checkout support. Connect your store for a free review of product variants, promotions, payment options, and order updates.";
 
-export const productNavItems = [
-  { label: "MerchPaz", href: "/#merchpaz" },
-  { label: "AgenPaz", href: "/#agenpaz" },
-  { label: "Platform overview", href: routePaths.merchantGateway },
-] as const;
-
 export const headerNavItems = [
   {
     label: "Merchants",
