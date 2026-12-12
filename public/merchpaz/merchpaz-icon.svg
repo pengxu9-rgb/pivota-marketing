@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280" width="64" height="64" role="img" aria-labelledby="t">
+  <title id="t">MerchPaz app icon</title>
+  <rect width="280" height="280" rx="66" fill="#151b33"/>
+  <g id="mark" transform="translate(-114 -202)" fill="none" stroke-width="24.4" stroke-linecap="round">
+    <path stroke="#f7f9ff" d="M176.5 411V283.2C176.5 274.9 185.4 272.2 190.6 278.9L251.6 359L312.6 278.9C317.8 272.2 326.7 274.9 326.7 283.2V308.1M326.7 366.9V411" stroke-linejoin="bevel"/>
+    <path stroke="#55e6cd" d="M213 354.7H266.7Q282.5 354.7 293.6 343.6L323 314.2Q329.1 308.1 337.8 308.1H349.2"/>
+  </g>
+</svg>

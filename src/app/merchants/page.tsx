@@ -1,115 +1,109 @@
+import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight, Check } from "lucide-react";
+import runner from "@/assets/runner.webp";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { Button } from "@/components/ui/button";
-import { buildMarketingMetadata } from "@/lib/marketing";
+import PlatformList from "@/components/PlatformList";
+import { buildMarketingMetadata, merchantSignupPath, routePaths } from "@/lib/marketing";
+import styles from "../home.module.css";
 
 const merchantStages = [
   {
-    title: "Discovery / Link-out",
-    body: "Start fast, make merchant demand paths clearer, and measure incrementality across LLM surfaces.",
+    title: "Share your offers",
+    body: "Connect your catalog so MerchPaz can match a shopper’s request to the right size, color and price. Start by sending shoppers to your product pages.",
+    path: routePaths.merchantOnboarding,
+    link: "Connect a catalog",
   },
   {
-    title: "Feeds",
-    body: "Improve match accuracy, attribution, and execution controls with more structured catalog inputs.",
+    title: "Reward recommendations",
+    body: "With cost-per-sale (CPS) revenue sharing, agent platforms earn a commission on eligible sales attributed to their recommendations.",
+    path: routePaths.promotionReadiness,
+    link: "Check your offers",
   },
   {
-    title: "Merchant-native checkout",
-    body: "Increase conversion while keeping storefront, payment, fulfillment, and customer operations merchant-native.",
+    title: "Accept approved orders",
+    body: "At supported stores, AgenPaz automates checkout after the buyer reviews the item, store, shipping details and maximum charge, then approves the purchase.",
+    path: routePaths.merchantNativeCheckout,
+    link: "Explore checkout",
   },
-] as const;
-
-const merchantBoundaries = [
-  "No inventory",
-  "No warehousing",
-  "No last-mile logistics",
-  "No subsidy-driven GMV",
-  "No rebuilding merchant ops",
-] as const;
+];
 
 export const metadata = buildMarketingMetadata({
-  title: "Merchants | Pivota",
+  title: "Make your store shoppable for AI agents | Pivota",
   description:
-    "Connect merchant systems so LLM and agent traffic can route into merchant-native transactions without rebuilding your stack.",
-  path: "/merchants",
-  ogImage: "/og-merchants.svg",
+    "Share offers with AI agents through MerchPaz and accept buyer-approved orders with AgenPaz. Keep your storefront, payment providers, and fulfillment systems.",
+  path: routePaths.merchants,
 });
 
 export default function MerchantsPage() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="portal-page min-h-screen">
       <Header />
-
-      <main id="main-content" className="container-max mx-auto px-4 py-16 sm:px-6 lg:px-8">
-        <section className="grid gap-10 py-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
-          <div className="space-y-6">
-            <p className="text-sm uppercase tracking-[0.24em] text-primary-ink">Merchant surface</p>
-            <h1 className="text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl">
-              Connect merchant systems to LLM and agent demand.
-            </h1>
-            <p className="max-w-3xl text-lg text-muted-foreground">
-              Pivota is the commerce decision and order execution layer for AI agents. It helps merchants become
-              more discoverable, more executable, and more measurable across LLM surfaces.
+      <main id="main-content">
+        <section className="portal-width grid items-center gap-10 py-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:py-20">
+          <div>
+            <p className={styles.eyebrow}>For merchants</p>
+            <h1 className="portal-title">Make your store shoppable for <span className="text-primary">AI agents.</span></h1>
+            <p className="mt-6 max-w-lg text-lg leading-8 text-zinc-600">
+              Help agents find the exact item a buyer wants, recommend your offer and send the order to your store.
             </p>
-            <div className="flex flex-wrap gap-3">
-              <Button asChild className="btn-hero">
-                <a href="https://merchant.pivota.cc/login">Merchant Login</a>
-              </Button>
-              <Button asChild variant="outline">
-                <Link href="/#contact">Talk to us</Link>
-              </Button>
+            <div className={styles.actions}>
+              <a className={styles.primary} href={merchantSignupPath}>Connect your store <ArrowRight aria-hidden /></a>
+              <Link href={routePaths.aiReadiness}>Check my store</Link>
             </div>
-            <p className="max-w-3xl text-sm text-muted-foreground">
-              See{" "}
-              <Link
-                href="/merchant-gateway-for-agent-native-commerce"
-                className="text-foreground underline underline-offset-4 hover:decoration-primary"
-              >
-                how the execution layer works
-              </Link>
-              , how it{" "}
-              <Link href="/how-pivota-works" className="text-foreground underline underline-offset-4 hover:decoration-primary">
-                works
-              </Link>
-              , and why{" "}
-              <Link href="/merchant-native-checkout" className="text-foreground underline underline-offset-4 hover:decoration-primary">
-                merchant-native checkout
-              </Link>{" "}
-              matters.
-            </p>
           </div>
-
-          <div className="card-gradient space-y-4">
-            <h2 className="text-2xl font-semibold tracking-tight text-foreground">
-              Built on top of merchant systems
-            </h2>
-            <p className="text-sm text-muted-foreground">
-              Merchants keep their storefront, fulfillment, and customer operations. Pivota writes
-              orders and payment state back into existing systems.
+          <figure className="rounded-2xl bg-[var(--pv-primary-50)] p-5 sm:p-9">
+            <figcaption className="mb-4 text-sm font-medium text-primary">Example product match</figcaption>
+            <p className="max-w-sm text-balance text-2xl font-medium tracking-tight sm:text-3xl">
+              “Find orange running shoes in size 9 for under $30.”
             </p>
-            <ul className="space-y-2 text-sm text-muted-foreground">
-              {merchantBoundaries.map((item) => (
-                <li key={item}>• {item}</li>
-              ))}
-            </ul>
-          </div>
+            <div className="mt-6 flex flex-wrap items-center gap-4 rounded-xl bg-white p-5">
+              <Image src={runner} priority unoptimized className="w-36 max-w-full sm:w-44" alt="Orange and cream running shoe" />
+              <div className="space-y-1">
+                <p className="font-semibold">Stride Supply · $22</p>
+                <p className="text-sm text-zinc-600">Orange / Cream · US 9</p>
+                <p className="flex items-center gap-1 text-sm font-medium text-emerald-800"><Check size={16} aria-hidden /> In stock</p>
+              </div>
+            </div>
+            <Link href="/#how-it-works" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">
+              See how the order works <ArrowRight size={16} aria-hidden />
+            </Link>
+          </figure>
         </section>
-
-        <section className="space-y-6">
-          <h2 className="text-3xl font-bold tracking-tight text-foreground">
-            A practical path to merchant-native transactions
-          </h2>
-          <div className="grid gap-6 md:grid-cols-3">
-            {merchantStages.map((stage) => (
-              <div key={stage.title} className="rounded-2xl border border-border/70 bg-card p-6 shadow-[var(--shadow-card)]">
-                <h3 className="text-xl font-semibold text-foreground">{stage.title}</h3>
-                <p className="mt-4 text-sm leading-7 text-muted-foreground">{stage.body}</p>
+        <PlatformList />
+        <section className="portal-width py-14 lg:py-20">
+          <h2 className="portal-heading">How agents bring you sales</h2>
+          <div className="mt-10 grid gap-10 md:grid-cols-3">
+            {merchantStages.map(({ title, body, link, path }) => (
+              <div key={title} className="flex flex-col items-start">
+                <h3 className="text-2xl font-semibold tracking-[-0.035em]">{title}</h3>
+                <p className="mb-6 mt-4 leading-7 text-zinc-600">{body}</p>
+                <Link className="mt-auto inline-flex items-center gap-2 text-[15px] font-medium text-primary hover:underline" href={path}>
+                  {link} <ArrowRight size={16} aria-hidden />
+                </Link>
               </div>
             ))}
           </div>
         </section>
+        <section className="portal-width grid gap-6 border-t border-border py-14 md:grid-cols-2 lg:py-20">
+          <h2 className="portal-heading">You run the store.</h2>
+          <div className="space-y-5 leading-7 text-zinc-600">
+            <p>
+              Keep your storefront and payment providers. Pivota sends order and payment updates back to your store.
+              Your team manages inventory, fulfillment, customer service and returns.
+            </p>
+            <p>
+              Catalog connections are available for Shopify, WooCommerce, Wix, BigCommerce, SHOPLINE, Shoplazza and Cafe24.
+              Checkout support varies by store. For DHgate or Shopee listings, <Link href="/#contact" className="text-primary underline">ask us about coverage</Link>.
+            </p>
+            <div className="flex flex-wrap gap-x-6 gap-y-2 font-medium text-primary">
+              <Link href={routePaths.merchantGateway} className="hover:underline">Platform overview</Link>
+              <Link href={routePaths.howPivotaWorks} className="hover:underline">How Pivota works</Link>
+            </div>
+          </div>
+        </section>
       </main>
-
       <Footer />
     </div>
   );

@@ -1,34 +1,19 @@
 ---
 id: store-platform-ai-commerce-why-connect-pivota
 title: "If You Already Use a Store Platform’s AI Commerce Features, Why Connect Pivota?"
-description: "Why merchants still need a merchant-controlled layer on top of store platforms such as Shopify, Wix, WooCommerce, and BigCommerce as AI buying surfaces fragment."
+description: "How AI agents can find the right product variant, compare prices and place approved orders through the store you already use."
 date: 2026-04-01
 author: "Pivota Team"
 tags: ["AI Commerce", "Store Platforms", "Shopify", "Wix", "WooCommerce", "BigCommerce"]
-ogImage: /og-merchants.svg
+updated: 2026-12-12
+ogImage: /og-shoppable-web.png
 ---
 
 **By Pivota Team**
 
-# If You Already Use a Store Platform’s AI Commerce Features, Why Connect Pivota?
+**Updated 12 December 2026.** Pivota makes the web shoppable for AI agents. [MerchPaz](/#merchpaz) lets agents match a shopper’s request to your products and compare offers. [AgenPaz](/#agenpaz) can automate checkout at supported stores after the buyer approves the order.
 
-Pivota is the **merchant gateway for agent-native commerce**.
-
-That does not mean merchants should replace their store platform.
-
-It means merchants still need a **merchant-controlled layer** on top of the storefront stack they already run.
-
-If your business already uses a store platform such as **Shopify**, **Wix**, **WooCommerce**, **BigCommerce**, or a custom storefront stack, the right question is not:
-
-> “Should I replace my store platform?”
-
-The better question is:
-
-> “What still needs to happen between agent demand and a completed transaction?”
-
-That is where Pivota fits.
-
----
+Your store platform may already share your catalog with some AI applications. Check whether those agents can identify the exact variant, apply the correct discount and guide the shopper through your checkout. That tells you where a separate connection could help.
 
 ## AI commerce is arriving through many store platforms
 

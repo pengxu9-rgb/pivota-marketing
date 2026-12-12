@@ -4,7 +4,7 @@ import Footer from "@/components/Footer";
 
 export default function BlogLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="portal-page min-h-screen">
       <Header />
       {children}
       <Footer />

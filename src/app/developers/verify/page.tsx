@@ -42,11 +42,11 @@ type Lane = {
 const lanes: Lane[] = [
   {
     id: "index",
-    eyebrow: "Lane 1",
-    title: "Commerce index",
+    eyebrow: "Step 1",
+    title: "Search the catalog",
     auth: "No authentication",
     summary:
-      "The open tier. No signup, no key, no coordination — if your agent can make an HTTP request it can finish this lane.",
+      "List the available tools and search for a product. Keep its product_id for the next step.",
     steps: [
       {
         call: "GET /.well-known/ucp",
@@ -67,36 +67,36 @@ const lanes: Lane[] = [
   },
   {
     id: "decision",
-    eyebrow: "Lane 2",
-    title: "Decision layer",
-    auth: "Open tier, or API key for the full surface",
+    eyebrow: "Step 2",
+    title: "Compare options with MerchPaz",
+    auth: "API key for recommend_products",
     summary:
-      "Search is a commodity. The reason to route through Pivota is that we hold grounded claims about products and can compare them.",
+      "Check the evidence for a recommendation and compare alternatives against the buyer’s needs and budget.",
     steps: [
       {
         call: "get_intel",
         expect:
-          "A review-grounded block: whether the product is reviewed, what it is best for, and why. Claims are attached to evidence rather than generated on demand.",
+          "The review status and any available evidence about who the product suits and why.",
       },
       {
         call: "get_alternatives",
         expect:
-          "An anchor plus alternatives, each carrying a price relationship to the anchor and a grade. This is substitution logic a search index cannot give you.",
+          "The original product and alternatives. Each match includes an evidence grade and a price comparison with the original.",
       },
       {
         call: "recommend_products",
         expect:
-          "A reasoned shortlist from a need in the buyer's own words rather than a product name. Runs a model — allow up to 30s on a cold call, and keep it off your critical path. A budget is enforced only when sent as a number nested at constraints.price_max; a top-level price_max or a prose budget is not enforced.",
+          "A shortlist based on the buyer’s request, with reasons for each choice. A cold call can take up to 30s, so run it outside time-sensitive steps. To enforce a budget, pass a number in constraints.price_max. A top-level price_max or a written budget has no effect.",
       },
     ],
   },
   {
     id: "checkout",
-    eyebrow: "Lane 3",
-    title: "Checkout routing",
+    eyebrow: "Step 3",
+    title: "Check the route to payment",
     auth: "API key and a buyer identity",
     summary:
-      "This lane records previously observed authenticated checkout behavior. It requires an agent key, buyer identity and merchant readiness. A ready session or payment link is not a paid-order outcome; coordinate sandbox credentials for payment completion.",
+      "These are previously observed responses from authenticated checkout. A payment link leaves the order awaiting payment. Coordinate sandbox credentials before completing a test payment. For automated orders through AgenPaz, the buyer must approve each purchase.",
     steps: [
       {
         call: "initialize, then tools/list",
@@ -125,48 +125,47 @@ const lanes: Lane[] = [
 const notFailures = [
   {
     signal: "401 on commerce.mcp.pivota.cc",
-    meaning: "Correct. That door requires a key; only mcp.pivota.cc is open.",
+    meaning: "This endpoint requires a key. For the four public tools, use mcp.pivota.cc.",
   },
   {
     signal: "USER_AUTH_REQUIRED",
     meaning:
-      "Correct. An agent key identifies your platform, not the person spending money. Checkout needs a buyer identity.",
+      "An agent key identifies your platform. Checkout also requires a verified buyer.",
   },
   {
     signal: "Refusal on a multi-variant product",
     meaning:
-      "Deliberate. We refuse rather than guess a size or shade, because guessing prices a different cart than the buyer chose. Pass variant_id from get_product.",
+      "Pass the variant_id from get_product to quote the size or shade the buyer selected.",
   },
   {
     signal: "Refusal on a multi-seller cart",
     meaning:
-      "Deliberate. Up to 50 line items across 25 products, but one seller per checkout. The refusal message tells you how to split it.",
+      "Each checkout supports one seller, up to 50 line items and up to 25 products. Follow the response to split the cart by seller.",
   },
   {
     signal: "Result arrives as a JSON string in content[0].text",
     meaning:
-      "Expected on the keyed door. Tool results there are a JSON document inside the text member rather than structuredContent — parse content[0].text.",
+      "On the authenticated endpoint, parse the JSON in content[0].text. The result does not use structuredContent.",
   },
   {
-    signal: "Prices differ between doors",
+    signal: "Prices differ between endpoints",
     meaning:
-      "Expected. The UCP dialect returns ISO minor units; the native door returns major. Do not divide by 100 yourself — currencies have different exponents.",
+      "UCP catalog prices use ISO minor units and native catalog prices use major units. Convert using the currency’s exponent, which can vary by currency.",
   },
 ];
 
 const knownLimits = [
-  "Catalog coverage is deepest in beauty and personal care. Off-vertical queries sometimes return empty sets and sometimes confident but irrelevant results, often without price fields — judge coverage by relevance, never by result count. If your evaluation needs a specific category, tell us early: that is a data lead time rather than a code change.",
-  "get_order, request_after_sales and cancel_checkout_session appear in tools/list but are not yet wired through. The capability is live over REST: read order state with GET /agent/v2/orders/{order_id}.",
-  "create_payment_link and recommend_products work on the native door and are absent from the UCP dialect. Variant selection is likewise native-only today.",
+  "Coverage is strongest in beauty and personal care. Other categories can return few matches, irrelevant results or missing prices. Check relevance for your target category and contact us early if you need more coverage.",
+  "The MCP tools get_order, request_after_sales and cancel_checkout_session appear in tools/list but are currently unavailable. To read order status, use GET /agent/v2/orders/{order_id}.",
+  "Use the native MCP endpoint for create_payment_link, recommend_products and variant selection. These are currently unavailable through UCP.",
   "get_alternatives can return fewer alternatives than the requested limit, and an alternative's currency field is currently null — read the anchor's currency until we populate it.",
 ];
 
 export const metadata = buildMarketingMetadata({
-  title: "Verify Pivota | Agent Verification Path",
+  title: "Test product discovery and checkout | Pivota",
   description:
-    "A three-lane verification path for agents evaluating Pivota: commerce index, decision layer, then checkout routing — with the expected result for every call. The open research tools need no credentials; keyed and checkout lanes need scoped access.",
+    "Try the public MCP tools for product research, compare alternatives with MerchPaz and learn which credentials you need to test checkout.",
   path: routePaths.developersVerify,
-  ogImage: "/og-developers.svg",
 });
 
 const breadcrumbJsonLd = buildBreadcrumbJsonLd([
@@ -179,72 +178,66 @@ const laneIcons = [Search, Sparkles, ShoppingCart] as const;
 
 export default function DevelopersVerifyPage() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="portal-page min-h-screen">
       <Header />
       <JsonLd id="developers-verify-breadcrumb-jsonld" data={breadcrumbJsonLd} />
 
-      <main id="main-content" className="overflow-hidden">
-        <section className="marketing-hero relative">
-          <div className="bg-site-grid absolute inset-0 opacity-15" />
+      <main id="main-content" className="portal-width py-10 [overflow-wrap:anywhere] lg:py-16">
+        <section className="space-y-10">
+          <PageChrome
+            items={[
+              { label: "Home", href: routePaths.home },
+              { label: "Agent Integration", href: routePaths.agentIntegration },
+              { label: "Verify" },
+            ]}
+          />
 
-          <div className="section-padding relative">
-            <div className="container-max space-y-6">
-              <PageChrome
-                items={[
-                  { label: "Home", href: routePaths.home },
-                  { label: "Agent Integration", href: routePaths.agentIntegration },
-                  { label: "Verify" },
-                ]}
-              />
-
-              <div className="grid min-w-0 grid-cols-1 gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
-                <div className="min-w-0 space-y-5">
-                  <p className="text-sm uppercase tracking-[0.18em] text-primary">Verify</p>
-                  <h1 className="max-w-4xl text-4xl font-bold tracking-tight sm:text-5xl">
-                    Point an agent at us and see for yourself.
-                  </h1>
-                  <p className="max-w-3xl text-base leading-8 text-muted-foreground">
-                    Starting an evaluation should not require a sales call or a signup. This is a
-                    verification path an agent can follow in three lanes, with the expected
-                    result stated for every call. The four open research tools need no credentials. recommend_products requires the keyed native door.
-                  </p>
-                  <div className="flex flex-wrap gap-3">
-                    <Button asChild className="btn-hero h-11 px-5 text-sm">
-                      <a href={developerSignupPath}>
-                        Get API access
-                        <ArrowRight className="ml-1 h-4 w-4" />
-                      </a>
-                    </Button>
-                    <Button asChild variant="outline" className="h-11 px-5 text-sm">
-                      <Link href={routePaths.developersFirstCall}>First call</Link>
-                    </Button>
-                  </div>
-                </div>
-
-                <div className="section-frame min-w-0 px-6 py-6 sm:px-7">
-                  <p className="text-sm font-semibold tracking-tight">Start with no credentials</p>
-                  <p className="mt-3 text-sm leading-7 text-muted-foreground">
-                    The open tier answers immediately. Paste this and you have a live capability
-                    profile — no key, no account.
-                  </p>
-                  <pre className="mt-5 overflow-x-auto rounded-2xl border border-border/70 bg-background/80 p-4 text-sm text-foreground">
-                    <code>{profileSnippet}</code>
-                  </pre>
-                  <pre className="mt-3 overflow-x-auto rounded-2xl border border-border/70 bg-background/80 p-4 text-sm text-foreground">
-                    <code>{toolsSnippet}</code>
-                  </pre>
-                </div>
+          <div className="grid min-w-0 grid-cols-1 gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
+            <div className="min-w-0 space-y-5">
+              <p className="font-semibold text-primary">Verify</p>
+              <h1 className="max-w-4xl text-4xl font-semibold tracking-[-0.05em] sm:text-5xl">
+                Test how your agent finds and buys a product.
+              </h1>
+              <p className="max-w-3xl text-base leading-8 text-muted-foreground">
+                Start with four public research tools. No account is required.
+                To call <code>recommend_products</code> on the native MCP endpoint, use an API key.
+                Checkout also requires a verified buyer and a supported merchant.
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <Button asChild className="btn-hero h-11 px-5 text-sm">
+                  <a href={developerSignupPath}>
+                    Get API access
+                    <ArrowRight className="ml-1 h-4 w-4" />
+                  </a>
+                </Button>
+                <Button asChild variant="outline" className="h-11 px-5 text-sm">
+                  <Link href={routePaths.developersFirstCall}>First call</Link>
+                </Button>
               </div>
+            </div>
+
+            <div className="section-frame min-w-0 px-6 py-6 sm:px-7">
+              <p className="text-sm font-semibold tracking-tight">Start with no credentials</p>
+              <p className="mt-3 text-sm leading-7 text-muted-foreground">
+                The first command reads Pivota’s UCP profile. The second lists the public
+                MCP tools available to your agent.
+              </p>
+              <pre className="mt-5 overflow-x-auto rounded-xl bg-[#211f37] p-4 text-sm leading-6 text-zinc-100">
+                <code>{profileSnippet}</code>
+              </pre>
+              <pre className="mt-3 overflow-x-auto rounded-xl bg-[#211f37] p-4 text-sm leading-6 text-zinc-100">
+                <code>{toolsSnippet}</code>
+              </pre>
             </div>
           </div>
         </section>
 
-        <section className="section-padding">
+        <section className="py-10">
           <div className="container-max space-y-8">
             {lanes.map((lane, laneIndex) => {
               const Icon = laneIcons[laneIndex] ?? Search;
               return (
-                <div key={lane.id} className="section-frame p-6 sm:p-8">
+                <div key={lane.id} className="section-frame min-w-0 p-5 sm:p-8">
                   <div className="flex flex-wrap items-center gap-3">
                     <div className="flex h-10 w-10 items-center justify-center rounded-2xl border border-primary/20 bg-primary/10 text-primary">
                       <Icon className="h-5 w-5" />
@@ -266,7 +259,7 @@ export default function DevelopersVerifyPage() {
                     {lane.steps.map((step) => (
                       <div
                         key={step.call}
-                        className="rounded-2xl border border-border/70 bg-background/55 px-4 py-4"
+                        className="rounded-xl border border-border/70 bg-background/55 px-4 py-4"
                       >
                         <p className="font-mono text-sm text-foreground">{step.call}</p>
                         <p className="mt-2 text-sm leading-7 text-muted-foreground">
@@ -278,22 +271,21 @@ export default function DevelopersVerifyPage() {
                   </div>
 
                   {lane.id === "index" ? (
-                    <pre className="mt-5 overflow-x-auto rounded-2xl border border-border/70 bg-background/80 p-4 text-sm text-foreground">
+                    <pre className="mt-5 overflow-x-auto rounded-xl bg-[#211f37] p-4 text-sm leading-6 text-zinc-100">
                       <code>{searchSnippet}</code>
                     </pre>
                   ) : null}
                   {lane.id === "decision" ? (
-                    <pre className="mt-5 overflow-x-auto rounded-2xl border border-border/70 bg-background/80 p-4 text-sm text-foreground">
+                    <pre className="mt-5 overflow-x-auto rounded-xl bg-[#211f37] p-4 text-sm leading-6 text-zinc-100">
                       <code>{intelSnippet}</code>
                     </pre>
                   ) : null}
                   {lane.id === "checkout" ? (
                     <>
                       <p className="mt-6 text-sm leading-7 text-muted-foreground">
-                        Read the order back over REST. Use this endpoint for order state rather than
-                        the MCP tool — see the limits below.
+                        Check the order over REST. The MCP order status tool is currently unavailable.
                       </p>
-                      <pre className="mt-3 overflow-x-auto rounded-2xl border border-border/70 bg-background/80 p-4 text-sm text-foreground">
+                      <pre className="mt-3 overflow-x-auto rounded-xl bg-[#211f37] p-4 text-sm leading-6 text-zinc-100">
                         <code>{orderReadSnippet}</code>
                       </pre>
                     </>
@@ -304,26 +296,25 @@ export default function DevelopersVerifyPage() {
           </div>
         </section>
 
-        <section className="section-padding pt-0">
+        <section className="mb-10">
           <div className="container-max grid gap-6 xl:grid-cols-[1.05fr_0.95fr]">
-            <div className="section-frame p-6 sm:p-8">
+            <div className="section-frame min-w-0 p-5 sm:p-8">
               <div className="flex items-center gap-3">
                 <div className="flex h-10 w-10 items-center justify-center rounded-2xl border border-primary/20 bg-primary/10 text-primary">
                   <ShieldAlert className="h-5 w-5" />
                 </div>
                 <h2 className="text-xl font-semibold tracking-tight">
-                  Results that look like failures but are not
+                  How to interpret the response
                 </h2>
               </div>
               <p className="mt-4 text-sm leading-7 text-muted-foreground">
-                An unattended agent will hit several of these. Each one is correct behaviour, so
-                check here before filing anything.
+                Check the endpoint, buyer credentials and cart details before retrying a request.
               </p>
               <div className="mt-6 space-y-3">
                 {notFailures.map((item) => (
                   <div
                     key={item.signal}
-                    className="rounded-2xl border border-border/70 bg-background/55 px-4 py-4"
+                    className="rounded-xl border border-border/70 bg-background/55 px-4 py-4"
                   >
                     <p className="font-mono text-sm text-foreground">{item.signal}</p>
                     <p className="mt-2 text-sm leading-7 text-muted-foreground">{item.meaning}</p>
@@ -332,12 +323,8 @@ export default function DevelopersVerifyPage() {
               </div>
             </div>
 
-            <div className="section-frame p-6 sm:p-8">
-              <h2 className="text-xl font-semibold tracking-tight">What we are still finishing</h2>
-              <p className="mt-4 text-sm leading-7 text-muted-foreground">
-                Stated here rather than discovered by your agent. We would rather be useful than
-                impressive.
-              </p>
+            <div className="section-frame min-w-0 p-5 sm:p-8">
+              <h2 className="text-xl font-semibold tracking-tight">Current limits</h2>
               <div className="mt-6 space-y-4">
                 {knownLimits.map((limit) => (
                   <div key={limit} className="flex gap-3">
@@ -347,28 +334,25 @@ export default function DevelopersVerifyPage() {
                 ))}
               </div>
               <p className="mt-6 text-sm leading-7 text-muted-foreground">
-                Completing a payment on the hosted page is a coordinated step. Ask us for a sandbox
-                pack and we will confirm the demo merchant is on test payment credentials before you
-                drive that leg.
+                Before paying on the hosted page, ask Pivota to confirm that the demo merchant
+                is using test payment credentials.
               </p>
             </div>
           </div>
         </section>
 
-        <section className="section-padding pt-0">
+        <section className="mb-10">
           <div className="container-max">
             <div className="section-frame px-6 py-8 sm:px-10 sm:py-10">
               <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
                 <div>
                   <h2 className="text-2xl font-semibold tracking-tight">
-                    Buyer identity and persistent identity have separate scopes.
+                    What does buyer sign-in authorize?
                   </h2>
                   <p className="mt-3 max-w-3xl text-sm leading-7 text-muted-foreground">
-                    An agent key identifies your platform. Spending money needs a verified buyer, and
-                    we would rather you register your own issuer and mint tokens for your own users
-                    than have us hand you credentials you would replace later. Persistent commerce identity
-                    requires separate explicit opt-in; neither API authentication nor buyer token
-                    exchange provides blanket purchase authority.
+                    An agent key identifies your platform. To verify a buyer, register your own
+                    issuer and issue tokens for your users. Sign-in alone does not authorize
+                    spending. Persistent commerce identity requires a separate, explicit opt-in.
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-4 text-sm">

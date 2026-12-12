@@ -10,8 +10,8 @@ type ComparisonTableProps = {
 
 const ComparisonTable = ({ rows }: ComparisonTableProps) => {
   return (
-    <div className="section-frame overflow-x-auto">
-      <table className="w-full border-collapse text-left">
+    <div className="section-frame overflow-x-auto" tabIndex={0} role="region" aria-label="Store integration comparison">
+      <table className="w-full min-w-[42rem] border-collapse text-left">
         <thead className="bg-background/80">
           <tr className="border-b border-border/70">
             <th className="px-6 py-4 text-sm font-semibold text-foreground">Comparison</th>

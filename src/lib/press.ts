@@ -3,17 +3,23 @@ import { routePaths } from "@/lib/marketing";
 // Press announcements and case-study facts. Every statement here must trace to a linked
 // primary source; partner wording is summarised, not extended. Newest announcement first.
 
-export const pressIndexModifiedIso = "2026-11-19";
-export const pressIndexUpdatedLabel = "19 November 2026";
-
-export const pressLastUpdatedLabel = "8 October 2026";
+export const pressIndexModifiedIso = "2026-12-12";
+export const pressIndexUpdatedLabel = "12 December 2026";
 
 export const founder = { name: "Peng Xu", jobTitle: "Founder and CEO" } as const;
+
+export const pressEmail = "contact@pivota.cc";
+
+export const companyDescription =
+  "Pivota makes the web shoppable for AI agents. Its commerce graph and decision layer, MerchPaz, helps agents match products to merchant offers and compare prices, availability, and promotions. Agent platforms earn commissions on qualifying sales. AgenPaz automates checkout at participating stores after the buyer approves each order and its spending limit. It brings Visa Intelligent Commerce and Mastercard Agent Pay tokens into one integration and supports digital wallets where available.";
 
 export type PressLink = { label: string; href: string };
 
 export type PressAnnouncement = {
   id: string;
+  headline: string;
+  deck: string;
+  image: string;
   slug?: string;
   category?: string;
   dateIso: string;
@@ -22,7 +28,6 @@ export type PressAnnouncement = {
   publisher: string;
   url: string;
   summary: string;
-  pivotaRole: string;
   caseStudyPath?: string;
   sources: readonly PressLink[];
   socialPosts?: readonly PressLink[];
@@ -100,6 +105,9 @@ const reapReleaseUrl =
 export const pressArticles: readonly PressArticle[] = [
   {
     id: "visa-pivota-agentic-commerce-asia-pacific",
+    headline: "Visa names Pivota among its Asia-Pacific collaborators in agentic commerce",
+    deck: "The collaboration explores how AI agents can find products, build a cart and take a shopper through checkout and payment.",
+    image: "/press/commerce.webp",
     slug: "visa-pivota-agentic-commerce-asia-pacific",
     category: "Company News / Ecosystem Collaboration",
     breadcrumbLabel: "Visa collaboration",
@@ -111,8 +119,6 @@ export const pressArticles: readonly PressArticle[] = [
     url: visaReleaseUrl,
     summary:
       "Visa named Pivota among its Asia-Pacific ecosystem collaborators exploring agent-led commerce. The work covers product discovery, shopping carts, checkout, and payments.",
-    pivotaRole:
-      "Pivota is building the commerce decision and order execution layer that helps AI agents evaluate products, select merchants, and execute orders through existing commerce and payment systems.",
     sources: [{ label: "Visa’s official press release", href: visaReleaseUrl }],
     sections: [
       {
@@ -136,6 +142,9 @@ export const pressArticles: readonly PressArticle[] = [
   },
   {
     id: "reap-meitu-evelab-pivota-agentic-beauty-commerce",
+    headline: "Reap, Meitu’s EveLab Insight and Pivota sign an agreement to explore AI beauty shopping",
+    deck: "Under the memorandum of understanding, Pivota would help shoppers find the products recommended in MakeupPlus and choose where to buy them.",
+    image: "/press/beauty.webp",
     slug: "reap-meitu-evelab-pivota-agentic-beauty-commerce",
     category: "Partnership Announcement",
     breadcrumbLabel: "Beauty commerce MOU",
@@ -147,8 +156,6 @@ export const pressArticles: readonly PressArticle[] = [
     url: reapReleaseUrl,
     summary:
       "Reap, Meitu’s EveLab Insight, and Pivota signed a memorandum of understanding on AI-powered beauty shopping, covering personalized recommendations, merchant selection, checkout, and payments.",
-    pivotaRole:
-      "Pivota’s role under the MOU covers product and merchant selection, availability, and how orders are routed.",
     sources: [{ label: "Reap’s official press release", href: reapReleaseUrl }],
     sections: [
       {
@@ -179,6 +186,9 @@ export const pressAnnouncements: readonly PressAnnouncement[] = [
   ...pressArticles,
   {
     id: "air-minds-reap-pivota-2026-10-08",
+    headline: "Animoca Brands’ AIR and Minds join Reap and Pivota to explore identity in AI shopping",
+    deck: "The proposed pilot would let a shopper prove eligibility for an offer and have an agent complete the purchase within an approved limit.",
+    image: "/press/identity.webp",
     dateIso: "2026-10-08",
     dateLabel: "8 October 2026",
     title:
@@ -187,8 +197,6 @@ export const pressAnnouncements: readonly PressAnnouncement[] = [
     url: animocaReleaseUrl,
     summary:
       "AIR and Minds by Animoca Brands announced a partnership with Reap and Pivota to develop identity-powered agentic commerce. The partnership covers verifying the shopper’s identity, applying eligible benefits, and completing purchases within limits the shopper approves.",
-    pivotaRole:
-      "Pivota will help the agent choose the product, merchant, and transaction path, then carry the order through the merchant’s existing commerce system.",
     caseStudyPath: airMindsReapPilot.path,
     sources: [
       { label: "Animoca Brands press release", href: animocaReleaseUrl },

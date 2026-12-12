@@ -15,6 +15,10 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      ...["", "/zh"].flatMap((prefix) => [
+        { source: `${prefix}/shopping-agent`, destination: "/how-pivota-works", permanent: true },
+        { source: `${prefix}/creator-agents`, destination: "/use-cases", permanent: true },
+      ]),
       {
         source: "/merchant-gateway",
         destination: "/merchant-gateway-for-agent-native-commerce",

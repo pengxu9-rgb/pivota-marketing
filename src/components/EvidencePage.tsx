@@ -1,22 +1,80 @@
 import Link from "next/link";
-import Header from "@/components/Header";
+import { Plus } from "lucide-react";
 import Footer from "@/components/Footer";
+import Header from "@/components/Header";
 import JsonLd from "@/components/JsonLd";
+import PageChrome from "@/components/PageChrome";
+import { routePaths } from "@/lib/marketing";
 import { buildFaqJsonLd } from "@/lib/schema";
+
 export type EvidenceSection = { title: string; body: string };
-export default function EvidencePage({ title, summary, sections, sources = [], faqs = [] }: {
-  title: string; summary: string; sections: readonly EvidenceSection[];
-  sources?: readonly { title: string; url: string }[];
-  faqs?: readonly { question: string; answer: string }[];
-}) {
-  return <div className="min-h-screen bg-background"><Header />
-    {faqs.length > 0 && <JsonLd id="evidence-faq" data={buildFaqJsonLd(faqs)} />}
-    <main id="main-content" className="section-padding"><div className="container-max max-w-4xl space-y-8">
-      <nav aria-label="Evidence navigation" className="flex flex-wrap gap-4 text-sm text-foreground underline underline-offset-4"><Link href="/">Home</Link><Link href="/developers/verify">Verify Pivota</Link><Link href="/ucp/insights">UCP Insights</Link></nav>
-      <div><p className="mb-4 text-sm text-muted-foreground">Evidence reviewed 7 October 2026</p><h1 className="text-4xl font-bold tracking-tight sm:text-5xl">{title}</h1><p className="mt-6 text-lg leading-8 text-muted-foreground">{summary}</p></div>
-      {sections.map(s => <section key={s.title} className="section-frame p-6 sm:p-8"><h2 className="text-2xl font-semibold">{s.title}</h2><p className="mt-4 leading-8 text-muted-foreground">{s.body}</p></section>)}
-      {faqs.length > 0 && <section className="space-y-6"><h2 className="text-2xl font-semibold">Questions and answers</h2>{faqs.map(f => <article key={f.question} className="section-frame p-6"><h3 className="text-xl font-semibold">{f.question}</h3><p className="mt-4 leading-8 text-muted-foreground">{f.answer}</p></article>)}</section>}
-      {sources.length > 0 && <section><h2 className="text-2xl font-semibold">Sources and verification</h2><ul className="mt-4 space-y-3">{sources.map(s => <li key={s.url}><a className="text-foreground underline underline-offset-4" href={s.url}>{s.title}</a></li>)}</ul></section>}
-      <p className="text-sm leading-7 text-muted-foreground">Pivota does not hold customer funds or act as merchant of record. The applicable merchant and payment providers handle the sale and funds flow. Persistent commerce identity requires separate explicit opt-in.</p>
-    </div></main><Footer /></div>;
+
+type EvidencePageProps = {
+  title: string;
+  summary: string;
+  sections: readonly EvidenceSection[];
+  sources: readonly { title: string; url: string }[];
+  faqs: readonly { question: string; answer: string }[];
+};
+
+export default function EvidencePage({ title, summary, sections, sources, faqs }: EvidencePageProps) {
+  return (
+    <div className="portal-page min-h-screen">
+      <Header />
+      <JsonLd id="evidence-faq" data={buildFaqJsonLd(faqs)} />
+      <main id="main-content" className="portal-width py-10 lg:py-16">
+        <PageChrome
+          items={[
+            { label: "Home", href: routePaths.home },
+            { label: "Agent integration", href: routePaths.agentIntegration },
+            { label: "Decisions and execution" },
+          ]}
+        />
+        <div className="my-10 max-w-4xl lg:my-16">
+          <h1 className="text-4xl font-semibold tracking-[-0.05em] sm:text-6xl">{title}</h1>
+          <p className="mt-5 max-w-3xl text-lg leading-8 text-muted-foreground">{summary}</p>
+        </div>
+        <div className="divide-y border-y">
+          {sections.map((section) => (
+            <section key={section.title} className="grid gap-4 py-8 md:grid-cols-[1fr_1.8fr] md:gap-12">
+              <h2 className="text-2xl font-semibold tracking-tight">{section.title}</h2>
+              <p className="leading-8 text-muted-foreground">{section.body}</p>
+            </section>
+          ))}
+        </div>
+        <div className="grid gap-12 py-12 md:grid-cols-[1fr_1.8fr]">
+          <nav aria-label="Sources and verification">
+            <h2 className="text-2xl font-semibold tracking-tight">Sources and verification</h2>
+            <p className="mb-5 mt-2 text-sm text-muted-foreground">Evidence reviewed 7 October 2026</p>
+            <ul className="space-y-3">
+              {sources.map((source) => (
+                <li key={source.url}>
+                  <Link href={source.url} className="font-medium text-primary hover:underline">{source.title}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <section>
+            <h2 className="text-2xl font-semibold tracking-tight">Questions and answers</h2>
+            <div className="mt-3 divide-y border-b">
+              {faqs.map(({ question, answer }) => (
+                <details key={question} className="group">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-5 py-5 text-lg font-medium tracking-tight hover:text-primary [&::-webkit-details-marker]:hidden">
+                    {question}
+                    <Plus className="size-5 shrink-0 group-open:rotate-45" aria-hidden />
+                  </summary>
+                  <p className="pb-6 pr-5 leading-7 text-muted-foreground">{answer}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        </div>
+        <p className="max-w-3xl text-sm leading-7 text-muted-foreground">
+          The store remains the merchant of record and handles the sale with its payment providers.
+          Pivota does not hold customer funds. Persistent commerce identity requires separate explicit opt-in.
+        </p>
+      </main>
+      <Footer />
+    </div>
+  );
 }

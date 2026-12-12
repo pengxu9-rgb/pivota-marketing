@@ -1,21 +1,18 @@
 import Link from "next/link";
-import { ArrowRight, Database, ShieldCheck, Target, TrendingUp, Workflow } from "lucide-react";
-import AnswerBlock from "@/components/AnswerBlock";
+import Image from "next/image";
+import { ArrowRight } from "lucide-react";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import JsonLd from "@/components/JsonLd";
-import PageChrome from "@/components/PageChrome";
-import { Button } from "@/components/ui/button";
-import {
-  buildMarketingMetadata,
-  routePaths,
-} from "@/lib/marketing";
+import { buildMarketingMetadata, routePaths, valueProposition } from "@/lib/marketing";
+import { founder, pressAnnouncements, pressArticlePath, pressEmail } from "@/lib/press";
 import { buildBreadcrumbJsonLd } from "@/lib/schema";
+import styles from "../home.module.css";
 
 export const metadata = buildMarketingMetadata({
-  title: "About Pivota | Commerce Decision and Order Execution Layer for AI Agents",
+  title: `About Pivota | ${valueProposition}`,
   description:
-    "Pivota provides a commerce decision and order execution layer for AI agents, with a Commerce Index and supported interfaces that let agents search and discover merchant products, and route checkout to supported merchants' own payment providers, with order state written back.",
+    "Learn how MerchPaz helps AI agents choose merchant offers and how AgenPaz automates checkout for purchases the buyer approves.",
   path: routePaths.about,
 });
 
@@ -24,181 +21,76 @@ const breadcrumbJsonLd = buildBreadcrumbJsonLd([
   { name: "About", path: routePaths.about },
 ]);
 
-const optimizationPoints = [
+const stories = [
   {
-    icon: ShieldCheck,
-    title: "Merchant control",
+    title: "What can I buy?",
+    href: "/#merchpaz",
+    link: "Explore MerchPaz",
+    text: "An agent can use MerchPaz to compare the same shade across stores, check which offers are in stock and recommend a seller. When a recommendation leads to a qualifying sale, the agent platform earns a commission.",
   },
   {
-    icon: Workflow,
-    title: "Reliable execution",
+    title: "Who decides what I spend?",
+    href: "/#agenpaz",
+    link: "Explore AgenPaz",
+    text: "You do. With AgenPaz, you review the item, seller, delivery details and spending limit for each order. Once you approve, a payment partner helps complete checkout. The store ships your order and handles returns.",
   },
-  {
-    icon: TrendingUp,
-    title: "Better conversion",
-  },
-  {
-    icon: Target,
-    title: "Lower mismatch risk",
-  },
-  {
-    icon: Database,
-    title: "Queryable Commerce Index",
-  },
-] as const;
+];
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="portal-page min-h-screen">
       <Header />
       <JsonLd id="about-breadcrumb-jsonld" data={breadcrumbJsonLd} />
-
-      <main id="main-content" className="overflow-hidden">
-        <section className="marketing-hero relative min-h-[calc(100vh-3.5rem)] sm:min-h-[calc(100vh-4rem)]">
-          <div className="bg-site-grid absolute inset-0 opacity-15" />
-
-          <div className="section-padding relative">
-            <div className="container-max space-y-6">
-              <PageChrome
-                items={[
-                  { label: "Home", href: routePaths.home },
-                  { label: "About" },
-                ]}
-              />
-
-              <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
-                <div className="space-y-5">
-                  <p className="text-sm uppercase tracking-[0.18em] text-primary">About Pivota</p>
-                  <h1 className="max-w-4xl text-4xl font-bold tracking-tight sm:text-5xl">
-                    Pivota is the commerce decision and order execution layer for AI agents
-                  </h1>
-                  <AnswerBlock className="max-w-3xl">
-                    <p>
-                      Pivota builds the infrastructure between AI agent demand and merchant
-                      systems — catalog queryability, offer resolution, merchant-native checkout
-                      handed off to the merchant&apos;s own payment providers, and order write-back.
-                    </p>
-                    <p className="mt-2">
-                      Merchants connect once. Agents and developers get a structured Commerce
-                      Index they can search and resolve, and supported merchants can route checkout — without
-                      scraping or stitching multiple merchant APIs.
-                    </p>
-                  </AnswerBlock>
-                  <div className="flex flex-wrap gap-3">
-                    <Button asChild className="btn-hero h-11 px-5 text-sm">
-                      <Link href="/#contact">
-                        Talk to us
-                        <ArrowRight className="ml-1 h-4 w-4" />
-                      </Link>
-                    </Button>
-                    <Button asChild variant="outline" className="h-11 px-5 text-sm">
-                      <Link href={routePaths.howPivotaWorks}>How Pivota works</Link>
-                    </Button>
-                  </div>
-                </div>
-
-                <div className="section-frame px-6 py-6 sm:px-7">
-                  <h2 className="text-xl font-semibold tracking-tight text-foreground">
-                    Press-ready definition
-                  </h2>
-                  <div className="mt-4 grid gap-3 text-sm">
-                    <div className="rounded-2xl border border-border/70 bg-background/55 px-4 py-3">
-                      Category: commerce decision and order execution layer for AI agents
-                    </div>
-                    <div className="rounded-2xl border border-border/70 bg-background/55 px-4 py-3">
-                      Role: a structured Commerce Index plus checkout routing between agent demand and merchant systems
-                    </div>
-                    <div className="rounded-2xl border border-border/70 bg-background/55 px-4 py-3">
-                      Boundary: not a marketplace, not an inventory holder, not a checkout-only tool
-                    </div>
-                  </div>
-                </div>
-              </div>
+      <main id="main-content" className="portal-width">
+        <section className="grid items-center gap-10 py-14 lg:grid-cols-[1.08fr_1fr] lg:gap-16 lg:py-24">
+          <div>
+            <p className={styles.eyebrow}>About Pivota</p>
+            <h1 className="portal-title">{valueProposition}</h1>
+            <p className="mt-6 max-w-xl text-lg leading-8 text-zinc-600">
+              When you ask an AI agent to buy your favorite lipstick, it needs to find
+              your exact shade, check the price and get your approval. We build the tools
+              that let it do all three and place the order for you.
+            </p>
+            <div className={styles.actions}>
+              <Link href={routePaths.howPivotaWorks} className={styles.primary}>How it works <ArrowRight aria-hidden /></Link>
+              <Link href={routePaths.press}>Newsroom</Link>
             </div>
           </div>
+          <Image src="/press/beauty.webp" width={1200} height={675} unoptimized priority alt="" className="aspect-[1.55] w-full rounded-2xl object-cover" />
         </section>
-
-        <section className="section-padding bg-gradient-to-b from-card to-background">
-          <div className="container-max grid gap-6 lg:grid-cols-2">
-            <div className="section-frame p-6 sm:p-8">
-              <p className="text-sm uppercase tracking-[0.22em] text-primary-ink">What we believe</p>
-              <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">
-                Traffic generation is not enough.
-              </h2>
-              <p className="mt-4 text-base leading-8 text-muted-foreground">
-                LLMs and agents can generate demand, but merchant execution still lacks a reliable
-                middle layer. Agentic commerce only becomes credible for merchants when execution
-                stays merchant-native. The long-term opportunity is not just traffic generation. It
-                is creating the gateway that makes agent-native commerce work for merchants.
-              </p>
-            </div>
-
-            <div className="section-frame p-6 sm:p-8">
-              <p className="text-sm uppercase tracking-[0.22em] text-primary-ink">What we are building</p>
-              <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">
-                A commerce decision and order execution layer for AI agents.
-              </h2>
-              <p className="mt-4 text-base leading-8 text-muted-foreground">
-                Pivota maintains a structured index of merchant catalogs, active offers, variants,
-                and pricing. Agents and developers can search the index, resolve the right product
-                and offer, and, where a merchant supports it, route into merchant-native checkout, payment
-                authorization through the merchant&apos;s own providers, and order write-back — without
-                scraping or stitching multiple merchant APIs.
-              </p>
+        <div className="grid gap-10 border-y border-border py-14 md:grid-cols-2 lg:gap-24 lg:py-20">
+          {stories.map(({ title, text, link, href }) => (
+            <section key={href} className="flex flex-col items-start">
+              <h2 className="text-3xl font-semibold tracking-[-0.04em]">{title}</h2>
+              <p className="mb-6 mt-4 leading-7 text-zinc-600">{text}</p>
+              <Link href={href} className="mt-auto inline-flex items-center gap-2 font-medium text-primary hover:underline">
+                {link}<ArrowRight size={16} aria-hidden />
+              </Link>
+            </section>
+          ))}
+        </div>
+        <section className="grid gap-10 py-14 lg:grid-cols-[1fr_1.35fr] lg:py-20">
+          <div>
+            <h2 className="portal-heading">Company news</h2>
+            <p className="mt-5 text-zinc-600">{founder.name} · {founder.jobTitle}</p>
+            <div className="mt-6 flex flex-wrap gap-6 font-medium text-primary">
+              <Link href="/press#media-kit" className="hover:underline">Media kit</Link>
+              <a href={`mailto:${pressEmail}`} className="hover:underline">{pressEmail}</a>
             </div>
           </div>
-        </section>
-
-        <section className="section-padding bg-gradient-to-b from-background to-card">
-          <div className="container-max">
-            <div className="section-frame px-6 py-8 sm:px-10 sm:py-10">
-              <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
-                <div className="space-y-4">
-                  <p className="text-sm uppercase tracking-[0.22em] text-primary-ink">
-                    What we optimize for
-                  </p>
-                  <h2 className="text-4xl font-bold tracking-tight sm:text-5xl">
-                    The operating priorities behind the gateway.
-                  </h2>
-                </div>
-
-                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                  {optimizationPoints.map((item) => (
-                    <div
-                      key={item.title}
-                      className="rounded-2xl border border-border/70 bg-background/55 p-5"
-                    >
-                      <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-primary/20 bg-primary/10 text-primary">
-                        <item.icon className="h-6 w-6" />
-                      </div>
-                      <p className="text-sm font-semibold text-foreground">{item.title}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="section-padding bg-gradient-to-b from-card to-background">
-          <div className="container-max">
-            <div className="section-frame px-6 py-8 sm:px-10 sm:py-10">
-              <div className="flex flex-wrap gap-4 text-sm">
-                <Link href={routePaths.merchantGateway} className="text-foreground underline underline-offset-4 hover:decoration-primary">
-                  Category page
+          <ul className="divide-y divide-border">
+            {pressAnnouncements.map((item) => (
+              <li key={item.id}>
+                <Link href={item.slug ? pressArticlePath(item.slug) : item.caseStudyPath ?? item.url}
+                  className="block py-5 text-xl font-medium leading-snug tracking-tight hover:text-primary">
+                  <time dateTime={item.dateIso} className="mb-2 block text-sm font-normal text-zinc-600">{item.dateLabel}</time>
+                  {item.headline}
                 </Link>
-                <Link href={routePaths.howPivotaWorks} className="text-foreground underline underline-offset-4 hover:decoration-primary">
-                  How Pivota works
-                </Link>
-                <Link href={routePaths.agentIntegration} className="text-foreground underline underline-offset-4 hover:decoration-primary">
-                  Agent Integration
-                </Link>
-              </div>
-            </div>
-          </div>
+              </li>
+            ))}
+          </ul>
         </section>
       </main>
-
       <Footer />
     </div>
   );

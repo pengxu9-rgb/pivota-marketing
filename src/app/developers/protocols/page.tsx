@@ -1,50 +1,56 @@
 import Link from "next/link";
-import { Ban, Cable, ChevronRight, Globe2, ShieldCheck } from "lucide-react";
+import { Cable, ChevronRight, CreditCard, Globe2, ShieldCheck, Wallet } from "lucide-react";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import JsonLd from "@/components/JsonLd";
 import PageChrome from "@/components/PageChrome";
-import { buildMarketingMetadata, routePaths } from "@/lib/marketing";
+import { buildMarketingMetadata, developerSignupPath, routePaths } from "@/lib/marketing";
 import { buildBreadcrumbJsonLd } from "@/lib/schema";
 
 const protocolLayers = [
-  { title: "MCP (Model Context Protocol)", status: "Public read-only; keyed capabilities are scoped", availability: "Tool and context interface", body: "MCP connects AI applications to tools and context. Pivota exposes four public research tools; keyed checkout requires buyer identity and merchant readiness. MCP does not settle funds or guarantee a tool is implemented.", icon: Cable },
+  { title: "MCP (Model Context Protocol)", status: "Public research · Scoped access", availability: "Tool and context interface", body: "MCP connects AI applications to tools. Pivota offers four public research tools. Checkout requires authentication, a verified buyer and an eligible merchant.", icon: Cable },
   {
     title: "UCP (Universal Commerce Protocol)",
     status: "Live · discovery and search",
-    availability: "Hosted seller door, any agent with a portal API key",
-    body: "Pivota runs a hosted UCP seller door: discover it at commerce.mcp.pivota.cc/.well-known/ucp, then search and read the catalog with your developer-portal key. Checkout through the door is limited: it needs OAuth buyer identity and merchant readiness. Pivota's decision layer is published as the vendor capability cc.pivota.insights.",
+    availability: "Use a developer portal API key",
+    body: "Discover the seller profile at commerce.mcp.pivota.cc/.well-known/ucp and search the catalog. Pivota publishes product insights as cc.pivota.insights. Checkout requires OAuth buyer identity and a supported store.",
     icon: Globe2,
   },
   {
     title: "ACP (Agentic Commerce Protocol)",
     status: "Internal beta",
     availability: "Selected technical-partner workflows",
-    body: "ACP coordinates commerce and checkout interoperability and is a protocol layer used in selected LLM and partner workflows. Core APIs and webhooks remain the production control surface.",
+    body: "ACP helps agents and merchants coordinate checkout. For production integrations, use the REST API and webhooks.",
     icon: Cable,
   },
   {
     title: "AP2 (Agent Payments Protocol)",
     status: "Internal beta",
     availability: "Selected partner and payment workflows",
-    body: "AP2 provides verifiable delegated-payment authorization and trust; it is a protocol layer above standard order and webhook flows. It is not a public self-serve surface in the default developer path.",
+    body: "AP2 lets partners verify delegated payment instructions. Access is limited to selected integrations.",
     icon: ShieldCheck,
   },
   {
-    title: "Card-network agent programs",
-    status: "Not supported",
-    availability: "Visa Intelligent Commerce, Visa Trusted Agent Protocol, Mastercard Agent Pay",
-    body: "Pivota does not support these programs. Card acceptance stays with the merchant's own payment providers.",
-    icon: Ban,
+    title: "Agentic payment tokens",
+    status: "Integration available",
+    availability: "Visa Intelligent Commerce and Mastercard Agent Pay",
+    body: "AgenPaz brings agentic tokens from both networks into one integration for buyer-approved purchases. The agent does not receive the card number. Pivota has completed a live agent-initiated transaction with Visa Intelligent Commerce. Visa Trusted Agent Protocol is separate and unsupported.",
+    icon: CreditCard,
+  },
+  {
+    title: "Digital wallets",
+    status: "Market dependent",
+    availability: "Additional funding sources",
+    body: "Beyond cards, Pivota can connect digital wallets worldwide as funding sources. Available wallets depend on the buyer’s market, payment provider, and merchant. Check coverage for your integration before offering a wallet.",
+    icon: Wallet,
   },
 ] as const;
 
 export const metadata = buildMarketingMetadata({
   title: "Protocols & Compatibility | Pivota Agent Integration",
   description:
-    "Pivota protocol support as of October 2026: public read-only MCP research tools, a live UCP seller door for discovery and search with limited checkout, ACP and AP2 in internal beta, and no support for Visa or Mastercard agent programs.",
+    "Explore Pivota’s MCP, UCP, ACP, and AP2 support, plus Visa Intelligent Commerce, Mastercard Agent Pay, and digital wallet funding for approved orders.",
   path: routePaths.developersProtocols,
-  ogImage: "/og-developers.svg",
 });
 
 const breadcrumbJsonLd = buildBreadcrumbJsonLd([
@@ -55,7 +61,7 @@ const breadcrumbJsonLd = buildBreadcrumbJsonLd([
 
 export default function DevelopersProtocolsPage() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="portal-page min-h-screen">
       <Header />
       <JsonLd id="developers-protocols-breadcrumb-jsonld" data={breadcrumbJsonLd} />
 
@@ -64,7 +70,7 @@ export default function DevelopersProtocolsPage() {
           <div className="bg-site-grid absolute inset-0 opacity-15" />
 
           <div className="section-padding relative">
-            <div className="container-max space-y-6">
+            <div className="container-max space-y-10">
               <PageChrome
                 items={[
                   { label: "Home", href: routePaths.home },
@@ -78,16 +84,15 @@ export default function DevelopersProtocolsPage() {
                   Protocols & compatibility
                 </p>
                 <h1 className="max-w-4xl text-4xl font-bold tracking-tight sm:text-5xl">
-                  Keep the production path on REST and webhooks. Layer protocols on top only when required.
+                  How agents connect, shop, and pay.
                 </h1>
                 <p className="max-w-3xl text-base leading-8 text-muted-foreground">
-                  Protocol layers vary in status (see below), and none of them replaces the default
-                  public integration model. External developers should start with API keys, REST
-                  endpoints, and webhook delivery, then introduce protocol layers only when a
-                  partner program or rollout stage explicitly requires them.
+                  Search the catalog with public MCP tools. Use the developer portal to set
+                  up authenticated access, test a purchase in the sandbox, and configure
+                  order updates. Live purchases require partner activation and buyer approval.
                 </p>
                 <p className="text-sm text-muted-foreground">
-                  Status as of 8 October 2026. Pivota does not author any of these standards.
+                  Updated 12 December 2026. Pivota does not author any of these standards.
                 </p>
               </div>
 
@@ -117,15 +122,15 @@ export default function DevelopersProtocolsPage() {
                 <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
                   <div>
                     <h2 className="text-2xl font-semibold tracking-tight">
-                      The default self-serve path remains the core public contract.
+                      Start with the developer portal.
                     </h2>
                     <p className="mt-3 max-w-3xl text-sm leading-7 text-muted-foreground">
-                      Treat REST APIs, API keys, order flows, and webhooks as the production
-                      control surface. Standards and protocol layers sit above those operational
-                      surfaces and should not be treated as a replacement for them.
+                      Create an API key and try a test order. The portal shows which tools
+                      your agent can use and how to subscribe to order events.
                     </p>
                   </div>
                   <div className="flex flex-wrap gap-4 text-sm">
+                    <a href={developerSignupPath} className="font-medium text-primary hover:underline">Start building</a>
                     <Link href={routePaths.developersFirstCall} className="text-primary hover:underline">
                       First call
                     </Link>

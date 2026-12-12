@@ -1,18 +1,30 @@
 import Link from "next/link";
-import AnswerBlock from "@/components/AnswerBlock";
+import { ArrowRight } from "lucide-react";
 import PageChrome from "@/components/PageChrome";
 import { getAllPosts } from "@/lib/blog";
-import {
-  buildMarketingMetadata,
-  demotedBlogSlugs,
-  routePaths,
-} from "@/lib/marketing";
+import { buildMarketingMetadata, demotedBlogSlugs, routePaths } from "@/lib/marketing";
 
 export const metadata = buildMarketingMetadata({
-  title: "Blog | Pivota",
+  title: "The Pivota blog | Shopping with AI agents",
   description:
-    "Notes on merchant-controlled AI commerce, store platforms, fallback, execution continuity, and how Pivota helps merchants turn agent demand into completed transactions.",
+    "Read how AI agents compare offers, how merchants keep control of checkout, and how creators earn commissions on eligible sales.",
   path: routePaths.blog,
+});
+
+const guides = [
+  { href: routePaths.howPivotaWorks, label: "How Pivota works" },
+  { href: routePaths.developersProtocols, label: "Current payment and protocol support" },
+  { href: routePaths.whatIsAgenticCommerce, label: "Agentic commerce for merchants" },
+  { href: routePaths.whatIsAgentNativeCommerce, label: "Agent-native commerce" },
+  { href: routePaths.merchantGateway, label: "Platform overview" },
+  { href: routePaths.faq, label: "FAQ" },
+];
+
+const publicationDate = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  timeZone: "UTC",
 });
 
 export default async function BlogIndex() {
@@ -21,88 +33,50 @@ export default async function BlogIndex() {
   );
 
   return (
-    <main id="main-content" className="marketing-hero relative">
-      <div className="bg-site-grid absolute inset-0 opacity-15" />
+    <main id="main-content" className="portal-width py-10 lg:py-16">
+      <PageChrome items={[{ label: "Home", href: routePaths.home }, { label: "Blog" }]} />
 
-      <div className="section-padding relative">
-        <div className="container-max space-y-6">
-          <PageChrome
-            items={[
-              { label: "Home", href: routePaths.home },
-              { label: "Blog" },
-            ]}
-          />
+      <div className="my-10 max-w-3xl lg:my-16">
+        <h1 className="text-5xl font-semibold tracking-[-0.055em] sm:text-6xl lg:text-7xl">
+          The Pivota <span className="text-primary">blog</span>
+        </h1>
+        <p className="mt-5 max-w-2xl text-lg leading-8 text-muted-foreground">
+          How AI agents find the right offer, how merchants keep control of checkout,
+          and how creators earn a share of the sales they drive.
+        </p>
+      </div>
 
-          <section className="max-w-4xl space-y-5">
-            <p className="text-sm uppercase tracking-[0.18em] text-primary">Blog</p>
-            <h1 className="text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl">
-              Pivota Blog
-            </h1>
-            <AnswerBlock className="max-w-3xl">
-              <p>
-                Notes on merchant-controlled AI commerce, store platforms, fallback, and the
-                execution layer behind LLM and agent traffic.
+      <div className="grid gap-12 border-t lg:grid-cols-[1fr_18rem] lg:gap-20">
+        <section aria-label="Articles" className="divide-y">
+          {posts.map((post) => (
+            <article key={post.slug} className="py-8">
+              <p className="mb-3 text-sm text-muted-foreground">
+                <time dateTime={new Date(post.date).toISOString()}>{publicationDate.format(new Date(post.date))}</time>
+                {" · "}{post.readingMinutes ?? 3} min read
               </p>
-            </AnswerBlock>
-            <p className="text-sm text-muted-foreground">
-              Start with{" "}
-              <Link href={routePaths.merchantGateway} className="text-primary hover:underline">
-                what the execution layer is
-              </Link>
-              , read{" "}
-              <Link href={routePaths.whatIsAgenticCommerce} className="text-primary hover:underline">
-                what agentic commerce means for merchants
-              </Link>
-              , see{" "}
-              <Link href={routePaths.whatIsAgentNativeCommerce} className="text-primary hover:underline">
-                what agent-native commerce means
-              </Link>
-              , see{" "}
-              <Link href={routePaths.howPivotaWorks} className="text-primary hover:underline">
-                how Pivota works
-              </Link>
-              , or review the{" "}
-              <Link href={routePaths.faq} className="text-primary hover:underline">
-                FAQ
-              </Link>
-              .
-            </p>
-          </section>
-
-          <div className="grid gap-6 md:grid-cols-2">
-            {posts.map((p) => (
-              <article key={p.slug} className="section-frame px-6 py-6 sm:px-7">
-                <h2 className="text-2xl font-semibold tracking-tight">
-                  <Link href={`/blog/${p.slug}`} className="hover:underline">
-                    {p.title}
-                  </Link>
-                </h2>
-                <p className="mt-2 text-sm text-muted-foreground">
-                  {new Date(p.date).toLocaleDateString()} · {(p.readingMinutes ?? 3)} min read
-                </p>
-                <p className="mt-3 text-sm leading-7 text-muted-foreground">{p.description}</p>
-                {p.tags && p.tags.length > 0 ? (
-                  <p className="mt-4 text-xs text-muted-foreground">
-                    {p.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="mr-2 inline-block rounded bg-background/70 px-2 py-0.5"
-                      >
-                        #{tag}
-                      </span>
-                    ))}
-                  </p>
-                ) : null}
-                <Link
-                  href={`/blog/${p.slug}`}
-                  className="mt-4 inline-block text-sm text-primary hover:underline"
-                >
-                  Read more
+              <h2 className="text-2xl font-semibold leading-tight tracking-[-0.035em] sm:text-3xl">
+                <Link href={`/blog/${post.slug}`} className="flex items-start gap-4 hover:text-primary">
+                  {post.title}
+                  <ArrowRight aria-hidden className="ml-auto mt-1 size-6 shrink-0 text-primary" />
                 </Link>
-              </article>
+              </h2>
+              <p className="mt-3 max-w-2xl leading-7 text-muted-foreground">{post.description}</p>
+              {post.tags?.length ? (
+                <p className="mt-4 text-sm text-muted-foreground">{post.tags.join(" · ")}</p>
+              ) : null}
+            </article>
+          ))}
+        </section>
+        <nav aria-label="Guides" className="border-t py-8 lg:border-t-0">
+          <h2 className="mb-5 text-xl font-semibold tracking-tight">Pivota guides</h2>
+          <div className="grid justify-items-start gap-4">
+            {guides.map(({ href, label }) => (
+              <Link key={href} href={href} className="font-medium text-primary hover:underline">
+                {label}
+              </Link>
             ))}
           </div>
-        </div>
+        </nav>
       </div>
     </main>
   );

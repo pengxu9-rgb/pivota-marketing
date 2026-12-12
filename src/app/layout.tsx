@@ -1,17 +1,22 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Inter } from "next/font/google";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 import JsonLd from "@/components/JsonLd";
 import {
   defaultOgDescription,
+  defaultOgImage,
   defaultOgTitle,
   homepageMetaDescription,
   homepageTitle,
   siteName,
   siteUrl,
+  valueProposition,
 } from "@/lib/marketing";
 import { founder } from "@/lib/press";
+import "../../public/pivota-brand/pivota-brand.css";
 import "./globals.css";
+
+const brandSans = Inter({ variable: "--font-inter", subsets: ["latin"] });
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -29,9 +34,10 @@ const organizationJsonLd = {
   name: siteName,
   url: siteUrl,
   description: homepageMetaDescription,
+  slogan: valueProposition,
   "@id": `${siteUrl}/#organization`,
   sameAs: ["https://www.linkedin.com/company/pivota-agentic"],
-  logo: `${siteUrl}/pivota-brand/svg/pivota-mark.svg`,
+  logo: `${siteUrl}/pivota-brand/icons/icon-gradient-1024.png`,
   founder: { "@type": "Person", name: founder.name, jobTitle: founder.jobTitle },
 } as const;
 
@@ -59,14 +65,14 @@ export const metadata: Metadata = {
     title: defaultOgTitle,
     description: defaultOgDescription,
     images: [
-      { url: "/og-home.svg", width: 1200, height: 630, alt: defaultOgTitle },
+      { url: defaultOgImage, width: 1200, height: 630, alt: defaultOgTitle },
     ],
   },
   twitter: {
     card: "summary_large_image",
     title: defaultOgTitle,
     description: defaultOgDescription,
-    images: ["/og-home.svg"],
+    images: [defaultOgImage],
   },
 };
 
@@ -76,9 +82,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${brandSans.variable}`}>
       <head>
-        <link rel="stylesheet" href="/pivota-brand/pivota-brand.css" />
         <link rel="icon" type="image/svg+xml" href="/pivota-brand/svg/favicon.svg" />
         <link rel="icon" type="image/png" sizes="32x32" href="/pivota-brand/icons/favicon-32.png" />
         <link rel="icon" type="image/png" sizes="16x16" href="/pivota-brand/icons/favicon-16.png" />

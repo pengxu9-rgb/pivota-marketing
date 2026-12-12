@@ -1,17 +1,21 @@
 # Pivota
 
-> Pivota is the commerce decision and order execution layer for AI agents. Its Commerce Index helps agents decide what to recommend, resolve product and offer paths, route transactions through merchant-controlled systems, and keep execution state connected to existing storefront, payment, fulfillment, and operations stacks.
+> Making the web shoppable for AI agents. Pivota helps AI agents find products, compare merchant offers, and automatically place orders after the buyer approves each purchase.
+
+- [MerchPaz](https://pivota.cc/#merchpaz) is Pivota’s commerce graph and decision layer. Agents can compare variants, stock, prices, and promotions. Agent platforms earn direct cost-per-sale (CPS) commissions on eligible attributed sales.
+- [AgenPaz](https://pivota.cc/#agenpaz) automates checkout through a payment partner after the buyer approves the merchant, items, shipping details, and maximum charge. Only the buyer can approve the purchase. Read the order status before reporting success.
+- [Self-service developer signup](https://developer.pivota.cc/signup) starts setup for both products. Test purchases in the sandbox. Live purchases require partner activation and an eligible merchant. The AgenPaz pilot is invitation-only.
 
 For complete route discovery, see [sitemap.xml](https://pivota.cc/sitemap.xml).
 
 ## Primary pages
 
-- [Homepage](https://pivota.cc/): Pivota, the commerce decision and order execution layer for AI agents.
-- [Product / category page](https://pivota.cc/merchant-gateway-for-agent-native-commerce): What the commerce decision and order execution layer does: Commerce Index, checkout routing and write-back over existing merchant systems.
+- [Homepage](https://pivota.cc/): How Pivota connects AI agents to online stores, from product discovery through checkout.
+- [Product / category page](https://pivota.cc/merchant-gateway-for-agent-native-commerce): How MerchPaz compares merchant offers and attributes eligible sales, and how AgenPaz automates buyer-approved orders.
 - [Agent integration](https://pivota.cc/agent-integration): REST, MCP, authentication, webhooks, and execution flows for agent builders; the pivota-agent PyPI package is not maintained, so use REST.
 - [Merchant onboarding](https://pivota.cc/merchant-onboarding): Practical onboarding paths for merchants connecting agent demand to existing systems.
 - [AI readiness](https://pivota.cc/ai-readiness): Readiness check for catalog, offer, checkout, payment, and write-back blockers.
-- [How Pivota works](https://pivota.cc/how-pivota-works): Execution model from demand to discovery, checkout, payment, and measurement.
+- [How Pivota works](https://pivota.cc/how-pivota-works): An example shopping journey from product search and comparison to approval and order confirmation.
 - [FAQ](https://pivota.cc/faq): Plain answers about Pivota, merchant-native checkout, rollout paths, and integrations.
 - [About](https://pivota.cc/about): Company positioning and what Pivota is building.
 - [Blog](https://pivota.cc/blog): Pivota writing on agentic commerce and merchant-controlled execution.
@@ -26,7 +30,7 @@ For complete route discovery, see [sitemap.xml](https://pivota.cc/sitemap.xml).
 - [Protocols](https://pivota.cc/developers/protocols): Current protocol support status (see below).
 - [API overview](https://pivota.cc/developers/request-types): Public API overview for agent builders.
 
-## Protocol support (as of 8 October 2026)
+## Protocol and payment support (updated 12 December 2026)
 
 Pivota does not author any of these standards.
 
@@ -34,7 +38,8 @@ Pivota does not author any of these standards.
 - UCP (Universal Commerce Protocol): seller door live for discovery and catalog search (profile at https://commerce.mcp.pivota.cc/.well-known/ucp, vendor capability cc.pivota.insights). Checkout through the UCP door is limited and needs OAuth buyer identity and merchant readiness.
 - ACP (Agentic Commerce Protocol): internal beta; not self-serve.
 - AP2 (Agent Payments Protocol): internal beta; not self-serve.
-- Visa Intelligent Commerce, Visa Trusted Agent Protocol, Mastercard Agent Pay: not supported.
+- Pivota supports agentic payment tokens from Visa Intelligent Commerce and Mastercard Agent Pay through one integration. Visa Trusted Agent Protocol is not supported.
+- Digital wallets can also serve as funding sources for supported markets, payment providers, and merchants.
 
 ## Educational pages
 
@@ -52,7 +57,9 @@ Pivota does not author any of these standards.
 
 ## Press and announcements
 
-- [Press](https://pivota.cc/press): Dated announcements about Pivota with links to primary sources, and facts for describing Pivota. Founder and CEO: Peng Xu. Pivota does not hold customer funds and is not the merchant of record.
+- [Press](https://pivota.cc/press): Newsroom, partner announcements, [media kit](https://pivota.cc/press#media-kit) and press contact. Founder and CEO: Peng Xu. Pivota does not hold customer funds and is not the merchant of record.
+- 18 November 2026 — [Visa names Pivota among Asia-Pacific collaborators exploring agentic commerce](https://pivota.cc/press/visa-pivota-agentic-commerce-asia-pacific).
+- 5 November 2026 — [Reap, Meitu’s EveLab Insight and Pivota sign a memorandum of understanding on AI beauty shopping](https://pivota.cc/press/reap-meitu-evelab-pivota-agentic-beauty-commerce).
 - 8 October 2026 — [Animoca Brands' AIR and Minds partner with Reap and Pivota to enable identity-powered personalized agentic commerce](https://www.animocabrands.com/announcement/animoca-brands-air-and-minds-partner-with-reap-and-pivota-to-enable-identity-powered-personalized-agentic-commerce) (Animoca Brands press release; also the [AIR blog](https://air3.com/blog/air-minds-reap-pivota-agentic-commerce)). In the proposed architecture, Pivota will provide the merchant decision and order execution layer.
 
 ## Case studies
