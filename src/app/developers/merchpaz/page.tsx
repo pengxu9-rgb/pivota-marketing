@@ -74,7 +74,7 @@ export default function MerchPazGuide() {
         </div>
         <OfferDemo />
 
-        <section id="api" className="grid scroll-mt-16 gap-8 py-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16 lg:py-16">
+        <section id="api" className="grid gap-8 py-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16 lg:py-16">
           <div>
             <p className={styles.eyebrow}>Sandbox API</p>
             <h2 className="text-3xl font-semibold tracking-tight">Compare real catalog results.</h2>

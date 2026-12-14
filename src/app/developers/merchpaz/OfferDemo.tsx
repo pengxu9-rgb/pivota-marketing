@@ -27,7 +27,7 @@ export default function OfferDemo() {
 
   return (
     <section id="attribution" aria-label="MerchPaz referral simulator"
-      className="grid scroll-mt-24 overflow-hidden rounded-2xl border border-zinc-200 lg:grid-cols-[1.12fr_1fr]">
+      className="grid scroll-mt-4 overflow-hidden rounded-2xl border border-zinc-200 lg:grid-cols-[1.12fr_1fr]">
       <div className="px-5 py-6 sm:p-8">
         <div className="flex items-center gap-5">
           <Image src={runner} alt="" unoptimized className="w-[29%] max-w-36" />

@@ -28,14 +28,14 @@ const walkthrough = [
   {
     title: "Preview a test item",
     command: "node pivota-sandbox.mjs search",
-    body: <>Use Node.js 20 or later. In the download folder, set <code>SANDBOX_AGENT_KEY</code> to your test key.
+    body: <>Use Node.js 20 or later. In the download folder, <a href="#sandbox" className="font-medium text-primary hover:underline">set your test key</a> as <code>SANDBOX_AGENT_KEY</code>.
       The example searches for serum, then separately checks for a verified US item. Review the seller,
       variant, item price and demo terms. If none is available, stop and try again later.</>,
   },
   {
     title: "Register a test buyer issuer",
     command: "node pivota-sandbox.mjs init",
-    body: <>Publish only <code>pivota-sandbox.jwks.json</code> at a public HTTPS URL that returns the raw JSON.
+    body: <>Run <code>init</code>, then publish only <code>pivota-sandbox.jwks.json</code> at a public HTTPS URL that returns the raw JSON.
       Keep <code>~/.pivota-sandbox</code> private. In{" "}
       <a href={developerSandboxPath} className="font-medium text-primary hover:underline">Sandbox</a>, select{" "}
       <strong>Register buyer issuer</strong>. Paste the printed issuer and audience, enter the public JWKS URL
@@ -153,7 +153,7 @@ export default function DevelopersFirstCallPage() {
           <a className="hover:underline" href="#requests">API requests</a>
           <a className="hover:underline" href="#go-live">Go live</a>
         </nav>
-        <section id="sandbox" className="grid scroll-mt-20 items-center gap-8 py-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16 lg:py-14">
+        <section id="sandbox" className="grid items-center gap-8 py-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16 lg:py-14">
           <div className="min-w-0">
             <p className={styles.eyebrow}>First API call</p>
             <h1 className="portal-heading">Search the sandbox catalog.</h1>
@@ -179,9 +179,14 @@ export default function DevelopersFirstCallPage() {
           </div>
           <div className="min-w-0 space-y-4">
             <p className="leading-7 text-muted-foreground">
-              To run the same search in your terminal, set <code>SANDBOX_AGENT_KEY</code> locally to your test key.
+              To run the search in your terminal, set <code>SANDBOX_AGENT_KEY</code> locally to your test key.
               Send it only to <code className="break-all text-sm">sandbox.mcp.pivota.cc</code>.
             </p>
+            <details className="text-sm leading-6 text-zinc-600">
+              <summary className="cursor-pointer font-medium text-primary">Set the test key in Bash or Zsh</summary>
+              <p className="my-3">Run the command, paste the test key at the hidden prompt and press Enter. Keep this terminal open for the walkthrough.</p>
+              <McpExample name="Read a test key" command="read -rs SANDBOX_AGENT_KEY && export SANDBOX_AGENT_KEY" compact />
+            </details>
             <McpExample name="Sandbox search_catalog" command={sandboxExamples.search} />
             <p className="text-sm leading-6 text-muted-foreground">
               Even on HTTP 200, stop if <code>error</code> is present or <code>result.isError</code> is true.
@@ -191,7 +196,7 @@ export default function DevelopersFirstCallPage() {
           </div>
         </section>
 
-        <section id="checkout" className="grid scroll-mt-20 gap-8 border-t border-border py-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16 lg:py-14">
+        <section id="checkout" className="grid gap-8 border-t border-border py-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16 lg:py-14">
           <div>
             <ProductLogo product="AgenPaz" height={31} />
             <h2 className="portal-heading mt-5">Simulate a purchase.</h2>
@@ -228,14 +233,14 @@ export default function DevelopersFirstCallPage() {
                   <span className="grid size-8 shrink-0 place-items-center rounded-full bg-accent text-sm text-primary" aria-hidden>{index + 1}</span>
                   {title}
                 </h3>
-                <div className="my-3"><McpExample name="Terminal" command={command} /></div>
+                <div className="my-3"><McpExample name={title} command={command} compact /></div>
                 <p className="text-[15px] leading-6 text-muted-foreground">{body}</p>
               </li>
             ))}
           </ol>
         </section>
 
-        <section id="requests" className="grid scroll-mt-20 gap-8 border-y border-border py-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16 lg:py-14">
+        <section id="requests" className="grid gap-8 border-y border-border py-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16 lg:py-14">
           <div className="min-w-0">
             <p className={styles.eyebrow}>API requests</p>
             <h2 className="text-3xl font-semibold tracking-tight">Build your own checkout client.</h2>
@@ -304,7 +309,7 @@ export default function DevelopersFirstCallPage() {
           </ol>
         </section>
 
-        <section id="go-live" className="grid scroll-mt-20 gap-8 py-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16 lg:py-14">
+        <section id="go-live" className="grid gap-8 py-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16 lg:py-14">
           <div>
             <p className={styles.eyebrow}>Go live</p>
             <h2 className="text-3xl font-semibold tracking-tight">Request live checkout access.</h2>
