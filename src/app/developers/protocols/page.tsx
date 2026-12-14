@@ -4,7 +4,7 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import JsonLd from "@/components/JsonLd";
 import PageChrome from "@/components/PageChrome";
-import { buildMarketingMetadata, developerSignupPath, routePaths } from "@/lib/marketing";
+import { buildMarketingMetadata, developerSandboxPath, developerSignupPath, routePaths } from "@/lib/marketing";
 import { buildBreadcrumbJsonLd } from "@/lib/schema";
 
 const protocolLayers = [
@@ -88,11 +88,12 @@ export default function DevelopersProtocolsPage() {
                 </h1>
                 <p className="max-w-3xl text-base leading-8 text-muted-foreground">
                   Search the catalog with public MCP tools. Use the developer portal to set
-                  up authenticated access and configure order updates. Request separate sandbox
-                  credentials to test a purchase. Live purchases require partner activation and buyer approval.
+                  up authenticated access and configure order updates. Generate a test key in the{" "}
+                  <a href={developerSandboxPath} className="text-primary underline">sandbox</a> to simulate a purchase.
+                  Live purchases require partner activation and buyer approval.
                 </p>
                 <p className="text-sm text-muted-foreground">
-                  Updated 12 December 2026. Pivota does not author any of these standards.
+                  Updated 14 December 2026. Pivota does not author any of these standards.
                 </p>
               </div>
 

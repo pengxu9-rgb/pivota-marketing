@@ -6,7 +6,7 @@ import JsonLd from "@/components/JsonLd";
 import McpExample from "@/components/McpExample";
 import { portalSearch } from "@/lib/first-call.mjs";
 import {
-  buildMarketingMetadata, developerSignupPath, developerLoginPath, routePaths,
+  buildMarketingMetadata, developerSandboxPath, developerSignupPath, developerLoginPath, routePaths,
 } from "@/lib/marketing";
 import { buildBreadcrumbJsonLd, buildSoftwareApplicationJsonLd } from "@/lib/schema";
 import styles from "../home.module.css";
@@ -151,7 +151,7 @@ export default function AgentIntegrationPage() {
               associate the order with a signed-in user. Checkout via MCP or UCP requires a verified buyer.
             </p>
             <p>
-              For a simulated purchase, request separate sandbox credentials from Pivota.
+              To simulate a purchase, <a href={developerSandboxPath} className="text-primary underline">open the sandbox</a> and generate a test key.
               The unmaintained <code>pivota-agent</code> package on PyPI points to a retired host.
             </p>
             <div className="flex flex-wrap gap-5 text-sm font-medium text-primary">
