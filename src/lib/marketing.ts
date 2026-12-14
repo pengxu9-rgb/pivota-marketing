@@ -6,6 +6,7 @@ export const headlineLines = ["Making the web", "shoppable for", "AI agents."] a
 export const valueProposition = headlineLines.join(" ");
 export const merchantSignupPath = "https://merchant.pivota.cc/signup?source=marketing";
 export const developerSignupPath = "https://developer.pivota.cc/signup";
+export const developerSandboxPath = "https://developer.pivota.cc/sandbox";
 export const developerLoginPath = "https://developer.pivota.cc/login";
 export const aiReadinessSignupPath = "/merchant/signup/ai-readiness";
 // Public share link of a Pivota-owned demo audit (HoverAir category demo).
@@ -160,7 +161,7 @@ export const merchantFaqItems = [
 export const developerFaqItems = [
   {
     question: "How do I integrate MerchPaz and AgenPaz?",
-    answer: "Create an API key in the developer portal and call search_catalog to check your connection. To simulate an AgenPaz purchase, request a separate sandbox key and register your buyer token issuer with Pivota. Pivota enables live purchases separately for each partner.",
+    answer: "Create an API key in the developer portal and call search_catalog to check your connection. To simulate an AgenPaz purchase, open Sandbox in the developer portal, generate a test key and register your buyer token issuer. Pivota enables live purchases separately for each partner.",
   },
   {
     question: "Which protocols can I use?",

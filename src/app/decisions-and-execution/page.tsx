@@ -45,7 +45,7 @@ const faqs = [
   },
   {
     question: "Which capabilities can I test today?",
-    answer: "Public MCP tools include search_catalog, get_product, get_alternatives and get_intel. Authenticated tools require scoped access. MCP checkout also needs a verified buyer and a supported merchant. Some MCP order tools remain unavailable. Coordinate sandbox credentials before completing a test payment. ACP and AP2 are in internal beta.",
+    answer: "Public MCP tools include search_catalog, get_product, get_alternatives and get_intel. Authenticated tools require scoped access. MCP checkout also needs a verified buyer and a supported merchant. Some MCP order tools remain unavailable. Open Sandbox in the developer portal to generate a test key and register your buyer token issuer. ACP and AP2 are in internal beta.",
   },
   {
     question: "Does buyer authentication create a persistent identity?",

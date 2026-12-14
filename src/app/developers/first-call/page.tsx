@@ -6,14 +6,14 @@ import JsonLd from "@/components/JsonLd";
 import McpExample from "@/components/McpExample";
 import PageChrome from "@/components/PageChrome";
 import { portalSearch, publicSearch, sandboxExamples } from "@/lib/first-call.mjs";
-import { buildMarketingMetadata, developerSignupPath, routePaths } from "@/lib/marketing";
+import { buildMarketingMetadata, developerSandboxPath, developerSignupPath, routePaths } from "@/lib/marketing";
 import { buildBreadcrumbJsonLd } from "@/lib/schema";
 import styles from "../../home.module.css";
 
 export const metadata = buildMarketingMetadata({
   title: "First API call and sandbox checkout | Pivota",
   description:
-    "Check your developer key with a read-only catalog search. Use separate sandbox credentials to test AgenPaz approval and order confirmation.",
+    "Create a sandbox key in the developer portal, run a catalog search and test buyer approval and order confirmation with AgenPaz.",
   path: routePaths.developersFirstCall,
 });
 
@@ -27,68 +27,62 @@ const sandboxSteps = [
   {
     name: "tools/list",
     command: sandboxExamples.list,
-    title: "Check access",
+    title: "Check the available tools",
     body: (
       <>
         Look for <code>start_purchase</code> and <code>get_order</code> in <code>result.tools</code>.
-        If either is missing, ask Pivota to check your sandbox access.
+        If either is missing, check your endpoint and test key before continuing.
       </>
     ),
   },
   {
-    name: "search_catalog",
-    command: sandboxExamples.search,
-    title: "Find an eligible offer",
+    name: "get_offers",
+    command: sandboxExamples.offers,
+    title: "Compare US offers",
     body: (
       <>
-        Search again in the sandbox. Check that <code>result._meta.sandbox</code> is <code>true</code>
-        on this search and each subsequent tool call. Stop on an error or a missing marker.
-        Use a US store enabled for testing. Skip referral-only
-        offers marked <code>affiliate_outbound</code>. Choose a product with a seller ID
-        you can verify. The catalog placeholder <code>external_seed</code> cannot identify a seller.
+        Replace <code>PRODUCT_ID</code> with a search result’s <code>product_id</code>.
+        Inspect <code>best_offer.value</code> and <code>signals[].value</code> for price, stock and route.
+        An <code>affiliate_outbound</code> link leads to a store. Never follow it for a simulated order.
       </>
     ),
   },
   {
     name: "get_product",
     command: sandboxExamples.product,
-    title: "Confirm the seller, variant and price",
+    title: "Verify the seller and variant",
     body: (
       <>
-        Replace <code>SELLER_ID</code> and <code>PRODUCT_ID</code> with the merchant and product IDs
-        from the same offer. Use the current price returned here. If there are multiple variants,
-        keep the selected variant’s numeric ID as a string.
+        Use the matching <code>merchant_id</code> and <code>product_id</code> for the selected item.
+        The placeholder <code>external_seed</code> cannot identify a seller. Check stock and use the
+        selected variant’s current price and currency. The search price can differ. An in-stock result alone does not guarantee checkout.
       </>
     ),
   },
   {
     name: "start_purchase",
     command: sandboxExamples.purchase,
-    title: "Request buyer approval",
+    title: "Request a simulated purchase",
     body: (
       <>
-        Set <code>PIVOTA_BUYER_JWT</code> to a signed test buyer token from your registered issuer.
-        Include a signed session ID such as <code>sid</code>. Use the same buyer for order checks.
-        Replace the example IDs, shipping details, phone
-        and email with test data. Omit <code>variant_id</code> for a single variant.
-        Set <code>expected_unit_price_minor</code> in cents ($19.99 is 1999) and
-        use the terms version the buyer accepted. Give each purchase a unique idempotency key
-        of at least eight printable ASCII characters.
-        For a retry, reuse the same key and unchanged request. Keep the returned <code>order_id</code>.
+        Send the same product and seller IDs. Use the selected numeric <code>variant_id</code> as a string
+        for a multi-variant item. Enter the price in minor units ($19.99 is 1999), the terms version
+        the buyer accepted and test contact and shipping details. Use a unique <code>idempotency_key</code>
+        of at least eight characters. Reuse it only for an identical retry. Save the returned <code>order_id</code>.
       </>
     ),
   },
   {
     name: "get_order",
     command: sandboxExamples.order,
-    title: "Follow buyer actions and confirm the order",
+    title: "Follow buyer approval through confirmation",
     body: (
       <>
-        Replace <code>ORDER_ID</code> with the ID from <code>start_purchase</code>. Pass each{" "}
-        <code>next_action.action_url</code> returned by either call unchanged to the buyer for card setup or approval.
-        Wait <code>poll_after_seconds</code> between checks. Stop on a terminal error and
-        report success only when <code>status</code> is <code>completed</code>.
-        The sandbox sends no webhooks and creates no store order.
+        Replace <code>ORDER_ID</code> and use the same buyer. Give the buyer the returned{" "}
+        <code>next_action.action_url</code> unchanged for card setup or approval. Poll after{" "}
+        <code>poll_after_seconds</code> and follow any new action. Stop on a terminal error.
+        Only <code>status: completed</code> confirms success. Select <strong>Check status</strong> in
+        the portal to verify the simulation. There is no store order or sandbox webhook.
       </>
     ),
   },
@@ -103,59 +97,84 @@ export default function DevelopersFirstCallPage() {
         data={buildBreadcrumbJsonLd(breadcrumbs.map(({ label, href }) => ({ name: label, path: href ?? routePaths.developersFirstCall })))}
       />
 
-      <main id="main-content" className="portal-width py-9 lg:py-14">
+      <main id="main-content" className="portal-width py-9 [overflow-wrap:anywhere] lg:py-14">
         <PageChrome items={breadcrumbs} />
-        <section className="grid items-center gap-8 py-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16 lg:py-14">
-          <div>
+        <section id="sandbox" className="grid scroll-mt-20 items-center gap-8 py-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16 lg:py-14">
+          <div className="min-w-0">
             <p className={styles.eyebrow}>First API call</p>
-            <h1 className="portal-heading">Search the catalog with your API key.</h1>
-            <p className="mt-5 leading-7 text-muted-foreground">
-              Create a key in the developer portal and store it in <code>PIVOTA_API_KEY</code>.
-              Run this read-only request from your terminal. It searches the production catalog
-              without starting checkout.
-            </p>
-            <p className="mt-4 leading-7 text-muted-foreground">
-              Check for a JSON-RPC error or <code>result.isError</code> even if HTTP returns 200.
-              Parse the JSON in <code>result.content[0].text</code> to read the matching products.
-            </p>
+            <h1 className="portal-heading">Search the sandbox catalog.</h1>
+            <ol className="mt-6 list-decimal space-y-3 pl-5 leading-7 text-muted-foreground marker:text-primary">
+              <li>
+                <a className="font-medium text-primary hover:underline" href={developerSignupPath}>Register your agent</a>{" "}
+                and save the production key separately. Choose <strong>Sign in and set up sandbox</strong>.
+                Already signed in? Open the sandbox and choose <strong>Set up sandbox</strong>.
+              </li>
+              <li>
+                Save the separate <code>ak_test_</code> key when it appears. You can only see it once.
+                If you lose it, create a <strong>New test key</strong> and revoke the old one.
+              </li>
+              <li>
+                Choose <strong>Run test search</strong> to find “niacinamide serum” in the US catalog.
+                You’ll see the product count and first match. No buyer token is needed.
+              </li>
+            </ol>
             <div className={styles.actions}>
-              <a className={styles.primary} href={developerSignupPath}>Get an API key <ArrowRight aria-hidden /></a>
-              <a href="#sandbox">Test a purchase</a>
+              <a className={styles.primary} href={developerSandboxPath}>Open sandbox <ArrowRight aria-hidden /></a>
+              <a href="#checkout">Test a purchase</a>
             </div>
           </div>
-          <div className="space-y-4">
-            <McpExample name="search_catalog" command={portalSearch} />
-            <details className="group">
-              <summary className="flex cursor-pointer list-none items-center gap-2 text-sm font-medium text-primary">
-                Try a public search without a key
-                <ChevronDown className="size-4 group-open:rotate-180" aria-hidden />
-              </summary>
-              <div className="mt-4">
-                <McpExample name="Public search_catalog" command={publicSearch} />
-              </div>
-            </details>
+          <div className="min-w-0 space-y-4">
+            <p className="leading-7 text-muted-foreground">
+              To run the same search in your terminal, set <code>SANDBOX_AGENT_KEY</code> locally to your test key.
+              Use it only at <code className="inline-block max-w-full break-all text-[13px] sm:text-sm">https://sandbox.mcp.pivota.cc/mcp</code>.
+            </p>
+            <McpExample name="Sandbox search_catalog" command={sandboxExamples.search} />
+            <p className="text-sm leading-6 text-muted-foreground">
+              Even on HTTP 200, stop if <code>error</code> is present or <code>result.isError</code> is true.
+              Check <code>result._meta.sandbox</code> is <code>true</code> on each tool call.
+              Parse the JSON in <code>result.content[0].text</code> to read <code>products</code>.
+            </p>
           </div>
         </section>
 
-        <section id="sandbox" className="grid gap-8 border-y border-border py-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16 lg:py-14">
-          <div>
-            <p className={styles.eyebrow}>Partner sandbox</p>
+        <section id="checkout" className="grid scroll-mt-20 gap-8 border-y border-border py-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16 lg:py-14">
+          <div className="min-w-0">
+            <p className={styles.eyebrow}>Sandbox checkout</p>
             <h2 className="portal-heading">Simulate an AgenPaz purchase.</h2>
             <p className="mt-5 leading-7 text-muted-foreground">
-              Ask Pivota for a sandbox agent and an <code>ak_test_</code> key.
-              Register your buyer token issuer, JWKS URL and audience with Pivota.
-              Portal keys work in production only.
+              In the <a className="font-medium text-primary hover:underline" href={developerSandboxPath}>sandbox</a>,
+              choose <strong>Register buyer issuer</strong>. Enter the issuer, a public HTTPS URL for your
+              verification keys (JWKS) and the audience. Select <strong>Save issuer</strong>.
             </p>
             <p className="mt-4 leading-7 text-muted-foreground">
-              Store the test key in <code>PIVOTA_SANDBOX_KEY</code>. Send every test request
-              to <code>https://sandbox.mcp.pivota.cc/mcp</code> with <code>X-Agent-API-Key</code>.
-              Buyer calls also require <code>X-Agent-User-JWT</code>.
-              Use test data only. No card is charged.
+              Sign a short-lived test buyer JWT with the corresponding private key. Match <code>iss</code> and{" "}
+              <code>aud</code> to your registration. Include a stable buyer <code>sub</code>, session <code>sid</code>,{" "}
+              <code>iat</code> and <code>exp</code>. Use a matching <code>kid</code> in the header.
             </p>
+            <p className="mt-4 leading-7 text-muted-foreground">
+              Set <code>PIVOTA_BUYER_JWT</code> locally. Only the purchase and order calls below need{" "}
+              <code>X-Agent-User-JWT</code> alongside your test key. Use test data and a sandbox card only.
+              The buyer may need a passkey or one-time code. No card is charged.
+            </p>
+            <aside className="mt-6 space-y-2 rounded-xl border border-border bg-muted/40 p-5 text-sm leading-6 text-muted-foreground [overflow-wrap:anywhere]">
+              <h3 className="font-semibold text-foreground">If checkout stops before approval</h3>
+              <p>
+                Check <code>error.detail.refusal_code</code> in the tool response.
+                For <code>merchant_not_eligible</code>, choose a different US store.
+                For <code>row_variant_unverified</code>, the sandbox could not verify that variant.
+              </p>
+              <p>
+                Stop on a refusal. If it persists, share the product and variant IDs with{" "}
+                <a className="font-medium text-primary hover:underline" href="mailto:contact@pivota.cc?subject=Sandbox%20checkout%20refusal">Pivota support</a>.
+                Keep keys and buyer tokens private.
+              </p>
+            </aside>
             <div className="mt-6 flex flex-wrap gap-5 text-sm font-medium text-primary">
-              <Link className="hover:underline" href="/#contact">Request sandbox access</Link>
               <a className="inline-flex items-center gap-2 hover:underline" href="https://developer.pivota.cc/docs?tab=sandbox">
                 Sandbox documentation <ArrowRight className="size-4" aria-hidden />
+              </a>
+              <a className="hover:underline" href="mailto:contact@pivota.cc?subject=Sandbox%20test%20card%20guide">
+                Request the test card guide
               </a>
             </div>
           </div>
@@ -183,7 +202,7 @@ export default function DevelopersFirstCallPage() {
 
         <section className="grid gap-8 py-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16 lg:py-14">
           <div>
-            <h2 className="text-3xl font-semibold tracking-tight">Other production integrations</h2>
+            <h2 className="text-3xl font-semibold tracking-tight">Production integrations</h2>
             <p className="mt-4 max-w-md leading-7 text-muted-foreground">
               These routes depend on the merchant and your permissions. Keep production orders
               separate from sandbox tests.
@@ -194,7 +213,25 @@ export default function DevelopersFirstCallPage() {
               <a href="https://api.pivota.cc/agent/docs/openapi.json">REST reference</a>
             </div>
           </div>
-          <div className="divide-y divide-border border-y border-border text-[15px] leading-7 text-muted-foreground">
+          <div className="min-w-0 divide-y divide-border border-y border-border text-[15px] leading-7 text-muted-foreground">
+            <details className="group py-4">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-2 font-semibold text-foreground">
+                Search with a production key <ChevronDown className="size-4 group-open:rotate-180" aria-hidden />
+              </summary>
+              <p className="my-4">
+                Set <code>PIVOTA_API_KEY</code> to the production key you saved at signup. This read-only search
+                uses <code>commerce.mcp.pivota.cc</code>. Live purchases require separate activation.
+              </p>
+              <McpExample name="Production search_catalog" command={portalSearch} />
+            </details>
+            <details className="group py-4">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-2 font-semibold text-foreground">
+                Try a public search without a key <ChevronDown className="size-4 group-open:rotate-180" aria-hidden />
+              </summary>
+              <div className="mt-4">
+                <McpExample name="Public search_catalog" command={publicSearch} />
+              </div>
+            </details>
             <details className="group py-4">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-2 font-semibold text-foreground">
                 REST for integrated merchants <ChevronDown className="size-4 group-open:rotate-180" aria-hidden />

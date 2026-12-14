@@ -8,6 +8,7 @@ import JsonLd from "@/components/JsonLd";
 import {
   buildMarketingMetadata,
   comparisonRows,
+  developerSandboxPath,
   developerSignupPath,
   merchantSignupPath,
   routePaths,
@@ -68,7 +69,8 @@ export default function MerchantGatewayCategoryPage() {
             <h1 className="portal-title">From the right offer to an <span className="text-primary">approved order.</span></h1>
             <p className="mt-6 max-w-xl text-lg leading-8 text-zinc-600">
               Connect your AI agent to MerchPaz and AgenPaz through one self-service portal.
-              Request sandbox access to test a purchase. Pivota enables live orders separately for each partner.
+              <a href={developerSandboxPath} className="text-primary underline">Set up your sandbox</a> to test a purchase.
+              Pivota enables live orders separately for each partner.
             </p>
             <div className={styles.actions}>
               <a href={developerSignupPath} className={styles.primary}>Start building <ArrowRight aria-hidden /></a>

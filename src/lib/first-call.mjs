@@ -17,15 +17,19 @@ export const publicSearch = example("mcp.pivota.cc", ["Accept: application/json,
 export const portalSearch = example("commerce.mcp.pivota.cc", ["X-Agent-API-Key: $PIVOTA_API_KEY"], 1, search);
 
 const sandbox = "sandbox.mcp.pivota.cc";
-const agent = ["X-Agent-API-Key: $PIVOTA_SANDBOX_KEY"];
+const agent = ["X-Agent-API-Key: $SANDBOX_AGENT_KEY"];
 const buyer = [...agent, "X-Agent-User-JWT: $PIVOTA_BUYER_JWT"];
 const offer = { merchant_id: "SELLER_ID", product_id: "PRODUCT_ID" };
 
 export const sandboxExamples = {
-  list: example(sandbox, agent, 1),
-  search: example(sandbox, agent, 2, search),
-  product: example(sandbox, agent, 3, { name: "get_product", arguments: offer }),
-  purchase: example(sandbox, buyer, 4, {
+  search: example(sandbox, agent, 1, search),
+  list: example(sandbox, agent, 2),
+  offers: example(sandbox, agent, 3, {
+    name: "get_offers",
+    arguments: { product_id: offer.product_id, market: "US" },
+  }),
+  product: example(sandbox, agent, 4, { name: "get_product", arguments: offer }),
+  purchase: example(sandbox, buyer, 5, {
     name: "start_purchase",
     arguments: {
       idempotency_key: "UNIQUE_PURCHASE_KEY",
@@ -47,7 +51,7 @@ export const sandboxExamples = {
       },
     },
   }),
-  order: example(sandbox, buyer, 5, {
+  order: example(sandbox, buyer, 6, {
     name: "get_order",
     arguments: { order_id: "ORDER_ID" },
   }),

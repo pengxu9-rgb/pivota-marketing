@@ -11,6 +11,7 @@ import PlatformList from "@/components/PlatformList";
 import ShoppingExample from "@/components/ShoppingExample";
 import {
   buildMarketingMetadata,
+  developerSandboxPath,
   developerSignupPath,
   headlineLines,
   homepageFaqItems,
@@ -133,7 +134,7 @@ export default async function Home({ searchParams }: { searchParams?: Promise<Se
               <h2 className={styles.heading}>Start in one click.</h2>
               <p className="mt-5 max-w-lg leading-7 text-white/80">
                 Get an API key in the self-service portal and start searching with MerchPaz.
-                Request separate sandbox access to test AgenPaz checkout.
+                <a className="underline underline-offset-4" href={developerSandboxPath}>Set up your sandbox</a> to test AgenPaz checkout.
                 Pivota enables live purchases for each partner.
               </p>
             </div>
