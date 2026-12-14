@@ -32,7 +32,11 @@ function mock(t) {
   const calls = [], output = [], delays = [];
   let clock = 1780000000000;
   const sandbox = {
-    tools: ['search_catalog', 'start_purchase', 'get_order'],
+    tools: ['search_catalog', 'get_product', 'start_purchase', 'get_order'],
+    detail: ({ merchant_id, product_id }) => ({ product: {
+      merchant_id, product_id, currency: 'USD',
+      variants: [{ variant_id: item.variant_id, price: 11.99, in_stock: true }],
+    } }),
     examples: [item],
     actions: [started, awaiting, done],
     marker: true,
@@ -47,7 +51,8 @@ function mock(t) {
     if (!frame) return Response.json({ sandbox: sandbox.marker, examples: sandbox.examples });
     const wrap = result => Response.json({ id: frame.id, jsonrpc: '2.0', result });
     if (name === 'tools/list') return wrap({ tools: sandbox.tools.map(name => ({ name })) });
-    const data = name === 'search_catalog' ? { products: [{ title: 'Serum' }] } : sandbox.actions.shift();
+    const data = name === 'search_catalog' ? { products: [{ title: 'Serum' }] }
+      : name === 'get_product' ? sandbox.detail(frame.params.arguments) : sandbox.actions.shift();
     if (data instanceof Error) throw data;
     if (data instanceof Response) return data;
     if (!data) throw new Error('Unexpected extra request');
@@ -104,9 +109,9 @@ test('offline preview describes the quote and honors the fictional buyer without
 test('key-only search uses sandbox requests without buyer credentials and strips links', async t => {
   const m = mock(t);
   await m.exec('search');
-  assert.deepEqual(m.calls.map(c => c.name), ['tools/list', 'search_catalog', 'examples']);
+  assert.deepEqual(m.calls.map(c => c.name), ['tools/list', 'search_catalog', 'examples', 'get_product']);
   assert.deepEqual(m.calls[1].args, { query: 'niacinamide serum', market: 'US' });
-  assert.equal(m.calls.at(-1).url, 'https://sandbox.mcp.pivota.cc/sandbox/checkout-examples');
+  assert.equal(m.calls.at(-2).url, 'https://sandbox.mcp.pivota.cc/sandbox/checkout-examples');
   for (const r of m.calls) {
     assert.equal(r.headers['X-Agent-User-JWT'], undefined);
     assert.equal(r.headers['X-Agent-API-Key'], key);
@@ -294,4 +299,136 @@ test('foreign and wrong-state links never reach the buyer, mismatched orders can
   await assert.rejects(m.exec('resume'), /mismatched order ID/);
   assert.equal(m.starts().length, 1);
   assert.doesNotMatch(m.output.join('\n'), /evil\.example|a=private|Simulation completed/);
+});
+
+test('only definite buyer and caller authorization refusals on first creation unlock normal reset', async t => {
+  const m = mock(t);
+  await m.exec('init');
+  for (const error of [
+    { code: 'USER_AUTH_REQUIRED' },
+    { code: 'OPERATION_NOT_ALLOWED', detail: { reason: 'caller_credentials_rejected' } },
+    { code: 'OPERATION_NOT_ALLOWED', detail: { reason: 'agent_api_key_required' } },
+  ]) {
+    await m.exec('search');
+    m.sandbox.actions = [{ error }];
+    await assert.rejects(m.exec(confirm), /Run reset/);
+    await m.exec('reset');
+  }
+  await m.exec('search');
+  m.sandbox.actions = [new Response(null, { status: 401 }), { error: { code: 'USER_AUTH_REQUIRED' } }];
+  await assert.rejects(m.exec(confirm), /HTTP 401.*resume/);
+  await assert.rejects(m.exec('resume'), /USER_AUTH_REQUIRED.*resume/);
+  await assert.rejects(m.exec('reset'), /Pending/);
+});
+
+test('ambiguous attempt after 30 minutes requires separate interactive verification and a fresh preview', async t => {
+  const m = mock(t);
+  await m.setup();
+  m.sandbox.actions = [new Error('lost response')];
+  await assert.rejects(m.exec(confirm), /resume/);
+  const snapshot = readFileSync(join(m.dir, 'attempt.json'), 'utf8');
+  const before = m.calls.length;
+  await assert.rejects(m.exec('resume', { now: () => 1780000000000 + 31 * 60000 }), /Unknown outcome.*archive --verified/);
+  await assert.rejects(m.exec('reset'), /Pending/);
+  await assert.rejects(m.exec('archive'), /archive --verified/);
+  await assert.rejects(m.exec('archive --verified', { interactive: false, acknowledge: p => p }), /interactive/);
+  await assert.rejects(m.exec('archive --verified', { acknowledge: null }), /interactive/);
+  await assert.rejects(m.exec('archive --verified', { acknowledge: () => 'yes' }), /declined/);
+  assert.equal(readFileSync(join(m.dir, 'attempt.json'), 'utf8'), snapshot);
+  await m.exec('archive --verified', { key: '', acknowledge: p => p });
+  const archived = readdirSync(m.dir).find(name => name.startsWith('verified-'));
+  assert.ok(archived);
+  assert.equal(readFileSync(join(m.dir, archived), 'utf8'), snapshot);
+  if (process.platform !== 'win32') assert.equal(statSync(join(m.dir, archived)).mode & 0o777, 0o600);
+  assert.equal(existsSync(join(m.dir, 'attempt.json')), false);
+  assert.equal(existsSync(join(m.dir, 'preview.json')), false);
+  await assert.rejects(m.exec(confirm), /Preview/);
+  assert.equal(m.calls.length, before);
+});
+
+test('a rejected order read and rotated key preserve the old order until it is verified and archived', async t => {
+  const m = mock(t);
+  await m.setup();
+  m.sandbox.actions = [started, { error: { code: 'USER_AUTH_REQUIRED' } }];
+  await assert.rejects(m.exec(confirm), /USER_AUTH_REQUIRED.*resume/);
+  await assert.rejects(m.exec('reset'), /Pending/);
+  const rotated = { key: 'ak_test_' + 'c'.repeat(64) };
+  const before = m.calls.length;
+  await assert.rejects(m.exec('resume', rotated), /original sandbox key.*archive --verified/);
+  await m.exec('archive --verified', { ...rotated, acknowledge: p => p });
+  assert.equal(m.calls.length, before);
+  await m.exec('search', rotated);
+  assert.equal(m.starts().length, 1);
+});
+
+const conflict = {
+  error: { code: 'OPERATION_NOT_ALLOWED', detail: {
+    reason: 'purchase_idempotency_conflict', purchase_id: 'rp_' + 'a'.repeat(24),
+  } },
+};
+
+test('a retry conflict only reads the exact earlier purchase with the same buyer and withholds links', async t => {
+  const m = mock(t);
+  await m.setup();
+  const ids = { rail_purchase_id: conflict.error.detail.purchase_id, purchase_id: done.order_id };
+  m.sandbox.actions = [new Error('timeout'), conflict, { ...started, ...ids }, { ...done, ...ids }];
+  await assert.rejects(m.exec(confirm), /resume/);
+  await m.exec('resume');
+  const reads = m.calls.filter(c => c.name === 'get_order');
+  assert.deepEqual(reads.map(c => c.args.order_id), [ids.rail_purchase_id, ids.purchase_id]);
+  assert.equal(reads[0].headers['X-Agent-User-JWT'], m.starts()[0].headers['X-Agent-User-JWT']);
+  assert.equal(m.starts().length, 2);
+  assert.ok(!m.output.join('').includes(card));
+  assert.match(m.output.join('\n'), /Simulation completed/);
+});
+
+test('conflicts never accept an unrelated order or retry creation after a known conflict', async t => {
+  const m = mock(t);
+  await m.setup();
+  m.sandbox.actions = [new Error('timeout'), conflict,
+    { ...done, purchase_id: done.order_id, rail_purchase_id: 'rp_' + 'b'.repeat(24) }, done];
+  await assert.rejects(m.exec(confirm), /resume/);
+  await assert.rejects(m.exec('resume'), /Cannot match/);
+  await assert.rejects(m.exec('resume'), /Cannot match/);
+  assert.equal(m.starts().length, 2);
+  assert.ok(!m.output.join('').includes('Simulation completed'));
+  await m.exec('archive --verified', { acknowledge: p => p });
+  await m.exec('search');
+  m.sandbox.actions = [conflict];
+  await assert.rejects(m.exec(confirm), /Conflicting purchase/);
+  const before = m.calls.length;
+  await assert.rejects(m.exec('resume'), /Conflicting purchase/);
+  assert.equal(m.calls.length, before);
+});
+
+test('a shared signature skips the wrong seller and the purchase never substitutes another item', async t => {
+  const m = mock(t);
+  const second = { ...item, merchant_id: 'merch_obs_' + 'c'.repeat(16) };
+  m.sandbox.examples = [item, second];
+  let seller = second.merchant_id;
+  m.sandbox.detail = ({ product_id }) => ({ data: { product: {
+    product_id, merchant_id: seller,
+    variants: [{ id: item.variant_id, price: { current: { amount: '11.9900', currency: 'USD' } } }],
+  } } });
+  await m.setup();
+  assert.equal(m.calls.filter(c => c.name === 'get_product').length, 2);
+  assert(m.output.join('\n').includes(seller));
+  seller = item.merchant_id;
+  await assert.rejects(m.exec(confirm), /item or price changed/);
+  assert.equal(m.starts().length, 0);
+  assert.equal(m.calls.at(-1).args.merchant_id, second.merchant_id);
+});
+
+test('ambiguous, unavailable or differently priced variants cannot reach checkout', async t => {
+  const m = mock(t);
+  const variant = { variant_id: item.variant_id, price: 11.99, currency: 'USD' };
+  for (const variants of [
+    [], [variant, variant], [{ ...variant, price: 11.999 }], [{ ...variant, currency: 'GBP' }],
+    [{ ...variant, id: item.variant_id, variant_id: '111' }], [{ ...variant, in_stock: false }],
+    [{ ...variant, price: 13.99 }], [{ ...variant, price: null }],
+  ]) {
+    m.sandbox.detail = args => ({ ...args, variants });
+    await assert.rejects(m.exec('search'), /No verified item matches/);
+  }
+  assert.equal(m.starts().length, 0);
 });
