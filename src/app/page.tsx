@@ -94,11 +94,11 @@ export default async function Home({ searchParams }: { searchParams?: Promise<Se
               exact item a shopper wants.
             </p>
             <p>
-              With cost-per-sale (CPS) revenue sharing, your agent platform earns a commission directly on
-              each qualifying sale it drives.
+              Participating agent platforms can earn cost-per-sale (CPS) commissions on eligible sales.
+              Revenue sharing is in early access.
             </p>
-            <Link href={routePaths.developersVerify}>
-              Try the discovery tools <ArrowRight aria-hidden />
+            <Link href={routePaths.developersMerchPaz}>
+              Compare offers and test a referral <ArrowRight aria-hidden />
             </Link>
           </section>
 
@@ -115,8 +115,8 @@ export default async function Home({ searchParams }: { searchParams?: Promise<Se
               Mastercard Agent Pay. Buyers can also fund purchases with digital wallets around the world,
               depending on the market and payment provider.
             </p>
-            <Link href={routePaths.developersProtocols}>
-              Explore payment support <ArrowRight aria-hidden />
+            <Link href={routePaths.developersFirstCall + "#checkout"}>
+              Simulate a purchase <ArrowRight aria-hidden />
             </Link>
           </section>
         </div>
@@ -131,10 +131,9 @@ export default async function Home({ searchParams }: { searchParams?: Promise<Se
         <section id="get-started" className="bg-[#211f37] text-white">
           <div className="portal-width grid items-center gap-10 py-16 md:grid-cols-[1.2fr_1fr] lg:gap-16 lg:py-20">
             <div>
-              <h2 className={styles.heading}>Start in one click.</h2>
+              <h2 className={styles.heading}>Start in the sandbox.</h2>
               <p className="mt-5 max-w-lg leading-7 text-white/80">
-                Get an API key in the self-service portal and start searching with MerchPaz.
-                <a className="underline underline-offset-4" href={developerSandboxPath}>Set up your sandbox</a> to test AgenPaz checkout.
+                Register your agent and <a className="underline underline-offset-4" href={developerSandboxPath}>get a test key</a> to compare offers with MerchPaz and simulate a buyer-approved AgenPaz purchase.
                 Pivota enables live purchases for each partner.
               </p>
             </div>

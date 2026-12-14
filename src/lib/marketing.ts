@@ -36,6 +36,7 @@ export const routePaths = {
   merchantNativeCheckout: "/merchant-native-checkout",
   merchants: "/merchants",
   developers: "/developers",
+  developersMerchPaz: "/developers/merchpaz",
   developersFirstCall: "/developers/first-call",
   developersRequestTypes: "/developers/request-types",
   developersAuthWebhooks: "/developers/auth-webhooks",
@@ -100,6 +101,8 @@ export const footerColumns = [
     links: [
       { label: "Agent integration", href: routePaths.agentIntegration },
       { label: "First API call", href: routePaths.developersFirstCall },
+      { label: "MerchPaz offers", href: routePaths.developersMerchPaz },
+      { label: "AgenPaz checkout", href: routePaths.developersFirstCall + "#checkout" },
       { label: "Verify Pivota", href: routePaths.developersVerify },
       { label: "UCP Insights", href: "/ucp/insights" },
       { label: "Decisions & execution", href: "/decisions-and-execution" },
@@ -161,7 +164,7 @@ export const merchantFaqItems = [
 export const developerFaqItems = [
   {
     question: "How do I integrate MerchPaz and AgenPaz?",
-    answer: "Create an API key in the developer portal and call search_catalog to check your connection. To simulate an AgenPaz purchase, open Sandbox in the developer portal, generate a test key and register your buyer token issuer. Pivota enables live purchases separately for each partner.",
+    answer: "Register your agent, open Sandbox and save the test key. Run a test search and use get_offers to compare sellers for the same product. To test AgenPaz, choose a verified sandbox item, register a test buyer issuer and follow the buyer approval links. Pivota enables live purchases separately for each partner.",
   },
   {
     question: "Which protocols can I use?",
@@ -189,7 +192,7 @@ export const homepageFaqItems = [
   {
     question: "How does my agent earn a commission?",
     answer:
-      "When your agent recommends an eligible offer and the shopper buys it, MerchPaz attributes the sale to your agent platform. Your platform earns a cost-per-sale (CPS) commission under the merchant’s program terms.",
+      "Commissions are in early access. When a merchant’s program is active, use your own production key and pass referral links to shoppers unchanged. MerchPaz attributes qualifying sales to your platform under the program terms. A sandbox purchase earns no commission.",
   },
   {
     question: "What can AgenPaz do after a buyer approves?",

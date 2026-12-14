@@ -29,7 +29,7 @@ export default function McpExample({ name, command }: { name: string; command: s
           <span aria-live="polite">{status}</span>
         </button>
       </div>
-      <pre aria-label={name + " curl command"} className="whitespace-pre-wrap break-words p-4 text-xs leading-5 tracking-normal sm:p-6 sm:text-sm sm:leading-[1.45]">
+      <pre aria-label={name + (command.startsWith("curl ") ? " curl command" : " command")} className="whitespace-pre-wrap break-words p-4 text-xs leading-5 tracking-normal sm:p-6 sm:text-sm sm:leading-[1.45]">
         <code>{command}</code>
       </pre>
     </div>

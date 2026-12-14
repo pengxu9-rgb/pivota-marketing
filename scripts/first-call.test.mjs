@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { readFileSync } from "node:fs";
-import { portalSearch, publicSearch, sandboxExamples } from "../src/lib/first-call.mjs";
+import { portalSearch, publicSearch, recommendation, sandboxExamples, sandboxItems, sandboxRecommendation, sandboxRequests } from "../src/lib/first-call.mjs";
 
 function parse(command) {
   assert.match(command, /-H "Content-Type: application\/json"/);
@@ -72,4 +72,23 @@ test("the guide points to self-service setup and distinguishes refusals from con
     assert.ok(guide.includes(text), text);
   }
   assert.doesNotMatch(guide, /request sandbox access|ask pivota for a sandbox|PIVOTA_SANDBOX_KEY/i);
+});
+
+test("agent templates, the public schema and the copy controls match", () => {
+  for (const [key, command] of Object.entries(sandboxExamples)) {
+    assert.deepEqual(parse(command), sandboxRequests[key]);
+  }
+  assert.deepEqual(parse(sandboxRecommendation), recommendation);
+  assert.equal(recommendation.params.arguments.constraints.price_max, 30);
+  assert.equal(recommendation.params.name, "recommend_products");
+  assert.match(sandboxItems, /^curl -fsS https:\/\/sandbox\.mcp\.pivota\.cc\/sandbox\/checkout-examples /);
+  assert.match(sandboxItems, /X-Agent-API-Key: \$SANDBOX_AGENT_KEY/);
+  assert.doesNotMatch(sandboxItems + sandboxRecommendation, /JWT|PIVOTA_API_KEY|ak_live_/);
+  const schema = JSON.parse(readFileSync(new URL("../public/developers/sandbox-examples.schema.json", import.meta.url)));
+  assert.equal(schema.properties.sandbox.const, true);
+  assert.equal(schema.examples[0].reason, "no_verified_examples");
+  for (const field of schema.properties.examples.items.required) {
+    assert.ok(field in sandboxRequests.purchase.params.arguments, field);
+    assert.ok(field in schema.examples[1].examples[0], field);
+  }
 });

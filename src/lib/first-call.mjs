@@ -1,10 +1,13 @@
 // Static shell examples only. Never interpolate application data or real credentials.
 const search = { name: "search_catalog", arguments: { query: "niacinamide serum", market: "US" } };
 
-function example(endpoint, headers, id, params) {
-  const body = params
+function rpc(id, params = undefined) {
+  return params
     ? { jsonrpc: "2.0", id, method: "tools/call", params }
     : { jsonrpc: "2.0", id, method: "tools/list" };
+}
+
+function example(endpoint, headers, body) {
   return [
     `curl -sS https://${endpoint}/mcp`,
     '-H "Content-Type: application/json"',
@@ -13,23 +16,37 @@ function example(endpoint, headers, id, params) {
   ].join(" \\\n  ");
 }
 
-export const publicSearch = example("mcp.pivota.cc", ["Accept: application/json, text/event-stream"], 1, search);
-export const portalSearch = example("commerce.mcp.pivota.cc", ["X-Agent-API-Key: $PIVOTA_API_KEY"], 1, search);
+export const publicSearch = example("mcp.pivota.cc", ["Accept: application/json, text/event-stream"], rpc(1, search));
+export const portalSearch = example("commerce.mcp.pivota.cc", ["X-Agent-API-Key: $PIVOTA_API_KEY"], rpc(1, search));
 
 const sandbox = "sandbox.mcp.pivota.cc";
 const agent = ["X-Agent-API-Key: $SANDBOX_AGENT_KEY"];
 const buyer = [...agent, "X-Agent-User-JWT: $PIVOTA_BUYER_JWT"];
 const offer = { merchant_id: "SELLER_ID", product_id: "PRODUCT_ID" };
 
-export const sandboxExamples = {
-  search: example(sandbox, agent, 1, search),
-  list: example(sandbox, agent, 2),
-  offers: example(sandbox, agent, 3, {
+export const sandboxItems = [
+  "curl -fsS https://sandbox.mcp.pivota.cc/sandbox/checkout-examples",
+  '-H "X-Agent-API-Key: $SANDBOX_AGENT_KEY"',
+].join(" \\\n  ");
+
+export const recommendation = rpc(1, {
+  name: "recommend_products",
+  arguments: {
+    need: "A lightweight serum for oily skin",
+    constraints: { price_max: 30, currency: "USD" },
+    limit: 3,
+  },
+});
+
+export const sandboxRequests = {
+  search: rpc(1, search),
+  list: rpc(2),
+  offers: rpc(3, {
     name: "get_offers",
     arguments: { product_id: offer.product_id, market: "US" },
   }),
-  product: example(sandbox, agent, 4, { name: "get_product", arguments: offer }),
-  purchase: example(sandbox, buyer, 5, {
+  product: rpc(4, { name: "get_product", arguments: offer }),
+  purchase: rpc(5, {
     name: "start_purchase",
     arguments: {
       idempotency_key: "UNIQUE_PURCHASE_KEY",
@@ -51,8 +68,15 @@ export const sandboxExamples = {
       },
     },
   }),
-  order: example(sandbox, buyer, 6, {
+  order: rpc(6, {
     name: "get_order",
     arguments: { order_id: "ORDER_ID" },
   }),
 };
+
+export const sandboxRecommendation = example(sandbox, agent, recommendation);
+export const sandboxExamples = Object.fromEntries(
+  Object.entries(sandboxRequests).map(([key, request]) => [
+    key, example(sandbox, ["purchase", "order"].includes(key) ? buyer : agent, request),
+  ]),
+);

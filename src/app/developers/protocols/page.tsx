@@ -126,7 +126,7 @@ export default function DevelopersProtocolsPage() {
                       Start with the developer portal.
                     </h2>
                     <p className="mt-3 max-w-3xl text-sm leading-7 text-muted-foreground">
-                      Create an API key and try a catalog search. The portal shows which tools
+                      Create a sandbox key and try a catalog search. The portal shows which tools
                       your agent can use and how to subscribe to order events.
                     </p>
                   </div>
