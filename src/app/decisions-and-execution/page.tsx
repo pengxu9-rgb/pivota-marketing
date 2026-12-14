@@ -41,7 +41,7 @@ const faqs = [
   },
   {
     question: "What should an attribution receipt contain?",
-    answer: "To review a sale for a possible MerchPaz cost-per-sale commission, keep the referring agent or channel, product, variant, seller, quote or intent reference, timestamp, consent scope and resulting order reference where available. Attach payment and fulfillment records separately. This checklist describes records for evaluation. A universal receipt format is outside the published API.",
+    answer: "To review a sale for a possible MerchPaz cost-per-sale commission, keep the referring agent or channel, product, variant, seller, quote or intent reference, timestamp, consent scope and resulting order reference where available. Attach payment and fulfillment records separately. Confirm program participation in advance and pass the referral link unchanged. The published API has no universal receipt format. Simulated orders earn no commission.",
   },
   {
     question: "Which capabilities can I test today?",

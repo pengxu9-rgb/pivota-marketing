@@ -12,14 +12,20 @@ const requestFamilies = [
   {
     family: "First authenticated call",
     examples: "search_catalog",
-    path: "Commerce MCP with X-Agent-API-Key",
-    summary: "Use the production key from the developer portal to run a read-only catalog search.",
+    path: "Sandbox MCP with X-Agent-API-Key",
+    summary: "Use the ak_test_ key from Sandbox for a catalog search. No buyer token is needed.",
+  },
+  {
+    family: "Compare seller offers",
+    examples: "get_offers, get_product",
+    path: "Sandbox MCP",
+    summary: "Compare the same variant across sellers. Check price, inventory and route. Verify sandbox eligibility separately.",
   },
   {
     family: "Simulated purchase",
-    examples: "tools/list, search_catalog, get_product, start_purchase, get_order",
-    path: "Partner sandbox MCP",
-    summary: "Use a separate test key and a signed buyer token for checkout. Pass approval links to the buyer and poll get_order for the outcome.",
+    examples: "GET /sandbox/checkout-examples, start_purchase, get_order",
+    path: "sandbox.mcp.pivota.cc",
+    summary: "Get an example with a test key. Add a signed test buyer token to both MCP purchase and order calls. Pass approval links to the buyer and poll get_order for the outcome.",
   },
   {
     family: "Authentication and merchant context",
@@ -119,6 +125,7 @@ export default function DevelopersRequestTypesPage() {
           />
 
           <div className="flex flex-wrap gap-4 text-sm">
+            <Link href={routePaths.developersMerchPaz} className="text-primary hover:underline">MerchPaz walkthrough</Link>
             <Link href={routePaths.developersFirstCall} className="text-primary hover:underline">
               First call
             </Link>

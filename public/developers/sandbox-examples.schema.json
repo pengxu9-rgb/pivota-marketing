@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pivota.cc/developers/sandbox-examples.schema.json",
+  "title": "Verified test items in the Pivota sandbox",
+  "description": "HTTP 200 response from GET https://sandbox.mcp.pivota.cc/sandbox/checkout-examples with a test key. Stop on other status codes. Recheck before starting a purchase.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["sandbox", "examples"],
+  "properties": {
+    "sandbox": { "const": true },
+    "examples": {
+      "type": "array",
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["merchant_id", "product_id", "variant_id", "quantity", "expected_currency", "expected_unit_price_minor"],
+        "properties": {
+          "merchant_id": { "type": "string", "pattern": "^merch_obs_[0-9a-f]{16}$" },
+          "product_id": { "type": "string", "pattern": "^sig_[0-9a-f]{32}$" },
+          "variant_id": { "type": "string", "pattern": "^[1-9][0-9]{0,19}$" },
+          "quantity": { "const": 1 },
+          "expected_currency": { "const": "USD" },
+          "expected_unit_price_minor": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
+          "title": { "type": "string", "maxLength": 500 },
+          "variant_title": { "type": "string", "maxLength": 500 }
+        }
+      }
+    },
+    "reason": { "const": "no_verified_examples" }
+  },
+  "if": { "properties": { "examples": { "maxItems": 0 } } },
+  "then": { "required": ["reason"] },
+  "else": { "not": { "required": ["reason"] } },
+  "examples": [
+    { "sandbox": true, "examples": [], "reason": "no_verified_examples" },
+    {
+      "sandbox": true,
+      "examples": [{
+        "merchant_id": "merch_obs_0000000000000000",
+        "product_id": "sig_00000000000000000000000000000000",
+        "variant_id": "123456789",
+        "quantity": 1,
+        "expected_currency": "USD",
+        "expected_unit_price_minor": 1199,
+        "title": "Example product",
+        "variant_title": "Example variant"
+      }]
+    }
+  ]
+}

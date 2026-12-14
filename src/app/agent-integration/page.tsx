@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ProductMark } from "@/components/ProductLogo";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import JsonLd from "@/components/JsonLd";
 import McpExample from "@/components/McpExample";
-import { portalSearch } from "@/lib/first-call.mjs";
+import { sandboxExamples } from "@/lib/first-call.mjs";
 import {
   buildMarketingMetadata, developerSandboxPath, developerSignupPath, developerLoginPath, routePaths,
 } from "@/lib/marketing";
@@ -63,6 +64,9 @@ const softwareJsonLd = buildSoftwareApplicationJsonLd({
 
 const docs = [
   ["First API call", routePaths.developersFirstCall],
+  ["MerchPaz offers and referrals", routePaths.developersMerchPaz],
+  ["AgenPaz sandbox purchase", routePaths.developersFirstCall + "#checkout"],
+  ["Live access checklist", routePaths.developersFirstCall + "#go-live"],
   ["Request types", routePaths.developersRequestTypes],
   ["Authentication and webhooks", routePaths.developersAuthWebhooks],
   ["Protocols and payment support", routePaths.developersProtocols],
@@ -76,22 +80,23 @@ const docs = [
 
 const steps = [
   {
-    heading: "Compare offers with MerchPaz",
-    body: "Match a product and variant to prices, promotions and stock across stores. The commerce graph connects those offers. Your agent can recommend one that fits the buyer’s request and earn a cost-per-sale commission for your platform on qualifying sales.",
+    product: "MerchPaz",
+    heading: "Choose an offer",
+    body: "Compare sellers for one variant. Try changing the buyer’s priority from price to delivery speed, then see how a referral and a return affect commission in a local example.",
+    link: "Compare offers", href: routePaths.developersMerchPaz,
   },
   {
-    heading: "Choose the checkout path",
-    body: "Some stores support product links or a hosted checkout. For automated orders, AgenPaz asks a verified buyer to review the store, items, quantity, delivery details and maximum charge. Only the buyer can approve each order.",
+    product: "AgenPaz",
+    heading: "Simulate a purchase",
+    body: "Use a verified sandbox item and the Node.js example to sign a test buyer token. Open the buyer approval link, review the total and check the order until it completes. No card is charged.",
+    link: "Run the checkout example", href: routePaths.developersFirstCall + "#checkout",
   },
   {
-    heading: "Submit an approved order",
-    body: "At eligible stores, AgenPaz automates checkout through a payment partner. One integration supports Visa Intelligent Commerce and Mastercard Agent Pay tokens. Digital wallets can also fund purchases where the market, merchant and provider support them.",
+    heading: "Request live access",
+    body: "Check your test result, production identity and merchant coverage. The AgenPaz pilot supports approved agents and stores, US shipping addresses and USD. Commission programs have separate eligibility.",
+    link: "Review activation steps", href: routePaths.developersFirstCall + "#go-live",
   },
-  {
-    heading: "Wait for confirmation",
-    body: "Use order reads or signed webhooks to confirm payment and order status. Track fulfillment, refunds and cancellations separately. The store and its payment providers handle funds.",
-  },
-];
+] as const;
 
 export default function AgentIntegrationPage() {
   return (
@@ -99,38 +104,49 @@ export default function AgentIntegrationPage() {
       <Header />
       <JsonLd id="agent-integration-breadcrumb-jsonld" data={breadcrumbJsonLd} />
       <JsonLd id="agent-integration-software-jsonld" data={softwareJsonLd} />
-      <main id="main-content" className="portal-width">
-        <section className="grid items-center gap-10 py-14 lg:grid-cols-[1.06fr_1fr] lg:gap-16 lg:py-24">
+      <main id="main-content" className="portal-width [overflow-wrap:anywhere]">
+        <section className="grid items-center gap-10 py-10 lg:grid-cols-[1.06fr_1fr] lg:gap-16 lg:py-16">
           <div>
             <p className={styles.eyebrow}>For developers</p>
             <h1 className="portal-title">Add shopping and checkout to <span className="text-primary">your AI agent.</span></h1>
             <p className="mt-6 max-w-xl text-lg leading-8 text-zinc-600">
-              Compare merchant offers with MerchPaz and automate buyer-approved purchases
-              with AgenPaz. Create a key in the developer portal and set
-              <code> PIVOTA_API_KEY</code> to try a read-only catalog search.
+              Start with a test key. Compare offers with MerchPaz and simulate a buyer-approved order with AgenPaz.
             </p>
             <div className={styles.actions}>
-              <a href={developerSignupPath} className={styles.primary}>Start building <ArrowRight aria-hidden /></a>
-              <Link href={routePaths.developersFirstCall}>First API call</Link>
+              <Link href={routePaths.developersFirstCall} className={styles.primary}>Start in the sandbox <ArrowRight aria-hidden /></Link>
+              <Link href={routePaths.developersMerchPaz}>Try an example</Link>
             </div>
           </div>
-          <McpExample name="search_catalog" command={portalSearch} />
+          <div className="space-y-4">
+            <p className="text-[15px] leading-6 text-zinc-600">
+              <a href={developerSignupPath} className="font-medium text-primary hover:underline">Register your agent</a>,
+              then <a href={developerSandboxPath} className="font-medium text-primary hover:underline">open Sandbox</a>.
+              Save the separate <code>ak_test_</code> key as <code>SANDBOX_AGENT_KEY</code> in your terminal.
+            </p>
+            <McpExample name="Sandbox search_catalog" command={sandboxExamples.search} />
+            <p className="text-sm leading-6 text-zinc-600">No key yet? <Link className="font-medium text-primary hover:underline" href={routePaths.developersVerify}>Try four public tools</Link> without registering.</p>
+          </div>
         </section>
 
         <section className="grid gap-10 border-y border-border py-14 lg:grid-cols-[1fr_1.45fr] lg:gap-20 lg:py-20">
           <div>
-            <h2 className="portal-heading max-w-md">From a product search to a paid order</h2>
+            <h2 className="portal-heading max-w-md">From discovery to checkout.</h2>
             <Link className="mt-7 inline-flex items-center gap-2 font-medium text-primary hover:underline" href={routePaths.developersProtocols}>
               Protocols and payment support <ArrowRight size={16} aria-hidden />
             </Link>
           </div>
           <ol className="space-y-8">
-            {steps.map(({ heading, body }, index) => (
-              <li key={heading} className="flex gap-5">
+            {steps.map((step, index) => (
+              <li key={step.href} className="flex gap-5">
                 <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-[var(--pv-primary-50)] font-medium text-primary">{index + 1}</span>
                 <div>
-                  <h3 className="text-xl font-semibold leading-9 tracking-tight">{heading}</h3>
-                  <p className="mt-2 leading-7 text-zinc-600">{body}</p>
+                  <h3 className="flex flex-wrap items-center gap-2 text-xl font-semibold leading-9 tracking-tight">
+                    {"product" in step && <><ProductMark product={step.product} />{step.product} · </>}{step.heading}
+                  </h3>
+                  <p className="mt-2 leading-7 text-zinc-600">{step.body}</p>
+                  <Link className="mt-3 inline-flex items-center gap-2 font-medium text-primary hover:underline" href={step.href}>
+                    {step.link} <ArrowRight size={16} aria-hidden />
+                  </Link>
                 </div>
               </li>
             ))}
@@ -155,7 +171,7 @@ export default function AgentIntegrationPage() {
               The unmaintained <code>pivota-agent</code> package on PyPI points to a retired host.
             </p>
             <div className="flex flex-wrap gap-5 text-sm font-medium text-primary">
-              <Link href={routePaths.developersFirstCall + "#sandbox"} className="inline-flex items-center gap-2 hover:underline">
+              <Link href={routePaths.developersFirstCall + "#checkout"} className="inline-flex items-center gap-2 hover:underline">
                 Test a sandbox order <ArrowRight size={16} aria-hidden />
               </Link>
               <a href="https://api.pivota.cc/agent/docs/openapi.json" className="inline-flex items-center gap-2 hover:underline">

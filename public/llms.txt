@@ -2,7 +2,7 @@
 
 > Making the web shoppable for AI agents. Pivota helps AI agents find products, compare merchant offers, and automatically place orders after the buyer approves each purchase.
 
-- [MerchPaz](https://pivota.cc/#merchpaz) is Pivota’s commerce graph and decision layer. Agents can compare variants, stock, prices, and promotions. Agent platforms earn direct cost-per-sale (CPS) commissions on eligible attributed sales.
+- [MerchPaz](https://pivota.cc/#merchpaz) is Pivota’s commerce graph and decision layer. Agents can compare variants, stock, prices, and promotions. Cost-per-sale (CPS) commissions are in early access for approved programs. Sandbox orders earn no commission.
 - [AgenPaz](https://pivota.cc/#agenpaz) automates checkout through a payment partner after the buyer approves the merchant, items, shipping details, and maximum charge. Only the buyer can approve the purchase. Read the order status before reporting success.
 - [Self-service developer signup](https://developer.pivota.cc/signup) provides a production API key for catalog search. Open the [developer sandbox](https://developer.pivota.cc/sandbox) to set up a test agent and save its test key when it appears. The portal shows the key only once. Live purchases require partner activation and an eligible merchant. The AgenPaz pilot is invitation-only.
 
@@ -23,15 +23,19 @@ For complete route discovery, see [sitemap.xml](https://pivota.cc/sitemap.xml).
 ## Developer documentation
 
 - [Verify Pivota](https://pivota.cc/developers/verify): A three-lane verification path covering commerce index, decision layer and checkout routing, with the expected result for each call. The four public read-only tools at https://mcp.pivota.cc/mcp — search_catalog, get_product, get_alternatives and get_intel — require no credentials. Lane 2 also includes recommend_products, which requires an API key on the authenticated native endpoint at https://commerce.mcp.pivota.cc/mcp and is absent from the UCP dialect. Checkout routing requires scoped access, buyer identity and merchant readiness; a ready session or payment link is not proof of payment.
-- [Developer overview](https://pivota.cc/agent-integration): Developer entry point for Pivota's agent integration surface.
+- [Developer overview](https://pivota.cc/agent-integration) starts with sandbox testing. [Request templates](https://pivota.cc/developers/quickstart.json) carry no credentials. Check tools/list with your own key before using a tool.
+- [Compare offers with MerchPaz](https://pivota.cc/developers/merchpaz#api) uses get_offers for the same product and get_alternatives for other products. Recommend based on buyer needs. Keep live referral links unchanged. The [local referral exercise](https://pivota.cc/developers/merchpaz#attribution) uses fictional stores and creates no earnings.
 - [First call](https://pivota.cc/developers/first-call) starts with Run test search in the developer sandbox. For curl, set SANDBOX_AGENT_KEY locally to the one-time test key. A separate read-only production example uses https://commerce.mcp.pivota.cc/mcp with a production key.
-- [Simulated checkout](https://pivota.cc/developers/first-call#sandbox) uses https://sandbox.mcp.pivota.cc/mcp with a separate ak_test_ key in X-Agent-API-Key. Check tools/list for available tools. Use search_catalog, get_offers, get_product, start_purchase and get_order. Check result._meta.sandbox is true on each tool call. Register a buyer token issuer in the portal and send X-Agent-User-JWT on start_purchase and get_order. Forward next_action.action_url unchanged and poll get_order until a terminal status. Only completed confirms success. The sandbox sends no webhooks.
+- [Sandbox starter](https://pivota.cc/developers/pivota-sandbox.mjs) requires Node.js 20 or later. Review the file before running. Use preview offline or search with a test key. Register a separate buyer issuer with init. After reviewing the item and demo terms, use checkout --confirm once and resume to check an interrupted attempt. Never publish the private signing key or buyer links.
+- GET https://sandbox.mcp.pivota.cc/sandbox/checkout-examples with X-Agent-API-Key only. [Response schema](https://pivota.cc/developers/sandbox-examples.schema.json). Require HTTP 200, sandbox true and a current verified example. Stop if empty or stale. Never use a referral link to simulate checkout.
+- [Simulated checkout](https://pivota.cc/developers/first-call#checkout) uses https://sandbox.mcp.pivota.cc/mcp with a separate ak_test_ key in X-Agent-API-Key. Check tools/list for available tools. Use search_catalog, get_offers, get_product, start_purchase and get_order. Reject JSON-RPC errors or result.isError. Require result._meta.sandbox true on each tool call, then parse the JSON in result.content[0].text. Public MCP search returns result.structuredContent.products instead. Register a buyer token issuer in the portal and send X-Agent-User-JWT on start_purchase and get_order. Forward next_action.action_url unchanged and poll get_order until a terminal status. Only completed confirms success. The sandbox sends no webhooks.
+- [Go live](https://pivota.cc/developers/first-call#go-live) requires separate approval for the agent and store. US shipping addresses and USD only in this pilot. Check CPS participation separately.
 - [Request types](https://pivota.cc/developers/request-types): Search, recommendation, cart, checkout, order, status, event, webhook, and payment-aware request families.
 - [Authentication and webhooks](https://pivota.cc/developers/auth-webhooks): API keys, webhook signature verification, webhook delivery, and lifecycle signals.
 - [Protocols](https://pivota.cc/developers/protocols): Current protocol support status (see below).
 - [API overview](https://pivota.cc/developers/request-types): Public API overview for agent builders.
 
-## Protocol and payment support (updated 12 December 2026)
+## Protocol and payment support (updated 14 December 2026)
 
 Pivota does not author any of these standards.
 

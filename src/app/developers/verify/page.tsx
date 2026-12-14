@@ -61,7 +61,7 @@ const lanes: Lane[] = [
       {
         call: "search_catalog",
         expect:
-          "Around ten products carrying product_id, brand, title, price as {amount, currency}, and availability. Budget 3–7s on a cold query; an identical repeat returns from cache in roughly 100ms.",
+          "Read result.structuredContent.products on the public endpoint. Look for product_id, brand, title, price and availability. Some fields can be missing.",
       },
     ],
   },
@@ -69,7 +69,7 @@ const lanes: Lane[] = [
     id: "decision",
     eyebrow: "Step 2",
     title: "Compare options with MerchPaz",
-    auth: "API key for recommend_products",
+    auth: "Key for offers and recommendations",
     summary:
       "Check the evidence for a recommendation and compare alternatives against the buyer’s needs and budget.",
     steps: [
@@ -82,6 +82,11 @@ const lanes: Lane[] = [
         call: "get_alternatives",
         expect:
           "The original product and alternatives. Each match includes an evidence grade and a price comparison with the original.",
+      },
+      {
+        call: "get_offers",
+        expect:
+          "With a sandbox key, compare offers for one product. Match the exact variant and currency before comparing price and availability. Use get_alternatives to explore different items.",
       },
       {
         call: "recommend_products",
@@ -158,7 +163,7 @@ const knownLimits = [
   "Coverage is strongest in beauty and personal care. Other categories can return few matches, irrelevant results or missing prices. Check relevance for your target category and contact us early if you need more coverage.",
   "For production hosted payment links, check GET /agent/v2/orders/{order_id}. For a simulated purchase started with start_purchase in the partner sandbox, poll get_order.",
   "Use the native MCP endpoint for create_payment_link, recommend_products and variant selection. These are currently unavailable through UCP.",
-  "get_alternatives can return fewer alternatives than the requested limit, and an alternative's currency field is currently null — read the anchor's currency until we populate it.",
+  "get_alternatives may return fewer matches than requested. If the currency or amount is missing, verify the price before comparing products.",
 ];
 
 export const metadata = buildMarketingMetadata({
@@ -255,6 +260,11 @@ export default function DevelopersVerifyPage() {
                     {lane.summary}
                   </p>
 
+                  {lane.id === "decision" && (
+                    <Link className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline" href={routePaths.developersMerchPaz}>
+                      Compare offers and test attribution <ArrowRight size={16} aria-hidden />
+                    </Link>
+                  )}
                   <div className="mt-6 space-y-3">
                     {lane.steps.map((step) => (
                       <div
@@ -284,7 +294,7 @@ export default function DevelopersVerifyPage() {
                     <>
                       <p className="mt-6 text-sm leading-7 text-muted-foreground">
                         Check this hosted checkout over REST. For a simulated order, follow the{" "}
-                        <Link href={routePaths.developersFirstCall + "#sandbox"} className="text-primary underline">sandbox guide</Link>.
+                        <Link href={routePaths.developersFirstCall + "#checkout"} className="text-primary underline">sandbox guide</Link>.
                       </p>
                       <pre className="mt-3 overflow-x-auto rounded-xl bg-[#211f37] p-4 text-sm leading-6 text-zinc-100">
                         <code>{orderReadSnippet}</code>
