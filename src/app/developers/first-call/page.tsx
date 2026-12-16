@@ -14,7 +14,7 @@ import styles from "../../home.module.css";
 export const metadata = buildMarketingMetadata({
   title: "First API call and sandbox checkout | Pivota",
   description:
-    "Create a sandbox key in the developer portal, run a catalog search and test buyer approval and order confirmation with AgenPaz.",
+    "Choose a checkout or discovery integration, simulate a buyer-approved purchase, and learn how to request live AgenPaz access.",
   path: routePaths.developersFirstCall,
 });
 
@@ -147,16 +147,49 @@ export default function DevelopersFirstCallPage() {
       <main id="main-content" className="portal-width py-9 [overflow-wrap:anywhere] lg:py-14">
         <PageChrome items={breadcrumbs} />
         <nav aria-label="Quickstart sections" className="mt-5 flex flex-wrap gap-x-6 gap-y-3 border-b border-border pb-5 text-sm font-medium text-primary">
+          <a className="hover:underline" href="#product-link">Start with a product link</a>
           <a className="hover:underline" href="#sandbox">Test search</a>
           <Link className="hover:underline" href={routePaths.developersMerchPaz}>MerchPaz offers</Link>
           <a className="hover:underline" href="#checkout">AgenPaz checkout</a>
           <a className="hover:underline" href="#requests">API requests</a>
           <a className="hover:underline" href="#go-live">Go live</a>
         </nav>
+        <header className="border-b border-border py-10 lg:py-14">
+          <p className={styles.eyebrow}>First API call</p>
+          <h1 className="portal-heading">Choose where to start.</h1>
+          <div className="mt-8 grid gap-6 md:grid-cols-2">
+            <section id="product-link" className="rounded-xl border border-border p-6">
+              <h2 className="text-xl font-semibold">I already have a product link</h2>
+              <p className="mt-3 leading-7 text-muted-foreground">
+                Keep your existing catalog and recommendations. An approved AgenPaz integration starts
+                with a supported merchant link and the exact variant. The buyer reviews and approves,
+                then your app follows the same purchase to confirmation.
+              </p>
+              <p className="mt-3 text-sm leading-6 text-muted-foreground">
+                The sandbox walkthrough below uses a verified test item, not an arbitrary product URL.
+                For live product-link access, share your target stores and market with Pivota.
+              </p>
+              <div className={styles.actions}>
+                <a className={styles.primary} href="#checkout">Simulate a purchase <ArrowRight aria-hidden /></a>
+                <a href="#go-live">Request live access</a>
+              </div>
+            </section>
+            <section className="rounded-xl border border-border p-6">
+              <h2 className="text-xl font-semibold">I need to find a product</h2>
+              <p className="mt-3 leading-7 text-muted-foreground">
+                Search the sandbox catalog or use MerchPaz to compare offers for the same item.
+                Discovery does not require live checkout access.
+              </p>
+              <div className={styles.actions}>
+                <a className={styles.primary} href="#sandbox">Try catalog search <ArrowRight aria-hidden /></a>
+                <Link href={routePaths.developersMerchPaz}>Compare offers</Link>
+              </div>
+            </section>
+          </div>
+        </header>
         <section id="sandbox" className="grid items-center gap-8 py-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16 lg:py-14">
           <div className="min-w-0">
-            <p className={styles.eyebrow}>First API call</p>
-            <h1 className="portal-heading">Search the sandbox catalog.</h1>
+            <h2 className="portal-heading">Search the sandbox catalog.</h2>
             <ol className="mt-6 list-decimal space-y-3 pl-5 leading-7 text-muted-foreground marker:text-primary">
               <li>
                 <a className="font-medium text-primary hover:underline" href={developerSignupPath}>Register your agent</a>{" "}
@@ -271,7 +304,9 @@ export default function DevelopersFirstCallPage() {
                 For <code>row_variant_unverified</code>, the sandbox could not verify that variant.
               </p>
               <p>
-                Stop on a refusal. If it persists, share the product and variant IDs with{" "}
+                If the exact variant cannot be verified, stop. Do not substitute a different size or shade.
+              If a purchase is pending or a response timed out, check the original attempt before starting another.
+              If a refusal persists, share the product and variant IDs with{" "}
                 <a className="font-medium text-primary hover:underline" href="mailto:contact@pivota.cc?subject=Sandbox%20checkout%20refusal">Pivota support</a>.
                 Keep keys and buyer tokens private.
               </p>

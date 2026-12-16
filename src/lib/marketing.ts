@@ -53,7 +53,7 @@ export const routePaths = {
 
 export const homepageTitle = `${siteName} | ${valueProposition}`;
 export const homepageMetaDescription =
-  "Pivota helps AI agents compare merchant offers with MerchPaz, earn commissions on qualifying sales, and automate buyer-approved orders with AgenPaz.";
+  "Use AgenPaz to turn eligible product links into buyer-approved orders. Add MerchPaz when your app needs product discovery or offer comparison.";
 export const defaultOgTitle = homepageTitle;
 export const defaultOgDescription = homepageMetaDescription;
 export const defaultOgImage = "/og-shoppable-web.png";
@@ -112,7 +112,7 @@ export const footerColumns = [
 ] as const;
 
 export const coreAnswerBlock = [
-  "Pivota makes the web shoppable for AI agents. MerchPaz helps agents compare merchant offers and earn commissions on qualifying sales. AgenPaz automates checkout after the buyer approves each purchase.",
+  "Pivota makes the web shoppable for AI agents. AgenPaz helps apps turn an eligible merchant product link into a buyer-approved order. MerchPaz is optional for discovery, offer comparison, and commissions on qualifying sales.",
   "Merchants keep their storefront, payment providers, and fulfillment systems.",
 ] as const;
 
@@ -163,8 +163,8 @@ export const merchantFaqItems = [
 
 export const developerFaqItems = [
   {
-    question: "How do I integrate MerchPaz and AgenPaz?",
-    answer: "Register your agent, open Sandbox and save the test key. Run a test search and use get_offers to compare sellers for the same product. To test AgenPaz, choose a verified sandbox item, register a test buyer issuer and follow the buyer approval links. Pivota enables live purchases separately for each partner.",
+    question: "How do I test checkout with AgenPaz?",
+    answer: "Register your agent, open Sandbox and save the test key. Choose a verified test item, register a test buyer issuer and follow the buyer approval links. This simulates a purchase without charging a card or creating a merchant order. Live purchases require separate partner activation.",
   },
   {
     question: "Which protocols can I use?",
@@ -176,11 +176,11 @@ export const developerFaqItems = [
   },
   {
     question: "How do I know when a purchase succeeds?",
-    answer: "Check order and payment status through the API or verified webhooks. A checkout link only tells you the checkout is ready. Wait for confirmation before telling the buyer the order was placed or paid.",
+    answer: "A checkout link is an invitation for the buyer to review. It does not mean payment succeeded or the merchant accepted the order. Track the original attempt through the API or available verified webhooks. Report a placed order only after merchant confirmation, and report payment as successful only after payment confirmation. If the result is pending, check the same attempt rather than starting another.",
   },
   {
     question: "What can I track with webhooks?",
-    answer: "Subscribe to the events available for your account, including order creation, payment updates, cancellations and refunds. Verify each signature and check delivery history in the portal.",
+    answer: "Use the events available to your account and checkout route. Merchants handle refunds under their own policies; your app receives cancellation or refund updates only on integrations that expose those events. Verify each webhook signature.",
   },
   {
     question: "Is there a supported Python SDK?",
@@ -189,6 +189,14 @@ export const developerFaqItems = [
 ] as const;
 
 export const homepageFaqItems = [
+  {
+    question: "Can I use AgenPaz without MerchPaz?",
+    answer: "Yes. Keep your own catalog, recommendations, and affiliate setup. AgenPaz can start from an eligible product link for an approved integration. Affiliate attribution and commissions are separate and depend on the applicable program.",
+  },
+  {
+    question: "Does Pivota hold or fund a shopper’s payment?",
+    answer: "No. Pivota does not hold shopper funds or finance purchases. Payments are handled by the merchant and its payment partners for the supported route, and the merchant remains the seller.",
+  },
   {
     question: "How does my agent earn a commission?",
     answer:

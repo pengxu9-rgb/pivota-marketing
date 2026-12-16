@@ -47,15 +47,15 @@ const primaryRoutes = [
 // Date of the last visible text change on each route (class-only changes don't count).
 // Routes not listed fall back to lastUpdatedIso.
 const routeRevisionDates: Readonly<Record<string, string>> = {
-  "/": "2026-12-14",
+  "/": "2026-12-16",
   "/agent-integration": "2026-12-14",
   "/developers/merchpaz": "2026-12-14",
-  "/developers/first-call": "2026-12-14",
+  "/developers/first-call": "2026-12-16",
   "/developers/request-types": "2026-12-14",
   "/developers/auth-webhooks": "2026-12-12",
   "/developers/protocols": "2026-12-14",
   "/developers/verify": "2026-12-14",
-  "/faq": "2026-12-14",
+  "/faq": "2026-12-16",
   "/about": "2026-12-12",
   "/merchants": "2026-12-12",
   "/merchant-gateway-for-agent-native-commerce": "2026-12-12",
