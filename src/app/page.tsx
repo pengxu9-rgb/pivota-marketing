@@ -61,13 +61,15 @@ export default async function Home({ searchParams }: { searchParams?: Promise<Se
               ))}
             </h1>
             <p>
-              Pivota lets AI agents compare offers across stores, automatically place buyer-approved
-              orders, and earn commissions on eligible sales.
+              Already know what your customer wants to buy? Send AgenPaz an eligible product link.
+              The buyer reviews and approves the purchase, and your app can track whether the merchant
+              confirmed the order.
             </p>
             <div className={styles.actions}>
-              <Link className={styles.primary} href={developerSignupPath}>
-                Start building <ArrowRight aria-hidden />
+              <Link className={styles.primary} href={routePaths.developersFirstCall + "#checkout"}>
+                Simulate a purchase <ArrowRight aria-hidden />
               </Link>
+              <Link href={routePaths.developersFirstCall + "#go-live"}>Request live access</Link>
               <Link href={readinessHref}>
                 <Store aria-hidden /> Check my store
               </Link>
@@ -85,23 +87,6 @@ export default async function Home({ searchParams }: { searchParams?: Promise<Se
         <PlatformList />
 
         <div className="portal-width grid gap-14 py-16 md:grid-cols-2 md:gap-10 lg:gap-20 lg:py-24">
-          <section id="merchpaz" className={styles.product}>
-            <h2><ProductLogo product="MerchPaz" /></h2>
-            <h3 className={styles.subheading}>Recommend the right offer. Earn on the sale.</h3>
-            <p>
-              MerchPaz is Pivota’s commerce graph and decision layer. It connects products, variants, and
-              merchant offers so your agent can quickly compare prices, stock, and promotions for the
-              exact item a shopper wants.
-            </p>
-            <p>
-              Participating agent platforms can earn cost-per-sale (CPS) commissions on eligible sales.
-              Revenue sharing is in early access.
-            </p>
-            <Link href={routePaths.developersMerchPaz}>
-              Compare offers and test a referral <ArrowRight aria-hidden />
-            </Link>
-          </section>
-
           <section id="agenpaz" className={styles.product}>
             <h2><ProductLogo product="AgenPaz" /></h2>
             <h3 className={styles.subheading}>The buyer approves. AgenPaz checks out.</h3>
@@ -117,6 +102,23 @@ export default async function Home({ searchParams }: { searchParams?: Promise<Se
             </p>
             <Link href={routePaths.developersFirstCall + "#checkout"}>
               Simulate a purchase <ArrowRight aria-hidden />
+            </Link>
+          </section>
+
+          <section id="merchpaz" className={styles.product}>
+            <h2><ProductLogo product="MerchPaz" /></h2>
+            <h3 className={styles.subheading}>Recommend the right offer. Earn on the sale.</h3>
+            <p>
+              Use MerchPaz when your app needs product discovery or offer comparison. It connects
+              products, variants, and merchant offers so your agent can compare prices, stock, and
+              promotions for the exact item a shopper wants.
+            </p>
+            <p>
+              Participating agent platforms can earn cost-per-sale (CPS) commissions on eligible sales.
+              Revenue sharing is in early access.
+            </p>
+            <Link href={routePaths.developersMerchPaz}>
+              Compare offers and test a referral <ArrowRight aria-hidden />
             </Link>
           </section>
         </div>
