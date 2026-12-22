@@ -66,7 +66,7 @@ const docs = [
   ["First API call", routePaths.developersFirstCall],
   ["MerchPaz offers and referrals", routePaths.developersMerchPaz],
   ["AgenPaz sandbox purchase", routePaths.developersFirstCall + "#checkout"],
-  ["Live access checklist", routePaths.developersFirstCall + "#go-live"],
+  ["Go-live steps", routePaths.developersFirstCall + "#go-live"],
   ["Request types", routePaths.developersRequestTypes],
   ["Authentication and webhooks", routePaths.developersAuthWebhooks],
   ["Protocols and payment support", routePaths.developersProtocols],
@@ -92,9 +92,9 @@ const steps = [
     link: "Run the checkout example", href: routePaths.developersFirstCall + "#checkout",
   },
   {
-    heading: "Request live access",
-    body: "Check your test result, production identity and merchant coverage. The AgenPaz pilot supports approved agents and stores, US shipping addresses and USD. Commission programs have separate eligibility.",
-    link: "Review activation steps", href: routePaths.developersFirstCall + "#go-live",
+    heading: "Go live",
+    body: "Live purchases open on their own once your agent passes every check. There is no review. AgenPaz buys in the US, Canada, Hong Kong and Japan, in each market’s own currency. Commission programs have separate eligibility.",
+    link: "See the go-live steps", href: routePaths.developersFirstCall + "#go-live",
   },
 ] as const;
 

@@ -52,7 +52,7 @@ export default function MerchantNativeCheckoutPage() {
         {
           question: "Is automated checkout available to every store?",
           answer:
-            "Pivota enables live checkout for participating stores and agents separately. The invitation-only AgenPaz pilot supports approved US stores, US shipping addresses, and card payments of up to US$30 including tax and shipping.",
+            "No. AgenPaz checks the item each time an agent asks to buy it, and some stores and items are not supported. Live purchases cover the US, Canada, Hong Kong, and Japan. Each item is priced in that market’s currency and ships inside that country. The buyer sees the full total before approving.",
         },
         {
           question: "Does the entire purchase take place in chat?",

@@ -52,7 +52,7 @@ export default async function MerchantOnboardingPage({
         {
           heading: "Test an order before going live",
           body:
-            "Check that your store receives the approved item, quantity, and total. Confirm that payment and order updates reach your team through the API or webhooks. Pivota enables live purchases separately for each partner.",
+            "Check that your store receives the approved item, quantity, and total. Confirm that payment and order updates reach your team through the API or webhooks. AI agents can place live orders once they pass Pivota’s go-live checks.",
         },
       ]}
       related={[

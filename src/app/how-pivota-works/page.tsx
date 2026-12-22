@@ -98,8 +98,8 @@ export default function HowPivotaWorksPage() {
           <p className="mt-5 max-w-2xl leading-7 text-muted-foreground">
             Developers can get a catalog API key and test checkout in the{" "}
             <a href={developerSandboxPath} className="text-primary underline">sandbox</a> with a separate test key. Merchants
-            can start with a product feed or a link to their store. Pivota enables live checkout
-            separately for each partner.
+            can start with a product feed or a link to their store. Live purchases open
+            on their own once an agent passes the go-live checks.
           </p>
           <div className={styles.actions}>
             <a href={developerSignupPath} className={styles.primary}>Start building <ArrowRight aria-hidden /></a>

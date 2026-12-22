@@ -70,7 +70,7 @@ export default function MerchantGatewayCategoryPage() {
             <p className="mt-6 max-w-xl text-lg leading-8 text-zinc-600">
               Connect your AI agent to MerchPaz and AgenPaz through one self-service portal.
               <a href={developerSandboxPath} className="text-primary underline">Set up your sandbox</a> to test a purchase.
-              Pivota enables live orders separately for each partner.
+              Live purchases open on their own once your agent passes the go-live checks.
             </p>
             <div className={styles.actions}>
               <a href={developerSignupPath} className={styles.primary}>Start building <ArrowRight aria-hidden /></a>

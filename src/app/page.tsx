@@ -69,7 +69,7 @@ export default async function Home({ searchParams }: { searchParams?: Promise<Se
               <Link className={styles.primary} href={routePaths.developersFirstCall + "#checkout"}>
                 Simulate a purchase <ArrowRight aria-hidden />
               </Link>
-              <Link href={routePaths.developersFirstCall + "#go-live"}>Request live access</Link>
+              <Link href={routePaths.developersFirstCall + "#go-live"}>See how to go live</Link>
               <Link href={readinessHref}>
                 <Store aria-hidden /> Check my store
               </Link>
@@ -136,7 +136,7 @@ export default async function Home({ searchParams }: { searchParams?: Promise<Se
               <h2 className={styles.heading}>Start in the sandbox.</h2>
               <p className="mt-5 max-w-lg leading-7 text-white/80">
                 Register your agent and <a className="underline underline-offset-4" href={developerSandboxPath}>get a test key</a> to compare offers with MerchPaz and simulate a buyer-approved AgenPaz purchase.
-                Pivota enables live purchases for each partner.
+                Live purchases open on their own once your agent passes the go-live checks.
               </p>
             </div>
             <div className="flex flex-col items-start gap-5 md:justify-self-center">
