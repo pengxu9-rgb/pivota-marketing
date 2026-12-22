@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { portalSearch, publicSearch, recommendation, sandboxExamples, sandboxItems, sandboxRecommendation, sandboxRequests } from "../src/lib/first-call.mjs";
 
 function parse(command) {
@@ -89,6 +89,22 @@ test("live purchases follow the full guide: four markets, automatic checks, fiel
   assert.doesNotMatch(guide, /pilot requires approval|supports US shipping|until Pivota approves|request (live|access|activation)|share your target stores|starter limit/i);
   const { phone } = parse(sandboxExamples.purchase).params.arguments.shipping_address;
   assert.match(phone, /^\+[1-9]\d{6,14}$/);
+});
+
+test("no page still says live purchases are US only or need Pivota's approval", () => {
+  const root = new URL("../", import.meta.url);
+  // Dated terms, press and announced case studies are records of their time.
+  const files = readdirSync(new URL("src/", root), { recursive: true })
+    .map(String).filter(file => /\.(tsx?|mjs)$/.test(file) && !/^app\/(agenpaz|press|case-studies)\/|^lib\/press\.ts$/.test(file))
+    .map(file => `src/${file}`);
+  assert.ok(files.includes("src/lib/marketing.ts") && files.includes("src/app/page.tsx") && files.length > 50);
+  const outdated = /AgenPaz pilot|invitation-only|by invitation|US shipping addresses|US\$30|request (live|access in the portal|activation)|live (checkout )?access|(partner|separate) activation|review activation|Pivota (then )?enables live|approved (agents|integration)|approval for the agent|starter limit/i;
+  for (const file of [...files, "public/llms.txt", "public/developers/pivota-sandbox.mjs"]) {
+    const text = readFileSync(new URL(file, root), "utf8").replace(/\s+/g, " ");
+    // Discovery needs no purchase access: that sentence on the tutorial is still true.
+    const found = text.replace("Discovery does not require live checkout access.", "").match(outdated);
+    assert.equal(found?.[0], undefined, file);
+  }
 });
 
 test("agent templates, the public schema and the copy controls match", () => {

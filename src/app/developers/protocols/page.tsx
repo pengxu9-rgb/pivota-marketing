@@ -90,7 +90,7 @@ export default function DevelopersProtocolsPage() {
                   Search the catalog with public MCP tools. Use the developer portal to set
                   up authenticated access and configure order updates. Generate a test key in the{" "}
                   <a href={developerSandboxPath} className="text-primary underline">sandbox</a> to simulate a purchase.
-                  Live purchases require partner activation and buyer approval.
+                  Live purchases open on their own once your agent passes the go-live checks. The buyer approves each one.
                 </p>
                 <p className="text-sm text-muted-foreground">
                   Updated 14 December 2026. Pivota does not author any of these standards.

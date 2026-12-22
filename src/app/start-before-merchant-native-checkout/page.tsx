@@ -40,7 +40,7 @@ export default function StartBeforeMerchantNativeCheckoutPage() {
         {
           heading: "Add automated orders when ready",
           body:
-            "Once payment and order updates work reliably, test AgenPaz with Pivota. The buyer reviews and approves each purchase before AgenPaz submits it through a payment partner. Live checkout requires separate activation for participating stores and agents.",
+            "Once payment and order updates work reliably, test AgenPaz with Pivota. The buyer reviews and approves each purchase before AgenPaz submits it through a payment partner. AI agents can place live orders once they pass Pivota’s go-live checks.",
         },
       ]}
       faqs={[

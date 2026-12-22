@@ -57,7 +57,7 @@ export default function PivotaVsShopifyPage() {
         {
           question: "Can I use Pivota with a shopping agent I build?",
           answer:
-            "Yes. Your team can use the developer portal to test search and offer comparison, then ask about live checkout access for your agent.",
+            "Yes. Your team can use the developer portal to test search and offer comparison, then follow the go-live steps to open live purchases for your agent.",
         },
         {
           question: "Can I connect only my catalog?",

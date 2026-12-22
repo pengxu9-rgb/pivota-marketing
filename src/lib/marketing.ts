@@ -166,7 +166,7 @@ export const merchantFaqItems = [
 export const developerFaqItems = [
   {
     question: "How do I test checkout with AgenPaz?",
-    answer: "Register your agent, open Sandbox and save the test key. Choose a verified test item, register a test buyer issuer and follow the buyer approval links. This simulates a purchase without charging a card or creating a merchant order. Live purchases require separate partner activation.",
+    answer: "Register your agent, open Sandbox and save the test key. Choose a verified test item, register a test buyer issuer and follow the buyer approval links. This simulates a purchase without charging a card or creating a merchant order. Live purchases open on their own once your agent passes the go-live checks.",
   },
   {
     question: "Which protocols can I use?",
@@ -193,7 +193,7 @@ export const developerFaqItems = [
 export const homepageFaqItems = [
   {
     question: "Can I use AgenPaz without MerchPaz?",
-    answer: "Yes. Keep your own catalog, recommendations, and affiliate setup. AgenPaz can start from an eligible product link for an approved integration. Affiliate attribution and commissions are separate and depend on the applicable program.",
+    answer: "Yes. Keep your own catalog, recommendations, and affiliate setup. AgenPaz can start from an eligible product link. Affiliate attribution and commissions are separate and depend on the applicable program.",
   },
   {
     question: "Does Pivota hold or fund a shopper’s payment?",
@@ -227,7 +227,7 @@ export const homepageFaqItems = [
   {
     question: "Can an agent approve a purchase?",
     answer:
-      "No. The agent can request a purchase, but only the buyer can approve it. The current AgenPaz pilot is by invitation for approved agents and stores, with US shipping addresses and payments in US dollars.",
+      "No. The agent can request a purchase, but only the buyer can approve it. The buyer sees the full total before approving. AgenPaz buys in the US, Canada, Hong Kong, and Japan, in each market’s own currency.",
   },
   {
     question: "What if my store only supports checkout on my site?",
@@ -237,7 +237,7 @@ export const homepageFaqItems = [
   {
     question: "Can I try Pivota without an API key?",
     answer:
-      "Yes. The public MCP server lets developers search the catalog, look up products, find alternatives, and read product insights without a key. Orders and checkout require separate access.",
+      "Yes. The public MCP server lets developers search the catalog, look up products, find alternatives, and read product insights without a key. Orders and checkout need an agent key and a verified buyer.",
   },
 ] as const;
 

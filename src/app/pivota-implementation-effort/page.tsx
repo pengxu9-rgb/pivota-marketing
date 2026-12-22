@@ -57,7 +57,7 @@ export default function PivotaImplementationEffortPage() {
         {
           question: "Can I add checkout later?",
           answer:
-            "Yes. Agents can link buyers to your product pages while your team tests automated checkout. Live purchases require separate activation by Pivota.",
+            "Yes. Agents can link buyers to your product pages while your team tests automated checkout. AI agents can place live orders once they pass Pivota’s go-live checks.",
         },
       ]}
       related={[
