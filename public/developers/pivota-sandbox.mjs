@@ -11,6 +11,7 @@ import { pathToFileURL } from 'node:url';
 
 const host = 'https://sandbox.mcp.pivota.cc';
 const portal = 'https://developer.pivota.cc/sandbox';
+const docs = 'https://developer.pivota.cc/llms.txt';
 const jwksFile = 'pivota-sandbox.jwks.json';
 const cmd = 'node pivota-sandbox.mjs';
 const terms = 'demo-v1';
@@ -23,16 +24,19 @@ const guide = `Use Node 20+ in a private terminal. Keep SANDBOX_AGENT_KEY in you
   ${cmd} resume              Check the same order, retrying the same request if necessary.
   ${cmd} reset               Clear a finished test and preview. Keep the issuer.
   ${cmd} archive --verified  Retire an unresolved local attempt only after portal or support verification.
-  ${cmd} go-live             Review activation requirements offline.
+  ${cmd} go-live             Review the go-live steps offline.
 Keep ~/.pivota-sandbox private. Never share your test key, signing key or buyer links.`;
 const launch = `Production readiness checklist (offline)
 1. Verify a completed simulation in ${portal}.
-2. Request live checkout access at https://pivota.cc/developers/first-call#go-live.
-   The pilot requires approval for the agent and store, US shipping and USD.
-3. Register a separate production issuer and production keys in the developer portal.
-4. Check merchant eligibility, buyer approval, order confirmation and webhook handling.
-5. Confirm CPS enrollment and attribution with Pivota before promising commissions.
-This example only runs simulations. It cannot activate live access.`;
+2. Register your production buyer issuer under Settings, Buyer identity. Use a separate signing key for the sandbox.
+3. Create an ak_live_ key on the API keys page.
+4. The account owner accepts the partner terms at https://developer.pivota.cc/go-live.
+   Purchases open on their own once every check passes, with daily starter limits at first. There is no review.
+5. Live markets: US (USD), Canada (CAD), Hong Kong (HKD) and Japan (JPY). The sandbox serves US and USD only.
+6. Poll get_order for the result. These purchases send no webhooks.
+7. Commission programs are separate. Check CPS eligibility before promising commissions.
+Full guide, no sign-in needed: ${docs}
+This example only runs simulations. It cannot open live purchases.`;
 
 class DemoError extends Error {}
 function check(ok, message) {
@@ -237,13 +241,10 @@ function purchase(item) {
   };
 }
 
-function actionLink(action, status, now) {
+// Hand over every buyer step, whatever its kind: a new kind must not strand the buyer. The host list is the guard.
+function actionLink(action, now) {
   const raw = action?.action_url;
   if (!raw) return;
-  const kinds = {
-    needs_payment_method: 'card_binding', awaiting_buyer_authorization: 'approval', placing: 'authenticate',
-  };
-  check(kinds[status] && kinds[status] === action.kind, 'Unexpected buyer action. Check order status.');
   check(typeof raw === 'string' && /^https:\/\/(sandbox\.agenpaz\.com|sandbox\.collect\.prava\.space)\/[!-~]+$/.test(raw)
     && !raw.includes('\\'), 'Unexpected buyer URL. Stopping without opening it.');
   if (action.expires_at && !(Date.parse(action.expires_at) > now)) return;
@@ -359,11 +360,12 @@ async function monitor({ client, issuer, attempt, ensureCurrent, save, log, wait
       log(`Simulation completed. No real charge or merchant order. Choose Check status at ${portal}.`);
       return;
     }
-    const link = !attempt.conflict && actionLink(order.next_action, status, now());
+    const link = !attempt.conflict && actionLink(order.next_action, now());
     // A status poll may mint a fresh URL for the same step. Do not re-open a consumed session.
-    const step = link && `${status}-${new URL(link).origin}`;
+    const kind = link && (/^[a-z_]{1,32}$/.test(order.next_action.kind) ? order.next_action.kind : 'next step');
+    const step = link && `${status}-${kind}-${new URL(link).origin}`;
     if (link && lastStep !== step) {
-      log(`Buyer action (${order.next_action.kind}). Open once in your usual browser. Use test data only.
+      log(`Buyer action (${kind}). Open once in your usual browser. Use test data only.
 Keep the URL private. Complete device verification and review the total before approving.
 ${link}`);
       lastStep = step;

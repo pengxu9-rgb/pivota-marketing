@@ -7,14 +7,14 @@ import McpExample from "@/components/McpExample";
 import { ProductLogo } from "@/components/ProductLogo";
 import PageChrome from "@/components/PageChrome";
 import { portalSearch, publicSearch, sandboxExamples, sandboxItems } from "@/lib/first-call.mjs";
-import { buildMarketingMetadata, developerSandboxPath, developerSignupPath, routePaths } from "@/lib/marketing";
+import { buildMarketingMetadata, developerGoLivePath, developerGuidePath, developerSandboxPath, developerSignupPath, routePaths } from "@/lib/marketing";
 import { buildBreadcrumbJsonLd } from "@/lib/schema";
 import styles from "../../home.module.css";
 
 export const metadata = buildMarketingMetadata({
   title: "First API call and sandbox checkout | Pivota",
   description:
-    "Choose a checkout or discovery integration, simulate a buyer-approved purchase, and learn how to request live AgenPaz access.",
+    "Choose a checkout or discovery integration, simulate a buyer-approved purchase, and see the checks that open live AgenPaz purchases.",
   path: routePaths.developersFirstCall,
 });
 
@@ -22,6 +22,14 @@ const breadcrumbs = [
   { label: "Home", href: routePaths.home },
   { label: "Agent Integration", href: routePaths.agentIntegration },
   { label: "First Call" },
+];
+
+// Same markets as the full guide at developerGuidePath. Change both together.
+const liveMarkets = [
+  { name: "United States", country: "US", currency: "USD" },
+  { name: "Canada", country: "CA", currency: "CAD" },
+  { name: "Hong Kong", country: "HK", currency: "HKD" },
+  { name: "Japan", country: "JP", currency: "JPY" },
 ];
 
 const walkthrough = [
@@ -113,8 +121,9 @@ const sandboxSteps = [
     body: (
       <>
         Use the current example values in place of the placeholders below, including the unit price. Use the selected numeric <code>variant_id</code> as a string
-        for a multi-variant item. Enter cents ($19.99 is 1999), the terms version
-        the buyer accepted and test contact and shipping details. Use a unique <code>idempotency_key</code>{" "}
+        for a multi-variant item. Enter <code>expected_unit_price_minor</code> in minor units ($19.99 is 1999), the terms version
+        the buyer accepted and test contact and shipping details. Write the phone in international format for every country:{" "}
+        <code>+</code>, the country code, then the number, such as <code>+14155550123</code>. Use a unique <code>idempotency_key</code>{" "}
         of at least eight characters. Reuse it only for an identical retry. Save the returned <code>order_id</code>.
       </>
     ),
@@ -125,11 +134,14 @@ const sandboxSteps = [
     title: "Follow buyer approval through confirmation",
     body: (
       <>
-        Replace <code>ORDER_ID</code> and use the same buyer. Give the buyer the returned{" "}
-        <code>next_action.action_url</code> unchanged for card setup or approval. Poll after{" "}
-        <code>poll_after_seconds</code> and follow any new action. Stop on a terminal error.
-        Only <code>status: completed</code> confirms success. Select <strong>Check status</strong> in
-        the portal to verify the simulation. There is no store order or sandbox webhook.
+        Replace <code>ORDER_ID</code> and use the same buyer. Whenever <code>next_action.action_url</code> is present,
+        give it to the buyer unchanged, whatever the <code>kind</code>. Each answer has a fresh link, so use the newest. Poll after{" "}
+        <code>poll_after_seconds</code> until the status is <code>completed</code>, <code>failed</code>,{" "}
+        <code>refused</code> or <code>expired</code>. Only <code>status: completed</code> confirms success.
+        Amounts in <code>totals</code> are in minor units: <code>our_price_minor</code>, <code>shipping_minor</code>,{" "}
+        <code>tax_minor</code>, <code>quoted_total_minor</code> and <code>final_total_minor</code>. A value is missing or empty until it is known.
+        Select <strong>Check status</strong> in the portal to verify the simulation. No order reaches a store,
+        and these purchases send no webhooks.
       </>
     ),
   },
@@ -157,21 +169,27 @@ export default function DevelopersFirstCallPage() {
         <header className="border-b border-border py-10 lg:py-14">
           <p className={styles.eyebrow}>First API call</p>
           <h1 className="portal-heading">Choose where to start.</h1>
+          <p className="mt-5 max-w-3xl leading-7 text-muted-foreground">
+            Building with a coding agent? Give it the{" "}
+            <a className="font-medium text-primary underline" href={developerGuidePath}>full integration guide</a>.
+            It is plain text, needs no sign-in and covers every field, order state and error.
+          </p>
           <div className="mt-8 grid gap-6 md:grid-cols-2">
             <section id="product-link" className="rounded-xl border border-border p-6">
               <h2 className="text-xl font-semibold">I already have a product link</h2>
               <p className="mt-3 leading-7 text-muted-foreground">
-                Keep your existing catalog and recommendations. An approved AgenPaz integration starts
-                with a supported merchant link and the exact variant. The buyer reviews and approves,
+                Keep your existing catalog and recommendations. AgenPaz starts with the store’s own
+                product page and the exact variant. The buyer reviews and approves,
                 then your app follows the same purchase to confirmation.
               </p>
               <p className="mt-3 text-sm leading-6 text-muted-foreground">
                 The sandbox walkthrough below uses a verified test item, not an arbitrary product URL.
-                For live product-link access, share your target stores and market with Pivota.
+                In production, <code>prepare_purchase</code> tells you whether we can buy an item.
+                You don’t need to send us store names or a list of URLs.
               </p>
               <div className={styles.actions}>
                 <a className={styles.primary} href="#checkout">Simulate a purchase <ArrowRight aria-hidden /></a>
-                <a href="#go-live">Request live access</a>
+                <a href="#go-live">See how to go live</a>
               </div>
             </section>
             <section className="rounded-xl border border-border p-6">
@@ -252,7 +270,7 @@ export default function DevelopersFirstCallPage() {
               <h3 className="font-semibold">Before you open a buyer link</h3>
               <p className="mt-2">Sign in for the{" "}
                 <a className="font-medium text-primary underline" href={developerSandboxPath + "#test-card"}>test card and verification guide</a>.
-                Have your device ready for a passkey or one-time code. Keep the link private and use it once.
+                Have your device ready for a passkey or one-time code. Keep the link private and use the newest one.
               </p>
             </aside>
             <a className="mt-6 inline-flex items-center gap-2 font-medium text-primary hover:underline" href="#requests">
@@ -288,8 +306,9 @@ export default function DevelopersFirstCallPage() {
             </p>
             <p className="mt-4 leading-7 text-muted-foreground">
               Sign a short-lived test buyer JWT with the corresponding private key. Match <code>iss</code> and{" "}
-              <code>aud</code> to your registration. Include a stable buyer <code>sub</code>, session <code>sid</code>,{" "}
-              <code>iat</code> and <code>exp</code>. Use a matching <code>kid</code> in the header.
+              <code>aud</code> to your registration. Include a stable buyer <code>sub</code>, a <code>sid</code> that
+              stays the same for the whole purchase, <code>iat</code> and <code>exp</code>. A token is refused once
+              its <code>iat</code> is more than one hour old. Use a matching <code>kid</code> in the header.
             </p>
             <p className="mt-4 leading-7 text-muted-foreground">
               Set <code>PIVOTA_BUYER_JWT</code> locally. Only the purchase and order calls below need{" "}
@@ -300,8 +319,9 @@ export default function DevelopersFirstCallPage() {
               <h3 className="font-semibold text-foreground">If checkout stops before approval</h3>
               <p>
                 Check <code>error.detail.refusal_code</code> in the tool response.
-                For <code>merchant_not_eligible</code>, choose a different US store.
+                For <code>merchant_not_eligible</code>, use an item from the test item list. Most stores in sandbox search cannot be bought from.
                 For <code>row_variant_unverified</code>, the sandbox could not verify that variant.
+                The <a className="font-medium text-primary hover:underline" href={developerGuidePath}>full guide</a> lists every cause and what to do.
               </p>
               <p>
                 If the exact variant cannot be verified, stop. Do not substitute a different size or shade.
@@ -347,20 +367,48 @@ export default function DevelopersFirstCallPage() {
         <section id="go-live" className="grid gap-8 py-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16 lg:py-14">
           <div>
             <p className={styles.eyebrow}>Go live</p>
-            <h2 className="text-3xl font-semibold tracking-tight">Request live checkout access.</h2>
+            <h2 className="text-3xl font-semibold tracking-tight">Open live purchases.</h2>
             <p className="mt-4 leading-7 text-muted-foreground">
-              The AgenPaz pilot requires approval for the agent and store. It supports US shipping addresses and USD.
-              A successful simulation leaves live checkout disabled until Pivota approves access.
+              Live purchases open on their own once every check passes, with daily starter limits at first.
+              There is no review. The Go live page in the portal shows what is still missing.
             </p>
             <ol className="my-5 list-decimal space-y-3 pl-5 text-[15px] leading-6 text-zinc-600">
-              <li>Confirm a completed simulation in Sandbox. Identify your use case and target merchants.</li>
-              <li>Request activation and wait for confirmation. Keep using test credentials while waiting.</li>
-              <li>Register a separate production issuer. Check tool access, buyer approval, order status and webhook handling before accepting real orders.</li>
-              <li>Check <Link className="text-primary underline" href={routePaths.developersMerchPaz + "#cps"}>CPS eligibility</Link> separately for each program.</li>
+              <li>Complete one sandbox purchase.</li>
+              <li>Register your production buyer issuer under <strong>Settings → Buyer identity</strong>. Use a separate signing key for the sandbox.</li>
+              <li>Create an <code>ak_live_</code> key on the API keys page.</li>
+              <li>On the Go live page, the account owner reads and accepts the partner terms. The checks run again within 30 minutes.</li>
             </ol>
-            <a className="inline-flex items-center gap-2 font-medium text-primary hover:underline" href={developerSandboxPath + "#go-live"}>
-              Request access in the portal <ArrowRight size={16} aria-hidden />
+            <a className="inline-flex items-center gap-2 font-medium text-primary hover:underline" href={developerGoLivePath}>
+              Open the Go live page <ArrowRight size={16} aria-hidden />
             </a>
+            <h3 className="mt-8 text-lg font-semibold">Live markets</h3>
+            <table className="mt-3 w-full text-left text-[15px] leading-6 text-zinc-600">
+              <thead className="border-b border-border text-sm text-foreground">
+                <tr>
+                  <th scope="col" className="py-2 pr-3 font-medium">Ships within</th>
+                  <th scope="col" className="py-2 pr-3 font-medium"><code>market_country</code></th>
+                  <th scope="col" className="py-2 font-medium">Currency</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border">
+                {liveMarkets.map(({ name, country, currency }) => (
+                  <tr key={country}>
+                    <td className="py-2 pr-3">{name}</td>
+                    <td className="py-2 pr-3"><code>{country}</code></td>
+                    <td className="py-2">{currency}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="mt-3 text-sm leading-6 text-zinc-600">
+              Send <code>market_country</code> with <code>prepare_purchase</code>. JPY has no minor unit, so 1200 is ¥1,200.
+              The sandbox serves <code>US</code> and USD only. Product URL rules and every field are in the{" "}
+              <a className="font-medium text-primary underline" href={developerGuidePath}>full guide</a>.
+            </p>
+            <p className="mt-3 text-sm leading-6 text-zinc-600">
+              Commission programs are separate. Check{" "}
+              <Link className="text-primary underline" href={routePaths.developersMerchPaz + "#cps"}>CPS eligibility</Link> for each one.
+            </p>
             <div className="mt-5 flex flex-wrap gap-5 text-sm font-medium text-primary">
               <Link href={routePaths.developersRequestTypes}>Request types</Link>
               <Link href={routePaths.developersAuthWebhooks}>Auth & webhooks</Link>
@@ -375,7 +423,7 @@ export default function DevelopersFirstCallPage() {
               </summary>
               <p className="my-4">
                 Set <code>PIVOTA_API_KEY</code> to the production key you saved at signup. This read-only search
-                uses <code>commerce.mcp.pivota.cc</code>. Live purchases require separate activation.
+                uses <code>commerce.mcp.pivota.cc</code>. Live purchases open after the go-live checks above.
               </p>
               <McpExample name="Production search_catalog" command={portalSearch} />
             </details>
@@ -399,7 +447,8 @@ export default function DevelopersFirstCallPage() {
                 from your authorized list to a <code>GET /agent/v1/products/search?query=...</code> result.
               </p>
               <p className="mt-3">
-                For an authorized live purchase, request <code>POST /agent/v1/quotes/preview</code>
+                AgenPaz purchases are MCP calls only. To order from an integrated merchant you are
+                authorized for, request <code>POST /agent/v1/quotes/preview</code>
                 with the selected variant and shipping address. Pass the returned <code>quote_id</code>
                 to <code>POST /agent/v1/orders/create</code>. Keep the merchant, items, discounts,
                 shipping address and delivery selection identical. If any change, request a fresh

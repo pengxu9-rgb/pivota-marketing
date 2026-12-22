@@ -74,6 +74,23 @@ test("the guide points to self-service setup and distinguishes refusals from con
   assert.doesNotMatch(guide, /request sandbox access|ask pivota for a sandbox|PIVOTA_SANDBOX_KEY/i);
 });
 
+test("live purchases follow the full guide: four markets, automatic checks, field names and the phone format", () => {
+  const guide = readFileSync(new URL("../src/app/developers/first-call/page.tsx", import.meta.url), "utf8");
+  const links = readFileSync(new URL("../src/lib/marketing.ts", import.meta.url), "utf8");
+  assert.ok(links.includes('developerGuidePath = "https://developer.pivota.cc/llms.txt"'));
+  assert.ok(links.includes('developerGoLivePath = "https://developer.pivota.cc/go-live"'));
+  const markets = [...guide.matchAll(/country: "([A-Z]{2})", currency: "([A-Z]{3})"/g)].map(match => match.slice(1).join(" "));
+  assert.deepEqual(markets, ["US USD", "CA CAD", "HK HKD", "JP JPY"]);
+  for (const text of ["open on their own once every check passes", "href={developerGuidePath}", "href={developerGoLivePath}",
+    "next_action.action_url", "our_price_minor", "shipping_minor", "tax_minor", "quoted_total_minor", "final_total_minor",
+    "expected_unit_price_minor", "international format for every country"]) {
+    assert.ok(guide.includes(text), text);
+  }
+  assert.doesNotMatch(guide, /pilot requires approval|supports US shipping|until Pivota approves|request (live|access|activation)|share your target stores/i);
+  const { phone } = parse(sandboxExamples.purchase).params.arguments.shipping_address;
+  assert.match(phone, /^\+[1-9]\d{6,14}$/);
+});
+
 test("agent templates, the public schema and the copy controls match", () => {
   for (const [key, command] of Object.entries(sandboxExamples)) {
     assert.deepEqual(parse(command), sandboxRequests[key]);
