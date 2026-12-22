@@ -86,7 +86,7 @@ test("live purchases follow the full guide: four markets, automatic checks, fiel
     "expected_unit_price_minor", "international format for every country"]) {
     assert.ok(guide.includes(text), text);
   }
-  assert.doesNotMatch(guide, /pilot requires approval|supports US shipping|until Pivota approves|request (live|access|activation)|share your target stores/i);
+  assert.doesNotMatch(guide, /pilot requires approval|supports US shipping|until Pivota approves|request (live|access|activation)|share your target stores|starter limit/i);
   const { phone } = parse(sandboxExamples.purchase).params.arguments.shipping_address;
   assert.match(phone, /^\+[1-9]\d{6,14}$/);
 });

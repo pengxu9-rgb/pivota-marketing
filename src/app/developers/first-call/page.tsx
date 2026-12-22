@@ -369,7 +369,7 @@ export default function DevelopersFirstCallPage() {
             <p className={styles.eyebrow}>Go live</p>
             <h2 className="text-3xl font-semibold tracking-tight">Open live purchases.</h2>
             <p className="mt-4 leading-7 text-muted-foreground">
-              Live purchases open on their own once every check passes, with daily starter limits at first.
+              Live purchases open on their own once every check passes.
               There is no review. The Go live page in the portal shows what is still missing.
             </p>
             <ol className="my-5 list-decimal space-y-3 pl-5 text-[15px] leading-6 text-zinc-600">

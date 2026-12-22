@@ -31,7 +31,7 @@ const launch = `Production readiness checklist (offline)
 2. Register your production buyer issuer under Settings, Buyer identity. Use a separate signing key for the sandbox.
 3. Create an ak_live_ key on the API keys page.
 4. The account owner accepts the partner terms at https://developer.pivota.cc/go-live.
-   Purchases open on their own once every check passes, with daily starter limits at first. There is no review.
+   Purchases open on their own once every check passes. There is no review.
 5. Live markets: US (USD), Canada (CAD), Hong Kong (HKD) and Japan (JPY). The sandbox serves US and USD only.
 6. Poll get_order for the result. These purchases send no webhooks.
 7. Commission programs are separate. Check CPS eligibility before promising commissions.
@@ -362,7 +362,8 @@ async function monitor({ client, issuer, attempt, ensureCurrent, save, log, wait
     }
     const link = !attempt.conflict && actionLink(order.next_action, now());
     // A status poll may mint a fresh URL for the same step. Do not re-open a consumed session.
-    const kind = link && (/^[a-z_]{1,32}$/.test(order.next_action.kind) ? order.next_action.kind : 'next step');
+    const named = order.next_action?.kind;
+    const kind = typeof named === 'string' && /^[a-z_]{1,32}$/.test(named) ? named : 'next step';
     const step = link && `${status}-${kind}-${new URL(link).origin}`;
     if (link && lastStep !== step) {
       log(`Buyer action (${kind}). Open once in your usual browser. Use test data only.
