@@ -79,7 +79,11 @@ function mock(t) {
 test('offline instructions and live-key rejection make no network requests', async t => {
   const m = mock(t);
   await m.exec('go-live', { key: '' });
-  assert.match(m.output.at(-1), /Request live checkout access/);
+  const steps = m.output.at(-1);
+  assert.match(steps, /open on their own once every check passes/);
+  assert.match(steps, /US \(USD\), Canada \(CAD\), Hong Kong \(HKD\) and Japan \(JPY\)/);
+  assert.match(steps, /https:\/\/developer\.pivota\.cc\/llms\.txt/);
+  assert.doesNotMatch(steps, /requires approval|request live|webhook handling|starter limit/i);
   await m.exec('--help');
   for (const bad of ['', 'ak_live_' + 'f'.repeat(64), 'ak_test_short', key + '\n']) {
     await assert.rejects(m.exec('search', { key: bad }), /SANDBOX_AGENT_KEY/);
@@ -286,19 +290,40 @@ test('terminal failures never report completion and refusal codes support recove
   assert.ok(!m.output.join('').includes('Simulation completed'));
 });
 
-test('foreign and wrong-state links never reach the buyer, mismatched orders cannot succeed', async t => {
+test('foreign links never reach the buyer, mismatched orders cannot succeed', async t => {
   const m = mock(t);
   await m.setup();
   m.sandbox.actions = [
     purchase('needs_payment_method', { next_action: { kind: 'card_binding', action_url: 'https://sandbox.agenpaz.com.evil.example/private' } }),
-    purchase('routing', { next_action: started.next_action }),
     purchase('completed', { order_id: 'other' }),
   ];
   await assert.rejects(m.exec(confirm), /Unexpected buyer URL/);
-  await assert.rejects(m.exec('resume'), /Unexpected buyer action/);
   await assert.rejects(m.exec('resume'), /mismatched order ID/);
   assert.equal(m.starts().length, 1);
   assert.doesNotMatch(m.output.join('\n'), /evil\.example|a=private|Simulation completed/);
+});
+
+test('every buyer step is handed over whatever its kind, and a repeated step is shown once', async t => {
+  const m = mock(t);
+  await m.setup();
+  const step = (status, kind, path) => purchase(status, { next_action: { kind, action_url: `https://sandbox.agenpaz.com/${path}` } });
+  m.sandbox.actions = [
+    step('needs_payment_method', 'card_choice', 'choose#t=one'),
+    step('needs_payment_method', 'card_choice', 'choose#t=two'),
+    step('needs_payment_method', 'card_binding', 'add#t=three'),
+    step('routing', 'a_later_kind', 'later#t=four'),
+    step('locking', 'Bad kind\n', 'odd#t=five'),
+    step('placing', undefined, 'none#t=six'),
+    step('awaiting_buyer_authorization', null, 'null#t=seven'),
+    done,
+  ];
+  await m.exec(confirm);
+  const output = m.output.join('\n');
+  for (const link of ['choose#t=one', 'add#t=three', 'later#t=four', 'odd#t=five', 'none#t=six', 'null#t=seven']) assert.ok(output.includes(link), link);
+  assert.ok(!output.includes('t=two') && !output.includes('Bad kind'));
+  assert.equal(output.match(/Buyer action \(next step\)/g).length, 3);
+  assert.doesNotMatch(output, /undefined|null\)/);
+  assert.match(output, /Simulation completed/);
 });
 
 test('only definite buyer and caller authorization refusals on first creation unlock normal reset', async t => {

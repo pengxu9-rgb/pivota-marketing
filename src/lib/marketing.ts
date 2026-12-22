@@ -7,6 +7,8 @@ export const valueProposition = headlineLines.join(" ");
 export const merchantSignupPath = "https://merchant.pivota.cc/signup?source=marketing";
 export const developerSignupPath = "https://developer.pivota.cc/signup";
 export const developerSandboxPath = "https://developer.pivota.cc/sandbox";
+export const developerGoLivePath = "https://developer.pivota.cc/go-live";
+export const developerGuidePath = "https://developer.pivota.cc/llms.txt";
 export const developerLoginPath = "https://developer.pivota.cc/login";
 export const aiReadinessSignupPath = "/merchant/signup/ai-readiness";
 // Public share link of a Pivota-owned demo audit (HoverAir category demo).
