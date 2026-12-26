@@ -469,14 +469,22 @@ export default function DevelopersFirstCallPage() {
               <p className="mt-3">
                 For <code>storefront_checkout</code>, use <code>search_catalog</code> and
                 <code> create_checkout</code> with a verified buyer and the buyer’s country
-                in <code>checkout.context.address_country</code>. When the status is
+                in <code>checkout.context.address_country</code>. Use <code>X-Agent-API-Key</code> with
+                <code> X-Agent-User-JWT</code> from your registered issuer, or an authorized Pivota
+                OAuth bearer token alone where supported. When the status is
                 <code> requires_escalation</code>, send the buyer to the returned <code>continue_url</code>
                 to review the final price and complete checkout at the store.
               </p>
               <p className="mt-3">
-                The <code>agentic_checkout</code> pilot requires an eligible key, store and market,
-                plus a verified buyer token. Follow the buyer approval URL and poll
+                The <code>agentic_checkout</code> pilot requires a supported store and market,
+                an eligible <code>X-Agent-API-Key</code> and <code>X-Agent-User-JWT</code>.
+                OAuth alone cannot start this pilot. Follow the buyer approval URL and poll
                 <code> get_checkout</code> for confirmation.
+              </p>
+              <p className="mt-3">
+                Keep the same session ID throughout checkout. With <code>X-Agent-User-JWT</code>,
+                sign it in the <code>sid</code> claim. If your OAuth token has no session claim,
+                send the ID in the <code>Mcp-Session-Id</code> header on every checkout call.
               </p>
             </details>
           </div>

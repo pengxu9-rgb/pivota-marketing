@@ -1,6 +1,16 @@
 # Pivota
 
-> Making the web shoppable for AI agents. Pivota helps AI agents find products, compare merchant offers, and automatically place orders after the buyer approves each purchase.
+> Pivota helps shopping agents find products, compare offers and place buyer-approved orders. Apps can use their own catalog. Merchants can keep their existing checkout.
+
+## Choose a starting point
+
+- [Choose an integration or propose a partnership](https://pivota.cc/agents.md)
+- [Start with your own product link](https://pivota.cc/developers/first-call#product-link)
+- [Run a public search or test checkout](https://developer.pivota.cc/agents.md)
+- [Check or connect a store](https://merchant.pivota.cc/agents.md)
+- [Discuss a channel or payment integration](https://pivota.cc/#contact)
+
+## Products and access
 
 - [MerchPaz](https://pivota.cc/#merchpaz) is Pivota’s commerce graph and decision layer. Agents can compare variants, stock, prices, and promotions. Cost-per-sale (CPS) commissions are in early access for approved programs. Sandbox orders earn no commission.
 - [AgenPaz](https://pivota.cc/#agenpaz) automates checkout through a payment partner after the buyer approves the merchant, items, shipping details, and maximum charge. Only the buyer can approve the purchase. Read the order status before reporting success.
@@ -36,12 +46,12 @@ For complete route discovery, see [sitemap.xml](https://pivota.cc/sitemap.xml).
 - [Protocols](https://pivota.cc/developers/protocols): Current protocol support status (see below).
 - [API overview](https://pivota.cc/developers/request-types): Public API overview for agent builders.
 
-## Protocol and payment support (updated 14 December 2026)
+## Protocol and payment support (updated 26 December 2026)
 
 Pivota does not author any of these standards.
 
 - MCP (Model Context Protocol): live. Four public read-only research tools at https://mcp.pivota.cc/mcp (search_catalog, get_product, get_alternatives, get_intel); a keyed endpoint at https://commerce.mcp.pivota.cc/mcp adds scoped capabilities such as recommend_products.
-- UCP (Universal Commerce Protocol): seller door live for discovery and catalog search (profile at https://commerce.mcp.pivota.cc/.well-known/ucp, vendor capability cc.pivota.insights). Checkout through the UCP door is limited and needs OAuth buyer identity and merchant readiness.
+- UCP (Universal Commerce Protocol): seller door live for discovery and catalog search (profile at https://commerce.mcp.pivota.cc/.well-known/ucp, vendor capability cc.pivota.insights). For storefront checkout at a supported store, send X-Agent-API-Key with X-Agent-User-JWT from your registered issuer, or an authorized OAuth bearer token alone where supported. The [agentic_checkout pilot](https://pivota.cc/developers/first-call#protocol-merchants) requires an eligible agent key plus X-Agent-User-JWT and a supported store and market.
 - ACP (Agentic Commerce Protocol): internal beta; not self-serve.
 - AP2 (Agent Payments Protocol): internal beta; not self-serve.
 - Pivota supports agentic payment tokens from Visa Intelligent Commerce and Mastercard Agent Pay through one integration. Visa Trusted Agent Protocol is not supported.

@@ -94,10 +94,13 @@ export default function MerchantsPage() {
               Your team manages inventory, fulfillment, customer service and returns.
             </p>
             <p>
-              Catalog connections are available for Shopify, WooCommerce, Wix, BigCommerce, SHOPLINE, Shoplazza and Cafe24.
+              Connect Shopify, WooCommerce, Wix or BigCommerce directly in the merchant portal.
+              For SHOPLINE, Shoplazza or Cafe24, <Link href="/#contact" className="text-primary underline">ask about catalog setup</Link>.
               Checkout support varies by store. For DHgate or Shopee listings, <Link href="/#contact" className="text-primary underline">ask us about coverage</Link>.
             </p>
             <div className="flex flex-wrap gap-x-6 gap-y-2 font-medium text-primary">
+              <a href="https://merchant.pivota.cc/agents" className="hover:underline">Store connection guide</a>
+              <Link href={routePaths.agents} className="hover:underline">Agent and partner guide</Link>
               <Link href={routePaths.merchantGateway} className="hover:underline">Platform overview</Link>
               <Link href={routePaths.howPivotaWorks} className="hover:underline">How Pivota works</Link>
             </div>

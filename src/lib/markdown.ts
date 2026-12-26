@@ -17,7 +17,11 @@ function estimateMinutes(text: string): number {
   return minutes;
 }
 
-async function mdToHtml(md: string): Promise<{ html: string; minutes: number }> {
+export function readAgentGuide() {
+  return fs.readFileSync(path.join(process.cwd(), "content", "agents.md"), "utf8");
+}
+
+export async function mdToHtml(md: string): Promise<{ html: string; minutes: number }> {
   const processed = await remark()
     .use(gfm)
     .use(html)

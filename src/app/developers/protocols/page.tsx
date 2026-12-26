@@ -13,7 +13,7 @@ const protocolLayers = [
     title: "UCP (Universal Commerce Protocol)",
     status: "Live · discovery and search",
     availability: "Use a developer portal API key",
-    body: "Discover the seller profile at commerce.mcp.pivota.cc/.well-known/ucp and search the catalog. Pivota publishes product insights as cc.pivota.insights. Checkout requires OAuth buyer identity and a supported store.",
+    body: "Discover the seller profile at commerce.mcp.pivota.cc/.well-known/ucp and search the catalog. Pivota publishes product insights as cc.pivota.insights. Storefront checkout requires a supported store and a verified buyer. Use your agent key with X-Agent-User-JWT, or an authorized OAuth bearer token alone where supported. The agentic checkout pilot requires an eligible key plus X-Agent-User-JWT, a supported store and market.",
     icon: Globe2,
   },
   {
@@ -93,7 +93,7 @@ export default function DevelopersProtocolsPage() {
                   Live purchases open on their own once your agent passes the go-live checks. The buyer approves each one.
                 </p>
                 <p className="text-sm text-muted-foreground">
-                  Updated 14 December 2026. Pivota does not author any of these standards.
+                  Updated 26 December 2026. Pivota does not author any of these standards.
                 </p>
               </div>
 

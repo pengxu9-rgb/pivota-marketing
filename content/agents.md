@@ -1,0 +1,45 @@
+# How to integrate with Pivota
+
+> Pivota connects AI shopping agents to online stores. MerchPaz helps agents find products and compare offers. AgenPaz places eligible orders after the buyer approves. Apps can start with a product link from their own catalog. Merchants can keep checkout on their own site.
+
+## Which integration fits my product?
+
+| I want to… | Start here | What to check |
+| --- | --- | --- |
+| Buy an item my app already found | [AgenPaz product links](https://pivota.cc/developers/first-call#product-link) | Can Pivota verify the store, exact variant and price for this market? |
+| Help shoppers find products | [Search without a key](https://developer.pivota.cc/agents) | Inspect a product match from the public catalog. |
+| Compare sellers for the same item | [MerchPaz offers](https://pivota.cc/developers/merchpaz#api) | With an authorized key, compare stock, currency and price for the same variant. |
+| Make my store discoverable | [Check my store](https://pivota.cc/ai-readiness) · [Connect a catalog](https://merchant.pivota.cc/agents) | Can an agent find the right size or shade and open its product page? |
+| Integrate a sales channel or payment service | [Talk to Pivota](https://pivota.cc/#contact) | Share your market, who handles checkout and how a buyer would use your service. |
+
+## Can I use AgenPaz with my own catalog?
+
+Yes. Keep your search and recommendations. In production, use `prepare_purchase` to check the store’s product page and the selected option. For a first test, [simulate a purchase](https://pivota.cc/developers/first-call#checkout) with a verified sandbox item. The simulation creates no merchant order.
+
+## Where is live checkout available?
+
+AgenPaz supports eligible purchases in the US, Canada, Hong Kong and Japan, with local currency and domestic delivery. The sandbox uses US dollars and US addresses. [Check current markets and go-live requirements](https://pivota.cc/developers/first-call#go-live)
+
+## Who approves the purchase and handles the order?
+
+Only the buyer can approve the store, items, delivery details and maximum charge. Report an order as placed only when AgenPaz returns `completed` from `get_order`. The merchant remains the seller and handles fulfillment, returns and refunds. [How Pivota tracks order confirmation](https://pivota.cc/decisions-and-execution)
+
+## Can my app earn a commission?
+
+MerchPaz offers cost-per-sale commissions in early access. Eligibility depends on the program and the sale. Preserve referral links exactly and rank offers by the shopper’s needs. Sandbox orders earn nothing. [Check eligibility](https://pivota.cc/developers/merchpaz#cps) or [try a referral example](https://pivota.cc/developers/merchpaz#attribution).
+
+## How do we propose a partnership?
+
+Choose **Channel partner** in the [contact form](https://pivota.cc/#contact) or email [contact@pivota.cc](mailto:contact@pivota.cc). Here is an example brief.
+
+> We run a shopping assistant in Canada. We already match shoppers to exact product links. We want to test buyer-approved checkout for one apparel store and confirm an order in our app. Which stores and payment options are eligible?
+
+See the [announced AIR, Minds, Reap and Pivota pilot](https://pivota.cc/case-studies/air-minds-reap-pilot) for an example of how partners can divide responsibilities. The case study describes a proposed integration.
+
+## Guides for your agent
+
+- [Developer quickstart in Markdown](https://developer.pivota.cc/agents.md) · [Full integration reference](https://developer.pivota.cc/llms.txt)
+- [Merchant setup in Markdown](https://merchant.pivota.cc/agents.md) · [Merchant signup](https://merchant.pivota.cc/signup)
+- [All Pivota guides](https://pivota.cc/llms.txt)
+
+Last reviewed 26 December 2026
