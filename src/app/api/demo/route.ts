@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { deliverInquiry } from "@/lib/partner-inquiry.mjs";
 
 const interestOptions = [
   "Channel partner",
@@ -40,10 +41,10 @@ async function sendViaResend(params: {
       html: params.html,
       reply_to: params.replyTo,
     });
-    if ((result as any).error) throw (result as any).error;
-    return true;
-  } catch (err) {
-    console.error("Resend send error", err);
+    if (result.error) throw result.error;
+    return Boolean(result.data?.id);
+  } catch {
+    console.error("Resend send error");
     return false;
   }
 }
@@ -66,7 +67,7 @@ async function sendViaSMTP(params: {
       auth: { user: SMTP_USER, pass: SMTP_PASS },
     });
     const from = process.env.SMTP_FROM || "Pivota Demo <no-reply@pivota.cc>";
-    await transporter.sendMail({
+    const sent = await transporter.sendMail({
       from,
       to: params.to.join(","),
       subject: params.subject,
@@ -74,9 +75,9 @@ async function sendViaSMTP(params: {
       html: params.html,
       replyTo: params.replyTo,
     });
-    return true;
-  } catch (err) {
-    console.error("SMTP send error", err);
+    return sent.accepted.length > 0;
+  } catch {
+    console.error("SMTP send error");
     return false;
   }
 }
@@ -101,26 +102,12 @@ export async function POST(req: Request) {
 
       return NextResponse.json({ ok: false, error: "Invalid payload" }, { status: 400 });
     }
-    const { name, company, email, phone, interest, message } = parsed.data;
-
     const to = [process.env.DEMO_TO_EMAIL || "contact@pivota.cc"];
-    const submittedAt = new Date().toISOString();
-    const subject = `[${interest}] New demo request from ${company} (${name})`;
-    const text = `New demo request received\n\nInterest: ${interest}\nName: ${name}\nCompany: ${company}\nEmail: ${email}\nPhone: ${phone || "-"}\n\nMessage:\n${message || "-"}\n\nSubmitted at: ${submittedAt}`;
-    const html = `
-      <h2>New demo request</h2>
-      <p><strong>Interest:</strong> ${interest}</p>
-      <p><strong>Name:</strong> ${name}</p>
-      <p><strong>Company:</strong> ${company}</p>
-      <p><strong>Email:</strong> ${email}</p>
-      <p><strong>Phone:</strong> ${phone || "-"}</p>
-      <p><strong>Message:</strong><br/>${(message || "-").replace(/\n/g, "<br/>")}</p>
-      <p style="color:#888">Submitted at: ${submittedAt}</p>
-    `;
-
-    // Try Resend, then fallback to SMTP
-    const ok = (await sendViaResend({ subject, text, html, replyTo: email, to })) ||
-               (await sendViaSMTP({ subject, text, html, replyTo: email, to }));
+    const ok = await deliverInquiry(
+      parsed.data,
+      async (mail) => (await sendViaResend({ ...mail, to })) || sendViaSMTP({ ...mail, to }),
+      (event) => console.info(JSON.stringify(event)),
+    );
 
     if (!ok) {
       return NextResponse.json(
@@ -130,8 +117,8 @@ export async function POST(req: Request) {
     }
 
     return NextResponse.json({ ok: true });
-  } catch (err) {
-    console.error("/api/demo error", err);
+  } catch {
+    console.error("/api/demo error");
     return NextResponse.json({ ok: false, error: "Server error" }, { status: 500 });
   }
 }

@@ -204,7 +204,7 @@ export const homepageFaqItems = [
   {
     question: "How does my agent earn a commission?",
     answer:
-      "Commissions are in early access. When a merchant’s program is active, use your own production key and pass referral links to shoppers unchanged. MerchPaz attributes qualifying sales to your platform under the program terms. A sandbox purchase earns no commission.",
+      "Commissions are in early access. When a merchant’s program is active, use your own production key and pass referral links to shoppers unchanged. MerchPaz attributes qualifying sales to your platform under the program terms. Returns or cancellations can reverse credit. A sandbox purchase earns no commission.",
   },
   {
     question: "What can AgenPaz do after a buyer approves?",
@@ -224,7 +224,7 @@ export const homepageFaqItems = [
   {
     question: "Do I need to rebuild my store?",
     answer:
-      "No. You can connect catalogs from Shopify, WooCommerce, Wix, BigCommerce, SHOPLINE, Shoplazza, and Cafe24. Checkout options depend on the store. For marketplaces such as DHgate and Shopee, ask us about coverage for your listings.",
+      "No. Connect Shopify, WooCommerce, Wix or BigCommerce in the merchant portal and keep your existing checkout. Ask us about other catalogs and marketplace listings.",
   },
   {
     question: "Can an agent approve a purchase?",
@@ -239,7 +239,7 @@ export const homepageFaqItems = [
   {
     question: "Can I try Pivota without an API key?",
     answer:
-      "Yes. The public MCP server lets developers search the catalog, look up products, find alternatives, and read product insights without a key. Orders and checkout need an agent key and a verified buyer.",
+      "Yes. The public MCP server lets developers search the catalog, look up products, find alternatives and read product insights without a key. Comparing sellers with get_offers needs an authorized key. AgenPaz orders require an agent key and a verified buyer.",
   },
 ] as const;
 

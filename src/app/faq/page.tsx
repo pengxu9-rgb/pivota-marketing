@@ -27,6 +27,7 @@ const groups = [
     items: [{ question: "What is Pivota?", answer: coreAnswerBlock.join(" ") }, ...homepageFaqItems],
     links: [
       ["How Pivota works", routePaths.howPivotaWorks],
+      ["Commission eligibility", routePaths.developersMerchPaz + "#cps"],
       ["Use cases", routePaths.useCases],
       ["What is agentic commerce?", routePaths.whatIsAgenticCommerce],
       ["What is agent-native commerce?", routePaths.whatIsAgentNativeCommerce],
@@ -53,7 +54,8 @@ const groups = [
     items: developerFaqItems,
     links: [
       ["Agent integration", routePaths.agentIntegration],
-      ["First API call", routePaths.developersFirstCall],
+      ["Checkout from a product URL", routePaths.developersFirstCall + "#product-link"],
+      ["Compare offers", routePaths.developersMerchPaz + "#api"],
       ["Protocols and payments", routePaths.developersProtocols],
       ["Authentication and webhooks", routePaths.developersAuthWebhooks],
     ],

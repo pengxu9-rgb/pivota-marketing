@@ -5,14 +5,14 @@
 ## Choose a starting point
 
 - [Choose an integration or propose a partnership](https://pivota.cc/agents.md)
-- [Start with your own product link](https://pivota.cc/developers/first-call#product-link)
+- [Start with your own product link](https://pivota.cc/developers/first-call#product-link). Use prepare_purchase to check the variant. If the item is ineligible, offer the store page before starting a purchase. After start_purchase, follow the same order until get_order returns a terminal status. Only completed confirms placement.
 - [Run a public search or test checkout](https://developer.pivota.cc/agents.md)
 - [Check or connect a store](https://merchant.pivota.cc/agents.md)
 - [Discuss a channel or payment integration](https://pivota.cc/#contact)
 
 ## Products and access
 
-- [MerchPaz](https://pivota.cc/#merchpaz) is Pivota’s commerce graph and decision layer. Agents can compare variants, stock, prices, and promotions. Cost-per-sale (CPS) commissions are in early access for approved programs. Sandbox orders earn no commission.
+- [MerchPaz](https://pivota.cc/#merchpaz) is Pivota’s commerce graph and decision layer. Agents can compare variants, stock, prices, and promotions. [Cost-per-sale commission eligibility](https://pivota.cc/developers/merchpaz#cps) depends on an active early access program and a qualifying sale. Returns can reverse credit. Sandbox orders earn no commission.
 - [AgenPaz](https://pivota.cc/#agenpaz) automates checkout through a payment partner after the buyer approves the merchant, items, shipping details, and maximum charge. Only the buyer can approve the purchase. Read the order status before reporting success.
 - [Self-service developer signup](https://developer.pivota.cc/signup) provides a production API key for catalog search. Open the [developer sandbox](https://developer.pivota.cc/sandbox) to set up a test agent and save its test key when it appears. The portal shows the key only once. Live purchases open on their own once the agent passes the [go-live checks](https://pivota.cc/developers/first-call#go-live). There is no review.
 
@@ -23,7 +23,7 @@ For complete route discovery, see [sitemap.xml](https://pivota.cc/sitemap.xml).
 - [Homepage](https://pivota.cc/): How Pivota connects AI agents to online stores, from product discovery through checkout.
 - [Product / category page](https://pivota.cc/merchant-gateway-for-agent-native-commerce): How MerchPaz compares merchant offers and attributes eligible sales, and how AgenPaz automates buyer-approved orders.
 - [Agent integration](https://pivota.cc/agent-integration) covers MCP, REST, authentication, webhooks and checkout. The pivota-agent PyPI package is unmaintained.
-- [Merchant onboarding](https://pivota.cc/merchant-onboarding): Practical onboarding paths for merchants connecting agent demand to existing systems.
+- [Merchant onboarding](https://pivota.cc/merchant-onboarding): Keep Shopify checkout, sync the catalog and verify each size’s price and product link. Automated checkout requires separate setup.
 - [AI readiness](https://pivota.cc/ai-readiness): Readiness check for catalog, offer, checkout, payment, and write-back blockers.
 - [How Pivota works](https://pivota.cc/how-pivota-works): An example shopping journey from product search and comparison to approval and order confirmation.
 - [FAQ](https://pivota.cc/faq): Plain answers about Pivota, merchant-native checkout, rollout paths, and integrations.
@@ -34,7 +34,7 @@ For complete route discovery, see [sitemap.xml](https://pivota.cc/sitemap.xml).
 
 - [Verify Pivota](https://pivota.cc/developers/verify): A three-lane verification path covering commerce index, decision layer and checkout routing, with the expected result for each call. The four public read-only tools at https://mcp.pivota.cc/mcp — search_catalog, get_product, get_alternatives and get_intel — require no credentials. Lane 2 also includes recommend_products, which requires an API key on the authenticated native endpoint at https://commerce.mcp.pivota.cc/mcp and is absent from the UCP dialect. Checkout routing requires scoped access, buyer identity and merchant readiness; a ready session or payment link is not proof of payment.
 - [Developer overview](https://pivota.cc/agent-integration) starts with sandbox testing. [Request templates](https://pivota.cc/developers/quickstart.json) carry no credentials. Check tools/list with your own key before using a tool.
-- [Compare offers with MerchPaz](https://pivota.cc/developers/merchpaz#api) uses get_offers for the same product and get_alternatives for other products. Recommend based on buyer needs. Keep live referral links unchanged. The [local referral exercise](https://pivota.cc/developers/merchpaz#attribution) uses fictional stores and creates no earnings.
+- [Compare offers with MerchPaz](https://pivota.cc/developers/merchpaz#api) uses get_offers with an authorized key for the same product and get_alternatives for other products. Recommend based on buyer needs. Keep live referral links unchanged. The [local referral exercise](https://pivota.cc/developers/merchpaz#attribution) uses fictional stores and creates no earnings.
 - [Integration docs in plain text](https://developer.pivota.cc/llms.txt): start here to build or update an integration. No sign-in needed. Covers endpoints, keys, buyer identity, and how to read a search_catalog answer: every field, and what to do for each empty_reason (no_match, filtered_out, upstream_degraded).
 - [First call](https://pivota.cc/developers/first-call) starts with Run test search in the developer sandbox. For curl, set SANDBOX_AGENT_KEY locally to the one-time test key. A separate read-only production example uses https://commerce.mcp.pivota.cc/mcp with a production key.
 - [Sandbox starter](https://pivota.cc/developers/pivota-sandbox.mjs) requires Node.js 20 or later. Review the file before running. Use preview offline or search with a test key. Register a separate buyer issuer with init. After reviewing the item and demo terms, use checkout --confirm once and resume to check an interrupted attempt. Never publish the private signing key or buyer links.

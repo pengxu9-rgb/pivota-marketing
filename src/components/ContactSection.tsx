@@ -54,17 +54,21 @@ const ContactSection = () => {
         body: JSON.stringify(formData),
       });
 
-      if (!response.ok) {
-        const data = await response.json().catch(() => ({}));
-        throw new Error((data as { error?: string }).error || "Request failed");
-      }
+      const result = await response.json().catch(() => null);
+      if (!response.ok || result?.ok !== true) throw new Error("Request failed");
 
-      emitMarketingEvent({
-        event: "contact_form_submit",
-        page: routePaths.home,
-        placement: "contact_section",
-        interest: formData.interest,
-      });
+      // The provider already accepted the email. Analytics failures must not
+      // prompt visitors to submit the same request again.
+      try {
+        emitMarketingEvent({
+          event: "contact_form_submit",
+          page: routePaths.home,
+          placement: "contact_section",
+          interest: formData.interest,
+        });
+      } catch {
+        console.warn("Contact analytics unavailable");
+      }
 
       setFormData(initialForm);
       setStatus({
@@ -169,7 +173,14 @@ const ContactSection = () => {
 
             <div className="space-y-2">
               <Label htmlFor="message">Message</Label>
+              {formData.interest === "Channel partner" && (
+                <p id="partner-brief" className="text-sm leading-5 text-zinc-600">
+                  Which market and use case do you have in mind? Tell us who handles checkout and
+                  what you’d like to test. Please leave out credentials and buyer details.
+                </p>
+              )}
               <Textarea
+                aria-describedby={formData.interest === "Channel partner" ? "partner-brief" : undefined}
                 id="message"
                 name="message"
                 rows={5}

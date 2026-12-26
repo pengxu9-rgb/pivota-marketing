@@ -117,9 +117,14 @@ export default async function Home({ searchParams }: { searchParams?: Promise<Se
               Participating agent platforms can earn cost-per-sale (CPS) commissions on eligible sales.
               Revenue sharing is in early access.
             </p>
-            <Link href={routePaths.developersMerchPaz}>
-              Compare offers and test a referral <ArrowRight aria-hidden />
-            </Link>
+            <div className="mt-auto flex flex-wrap gap-x-6">
+              <Link href={routePaths.developersMerchPaz}>
+                Compare offers and test a referral <ArrowRight aria-hidden />
+              </Link>
+              <Link href={routePaths.developersMerchPaz + "#cps"}>
+                Check commission eligibility <ArrowRight aria-hidden />
+              </Link>
+            </div>
           </section>
         </div>
 

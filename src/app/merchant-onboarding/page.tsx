@@ -6,7 +6,7 @@ const guide = {
   path: routePaths.merchantOnboarding,
   title: "Connect your store to AI shopping agents.",
   description:
-    "Set up your merchant account, connect a catalog, and see which offers agents can recommend. You can start with links to your store and add automated checkout later.",
+    "Keep your Shopify checkout while AI shopping agents discover your products. Connect your catalog, check a size and price, and send shoppers to the right variant.",
 };
 
 export const metadata = buildMarketingMetadata({ ...guide, title: "Merchant onboarding for AI shopping agents | Pivota" });
@@ -26,23 +26,24 @@ export default async function MerchantOnboardingPage({
       primary={{ label: "Connect my store", href: onboardingHref }}
       secondary={{ label: "Talk to us", href: "/#contact" }}
       example={{
-        title: "A refill and a starter kit share one price.",
+        title: "A buyer wants the 50 mL serum.",
         rows: [
-          ["Catalog", "Both variants show the same price"],
-          ["Actual prices", "$18 for the refill, $32 for the kit"],
-          ["First fix", "Give each variant its own price and link"],
+          ["Before", "The 50 mL offer opens the 30 mL bottle at $24."],
+          ["Fix", "Give each size its own price and variant link in Shopify. Sync the catalog again."],
+          ["After", "The 50 mL offer opens /products/serum?variant=501 at $36."],
+          ["Check both", "The 30 mL link still selects variant 301 at $24."],
         ],
       }}
       sections={[
         {
-          heading: "Connect your catalog",
+          heading: "Can I keep my Shopify checkout?",
           body:
-            "Sign up through the self-service portal and choose your sales channel. Connect your store or share a feed so MerchPaz can match each product to the right variant, price, and availability.",
+            "Yes. Connect your catalog in the merchant portal so MerchPaz can match products to offers. Shoppers follow links to your product pages and check out with you. You can also connect WooCommerce, Wix or BigCommerce, or ask us about a feed.",
         },
         {
-          heading: "Review what needs attention",
+          heading: "What does a successful sync prove?",
           body:
-            "Check the findings for your store. If an offer applies only to a bundle, for instance, make its conditions clear so an agent can compare the bundle with other eligible offers. Review payment incentives and shipping rules at checkout, too.",
+            "It confirms Pivota imported catalog data. Check the latest sync time and product count, then open each size’s link as a shopper. Compare the selected variant, price, currency and stock with your store. Sync alone cannot guarantee a recommendation or enable automated checkout.",
         },
         {
           heading: "Choose where buyers check out",
@@ -50,12 +51,13 @@ export default async function MerchantOnboardingPage({
             "Start with links to your product pages or prepare your store for AgenPaz. For automated orders, complete business verification and payment setup, choose your checkout options, and test how your systems receive payment and order updates.",
         },
         {
-          heading: "Test an order before going live",
+          heading: "How do I test automated checkout?",
           body:
             "Check that your store receives the approved item, quantity, and total. Confirm that payment and order updates reach your team through the API or webhooks. AI agents can place live orders once they pass Pivota’s go-live checks.",
         },
       ]}
       related={[
+        { label: "Verify a Shopify variant", href: "https://merchant.pivota.cc/agents#shopify-variants" },
         { label: "Promotion readiness", href: routePaths.promotionReadiness },
         { label: "Merchant-native checkout", href: routePaths.merchantNativeCheckout },
         { label: "Use cases", href: routePaths.useCases },
