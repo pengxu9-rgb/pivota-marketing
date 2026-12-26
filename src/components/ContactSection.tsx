@@ -99,7 +99,10 @@ const ContactSection = () => {
           >
             contact@pivota.cc
           </a>
-          <div>
+          <div className="flex flex-col items-start gap-4">
+            <Link href={routePaths.agents} className="inline-flex items-center gap-2 font-medium hover:underline">
+              Explore integration options <ArrowRight aria-hidden className="size-4" />
+            </Link>
             <Link
               href={merchantSignupPath}
               className="inline-flex items-center gap-2 font-medium hover:underline"

@@ -21,6 +21,7 @@ export const lastUpdatedLabel = "Updated May 26, 2026";
 
 export const routePaths = {
   home: "/",
+  agents: "/agents",
   aiReadiness: "/ai-readiness",
   promotionReadiness: "/promotion-readiness",
   merchantOnboarding: "/merchant-onboarding",
@@ -78,6 +79,7 @@ export const headerNavItems = [
 ] as const;
 
 export const resourceNavItems = [
+  { label: "Agent and partner guide", href: routePaths.agents },
   { label: "How it works", href: routePaths.howPivotaWorks },
   { label: "Store readiness", href: routePaths.aiReadiness },
   { label: "Use cases", href: routePaths.useCases },

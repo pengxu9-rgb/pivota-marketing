@@ -79,7 +79,7 @@ export function buildServiceJsonLd(input: {
       url: siteUrl,
     },
     serviceType: input.serviceType,
-    areaServed: input.areaServed ?? "Worldwide",
+    ...(input.areaServed && { areaServed: input.areaServed }),
     audience: {
       "@type": "Audience",
       audienceType: "Merchants and AI agent builders",

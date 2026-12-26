@@ -63,6 +63,8 @@ const softwareJsonLd = buildSoftwareApplicationJsonLd({
 });
 
 const docs = [
+  ["Agent and partner guide", routePaths.agents],
+  ["Developer quickstart", "https://developer.pivota.cc/agents"],
   ["First API call", routePaths.developersFirstCall],
   ["MerchPaz offers and referrals", routePaths.developersMerchPaz],
   ["AgenPaz sandbox purchase", routePaths.developersFirstCall + "#checkout"],

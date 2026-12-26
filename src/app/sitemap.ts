@@ -5,6 +5,7 @@ import { demotedBlogSlugs, lastUpdatedIso, routePaths, siteUrl } from "@/lib/mar
 import { airMindsReapPilot, pressArticlePath, pressArticles, pressIndexModifiedIso } from "@/lib/press";
 
 const primaryRoutes = [
+  { path: routePaths.agents, changeFrequency: "weekly" as const, priority: 0.85 },
   { path: "/ucp/insights", changeFrequency: "monthly" as const, priority: 0.75 },
   { path: "/decisions-and-execution", changeFrequency: "monthly" as const, priority: 0.75 },
   { path: "/", changeFrequency: "weekly" as const, priority: 1 },
@@ -47,17 +48,18 @@ const primaryRoutes = [
 // Date of the last visible text change on each route (class-only changes don't count).
 // Routes not listed fall back to lastUpdatedIso.
 const routeRevisionDates: Readonly<Record<string, string>> = {
-  "/": "2026-12-22",
-  "/agent-integration": "2026-12-22",
+  [routePaths.agents]: "2026-12-26",
+  "/": "2026-12-26",
+  "/agent-integration": "2026-12-26",
   "/developers/merchpaz": "2026-12-14",
-  "/developers/first-call": "2026-12-22",
+  "/developers/first-call": "2026-12-26",
   "/developers/request-types": "2026-12-14",
   "/developers/auth-webhooks": "2026-12-12",
-  "/developers/protocols": "2026-12-22",
+  "/developers/protocols": "2026-12-26",
   "/developers/verify": "2026-12-14",
   "/faq": "2026-12-22",
   "/about": "2026-12-12",
-  "/merchants": "2026-12-12",
+  "/merchants": "2026-12-26",
   "/merchant-gateway-for-agent-native-commerce": "2026-12-22",
   "/merchant-native-checkout": "2026-12-22",
   "/pivota-vs-shopify": "2026-12-22",

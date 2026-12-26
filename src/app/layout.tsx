@@ -84,6 +84,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${brandSans.variable}`}>
       <head>
+        <link rel="describedby" type="text/plain" href="/llms.txt" />
         <link rel="icon" type="image/svg+xml" href="/pivota-brand/svg/favicon.svg" />
         <link rel="icon" type="image/png" sizes="32x32" href="/pivota-brand/icons/favicon-32.png" />
         <link rel="icon" type="image/png" sizes="16x16" href="/pivota-brand/icons/favicon-16.png" />
