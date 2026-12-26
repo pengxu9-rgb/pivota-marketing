@@ -46,13 +46,14 @@ const primaryRoutes = [
 ] as const;
 
 // Date of the last visible text change on each route (class-only changes don't count).
-// Routes not listed fall back to lastUpdatedIso.
+// Use a fixed ISO timestamp for a second update on the same day so the merge
+// workflow detects the change. Routes not listed fall back to lastUpdatedIso.
 const routeRevisionDates: Readonly<Record<string, string>> = {
-  [routePaths.agents]: "2026-12-26",
-  "/": "2026-12-26",
+  [routePaths.agents]: "2026-12-26T15:07:02Z",
+  "/": "2026-12-26T15:07:02Z",
   "/agent-integration": "2026-12-26",
   "/developers/merchpaz": "2026-12-26",
-  "/developers/first-call": "2026-12-26",
+  "/developers/first-call": "2026-12-26T15:07:02Z",
   "/developers/request-types": "2026-12-14",
   "/developers/auth-webhooks": "2026-12-12",
   "/developers/protocols": "2026-12-26",
