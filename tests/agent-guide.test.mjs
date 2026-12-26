@@ -73,3 +73,61 @@ test("UCP storefront and agentic pilot credentials are distinguished", () => {
   assert.match(ucp, /X-Agent-User-JWT[\s\S]{0,100}<code>sid<\/code>/);
   assert.match(ucp, /OAuth token has no session claim[\s\S]{0,100}Mcp-Session-Id/);
 });
+
+const offers = read("src/app/developers/merchpaz/page.tsx");
+const simulator = read("src/app/developers/merchpaz/OfferDemo.tsx");
+const section = (source, id) => {
+  const start = source.indexOf(`<section id="${id}"`);
+  assert.notEqual(start, -1, id);
+  return source.slice(start, source.indexOf("</section>", start))
+    .replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+};
+
+test("the guide and index point to all four public answers", () => {
+  for (const path of ["/developers/first-call#product-link", "/developers/merchpaz#api",
+    "/merchant-onboarding", "/developers/merchpaz#cps"]) {
+    for (const text of [guide, index]) assert.ok(text.includes(`(https://pivota.cc${path})`), path);
+  }
+});
+
+test("product-link checkout distinguishes the store fallback from following a pending order", () => {
+  const answer = section(firstCall, "product-link");
+  assert.match(answer, /\.example\/products\/[^ ]+\?variant=901.*prepare_purchase.*variant 901/);
+  assert.match(answer, /ineligible.*store page.*start_purchase.*buyer can approve.*get_order.*completed.*pending/i);
+  assert.match(answer, /fictional.*sandbox.*verified test item/i);
+  assert.doesNotMatch(firstCall, /href="https?:\/\/[^"]+\.example\//);
+});
+
+test("the comparison and commission examples agree with the referral simulator", () => {
+  const comparison = section(offers, "api");
+  const cps = section(offers, "cps");
+  const sellers = [...simulator.matchAll(/store: "([^"]+)", price: (\d+), days: \d+, eligible: (true|false)/g)];
+  assert.equal(sellers.length, 2);
+  for (const [, name, price, eligible] of sellers) {
+    assert.ok(comparison.includes(name + " offers it for $" + price), name);
+    assert.ok(cps.includes(name + (eligible === "true" ? " sale" : " has no active program")), name);
+  }
+  for (const text of [comparison, guide, index]) {
+    assert.match(text, /get_offers.{0,40}authorized.{0,10}key/i);
+    assert.match(text, /get_alternatives/);
+  }
+  assert.match(comparison, /different shoe/);
+  assert.match(cps, /early access.*qualifying sale.*affiliate_url.*unchanged.*pending credit.*return reverses.*sandbox orders earn no commission/i);
+});
+
+test("public commission claims provide a direct link to eligibility", () => {
+  const story = "agentic-commerce-creators-own-amazon";
+  for (const path of ["", "faq/", "press/", `blog/${story}/`]) {
+    assert.ok(read(`src/app/${path}page.tsx`).includes('routePaths.developersMerchPaz + "#cps"'), path);
+  }
+  assert.ok(read(`content/blog/en/${story}.md`).includes("](/developers/merchpaz#cps)"));
+});
+
+test("Shopify setup links the corrected variant to store checkout and distinguishes a sync from eligibility", () => {
+  const page = read("src/app/merchant-onboarding/page.tsx");
+  assert.match(page, /50 mL offer opens the 30 mL bottle at \$24/);
+  assert.match(page, /50 mL offer opens \/products\/serum\?variant=501 at \$36/);
+  assert.match(page, /keep my Shopify checkout/i);
+  assert.match(page, /imported catalog data.*cannot guarantee a recommendation or enable automated checkout/);
+  assert.ok(page.includes("https://merchant.pivota.cc/agents#shopify-variants"));
+});

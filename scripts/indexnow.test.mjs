@@ -1,6 +1,7 @@
 // node --test scripts/indexnow.test.mjs
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { readFileSync } from "node:fs";
 import { changedUrls, onHost, parseSitemap, readKey } from "./indexnow.mjs";
 
 const truncate = (xml) => xml.slice(0, Math.floor(xml.length / 2));
@@ -49,6 +50,21 @@ test("refuses an incomplete new sitemap", () => {
 test("a different date format for the same instant is not a change", () => {
   const reformatted = after.replaceAll("T00:00:00.000Z", "");
   assert.deepEqual(changedUrls(after, reformatted), []);
+});
+
+test("updates to the guide, home and product-link pages are visible after a same-day release", () => {
+  const source = readFileSync(new URL("../src/app/sitemap.ts", import.meta.url), "utf8");
+  const revisions = new Map([...source.matchAll(/^  (\[routePaths\.agents\]|"[^"]+"): "([^"]+)"/gm)]
+    .map(([, key, stamp]) => [key === "[routePaths.agents]" ? "/agents" : JSON.parse(key), stamp]));
+  const paths = ["/agents", "/", "/developers/first-call"];
+  const initial = "2026-12-26T00:00:00.000Z";
+  const urls = paths.map(path => "https://pivota.cc" + path);
+  const next = sitemap(paths.map((path, i) => {
+    const stamp = revisions.get(path);
+    assert.ok(Date.parse(stamp) > Date.parse(initial), path);
+    return [urls[i], stamp];
+  }));
+  assert.deepEqual(changedUrls(sitemap(urls.map(url => [url, initial])), next), urls);
 });
 
 test("decodes XML entities in <loc>", () => {

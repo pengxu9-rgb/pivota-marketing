@@ -275,6 +275,7 @@ export default function PressPage() {
                 <Link href={routePaths.about} className={textLink}>About Pivota</Link>
                 <Link href={routePaths.caseStudies} className={textLink}>Case studies</Link>
                 <Link href={routePaths.developersProtocols} className={textLink}>Payment support</Link>
+                <Link href={routePaths.developersMerchPaz + "#cps"} className={textLink}>Commission eligibility</Link>
                 <Link href={routePaths.developersVerify} className={textLink}>Verify Pivota</Link>
               </div>
             </div>

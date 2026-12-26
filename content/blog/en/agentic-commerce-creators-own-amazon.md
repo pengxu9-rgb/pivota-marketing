@@ -5,13 +5,13 @@ description: "How creator agents can match a recommendation to a merchant offer,
 date: 2025-12-05
 author: "Pivota Team"
 tags: ["Agentic Commerce", "Creators", "Influencers", "KOLs", "Monetization", "AI Agents"]
-updated: 2026-12-12
+updated: 2026-12-26
 ogImage: /og-shoppable-web.png
 ---
 
 **By Pivota Marketing**
 
-**Updated 12 December 2026.** A creator’s AI agent can use [MerchPaz](/#merchpaz) to find the exact product featured in a tutorial and compare merchant offers. A qualifying purchase earns the referring platform a cost-per-sale commission. At supported stores, [AgenPaz](/#agenpaz) places the order once the buyer approves it.
+**Updated 26 December 2026.** A creator’s AI agent can use [MerchPaz](/#merchpaz) to find the exact product featured in a tutorial and compare merchant offers. In early access, a participating platform can earn a [cost-per-sale commission](/developers/merchpaz#cps) on a qualifying referral. At supported stores, [AgenPaz](/#agenpaz) places the order once the buyer approves it.
 
 For the last two decades, Amazon has done one big thing extremely well:
 

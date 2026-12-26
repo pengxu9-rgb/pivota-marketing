@@ -14,7 +14,17 @@
 
 ## Can I use AgenPaz with my own catalog?
 
-Yes. Keep your search and recommendations. In production, use `prepare_purchase` to check the store’s product page and the selected option. For a first test, [simulate a purchase](https://pivota.cc/developers/first-call#checkout) with a verified sandbox item. The simulation creates no merchant order.
+Yes. Keep your search and recommendations. In production, use `prepare_purchase` to check the store’s product URL and selected variant. If the item is ineligible, offer the store page instead. Once a purchase starts, follow that order to avoid duplicate charges.
+
+For a first test, [simulate a purchase](https://pivota.cc/developers/first-call#checkout) with a verified sandbox item. The simulation creates no merchant order.
+
+## How can an AI agent compare offers across stores?
+
+Search the public MCP catalog without a key. For the same shoe in the same color and size, use `get_offers` with an authorized key. Exclude sold-out offers before comparing prices. Use `get_alternatives` for a different model. [Compare two sellers](https://pivota.cc/developers/merchpaz#api)
+
+## Can I keep my Shopify checkout?
+
+Yes. Connect your catalog and direct shoppers to your product pages. After sync, check that a 50 mL offer opens the 50 mL bottle at the right price. Automated checkout is a separate step. [See the Shopify example](https://pivota.cc/merchant-onboarding)
 
 ## Where is live checkout available?
 
@@ -26,7 +36,7 @@ Only the buyer can approve the store, items, delivery details and maximum charge
 
 ## Can my app earn a commission?
 
-MerchPaz offers cost-per-sale commissions in early access. Eligibility depends on the program and the sale. Preserve referral links exactly and rank offers by the shopper’s needs. Sandbox orders earn nothing. [Check eligibility](https://pivota.cc/developers/merchpaz#cps) or [try a referral example](https://pivota.cc/developers/merchpaz#attribution).
+MerchPaz offers cost-per-sale commissions in early access. Eligibility depends on the program and the sale. Preserve referral links exactly and rank offers by the shopper’s needs. A return can reverse credit. Sandbox orders earn nothing. [Check eligibility](https://pivota.cc/developers/merchpaz#cps) or [try a referral example](https://pivota.cc/developers/merchpaz#attribution).
 
 ## How do we propose a partnership?
 

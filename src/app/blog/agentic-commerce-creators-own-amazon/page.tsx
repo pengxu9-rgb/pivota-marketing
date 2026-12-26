@@ -31,7 +31,7 @@ const articleJsonLd = {
   headline: "Creator agents still need a merchant gateway",
   description,
   datePublished: "2025-12-05",
-  dateModified: "2026-12-12",
+  dateModified: "2026-12-26",
   author: { "@type": "Organization", name: "Pivota Marketing" },
   publisher: {
     "@type": "Organization",
@@ -72,10 +72,11 @@ export default function CreatorsOwnAmazonPost() {
           </p>
 
           <p>
-            <strong>Updated 12 December 2026.</strong> A creator’s AI agent can use{" "}
+            <strong>Updated 26 December 2026.</strong> A creator’s AI agent can use{" "}
             <Link href="/#merchpaz">MerchPaz</Link> to find the exact product featured in a tutorial
-            and compare merchant offers. A qualifying purchase earns the referring platform a
-            cost-per-sale commission. At supported stores, <Link href="/#agenpaz">AgenPaz</Link>{" "}
+            and compare merchant offers. In early access, a participating platform can earn a{" "}
+            <Link href={routePaths.developersMerchPaz + "#cps"}>cost-per-sale commission</Link> on a
+            qualifying referral. At supported stores, <Link href="/#agenpaz">AgenPaz</Link>{" "}
             places the order once the buyer approves it.
           </p>
 

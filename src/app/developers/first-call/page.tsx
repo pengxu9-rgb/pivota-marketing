@@ -14,7 +14,7 @@ import styles from "../../home.module.css";
 export const metadata = buildMarketingMetadata({
   title: "First API call and sandbox checkout | Pivota",
   description:
-    "Choose a checkout or discovery integration, simulate a buyer-approved purchase, and see the checks that open live AgenPaz purchases.",
+    "Turn a store product URL into a buyer-approved order with AgenPaz. Check the variant, handle ineligible items and simulate a purchase with a verified test item.",
   path: routePaths.developersFirstCall,
 });
 
@@ -175,29 +175,51 @@ export default function DevelopersFirstCallPage() {
             It is plain text, needs no sign-in and covers every field, order state and error.
           </p>
           <div className="mt-8 grid gap-6 md:grid-cols-2">
-            <section id="product-link" className="rounded-xl border border-border p-6">
-              <h2 className="text-xl font-semibold">I already have a product link</h2>
+            <section id="product-link" className="min-w-0 rounded-xl border border-border p-6">
+              <h2 className="text-xl font-semibold">How can my app buy from a product URL?</h2>
               <p className="mt-3 leading-7 text-muted-foreground">
-                Keep your existing catalog and recommendations. AgenPaz starts with the store’s own
-                product page and the exact variant. The buyer reviews and approves,
-                then your app follows the same purchase to confirmation.
+                Keep your catalog and recommendations. AgenPaz can check the store’s product page
+                and place an eligible order after buyer approval.
               </p>
+              <p className="mt-4 text-sm font-medium">Example · One Retro Runner, Orange / Cream, US 9</p>
+              <code className="mt-1 block break-all text-sm text-muted-foreground">https://stride.example/products/retro-runner?variant=901</code>
+              <ol className="mt-3 list-decimal space-y-2 pl-5 text-[15px] leading-6 text-muted-foreground">
+                <li>In production, use your key and buyer token with <code>prepare_purchase</code>.
+                  Check variant 901, quantity 1 and the US market. Suppose the store confirms US 9
+                  at $22 before shipping and tax. If the item is ineligible, stop here and offer the store page instead.</li>
+                <li>Confirm the selection with the buyer. Call <code>start_purchase</code> once,
+                  save the order ID and pass the latest private approval link unchanged.
+                  Only the buyer can approve the maximum charge.</li>
+                <li>Follow that ID with <code>get_order</code>. Report the order as placed only
+                  at <code>completed</code>. While it’s pending, keep checking the same order.
+                  Don’t send the buyer to another checkout.</li>
+              </ol>
               <p className="mt-3 text-sm leading-6 text-muted-foreground">
-                The sandbox walkthrough below uses a verified test item, not an arbitrary product URL.
-                In production, <code>prepare_purchase</code> tells you whether we can buy an item.
-                You don’t need to send us store names or a list of URLs.
+                This URL is fictional. The sandbox uses a verified test item.
               </p>
               <div className={styles.actions}>
                 <a className={styles.primary} href="#checkout">Simulate a purchase <ArrowRight aria-hidden /></a>
                 <a href="#go-live">See how to go live</a>
               </div>
             </section>
-            <section className="rounded-xl border border-border p-6">
-              <h2 className="text-xl font-semibold">I need to find a product</h2>
+            <section className="min-w-0 rounded-xl border border-border p-6">
+              <h2 className="text-xl font-semibold">How do I find the right product first?</h2>
               <p className="mt-3 leading-7 text-muted-foreground">
-                Search the sandbox catalog or use MerchPaz to compare offers for the same item.
-                Discovery does not require live checkout access.
+                Use MerchPaz for product discovery and offer comparison. You can search the public
+                MCP catalog without an API key. Discovery does not require live checkout access.
               </p>
+              <ol className="mt-4 list-decimal space-y-2 pl-5 text-[15px] leading-6 text-muted-foreground">
+                <li>Call <code>search_catalog</code> and read <code className="break-all">result.structuredContent.products</code>.
+                  Ask the shopper to choose the product and variant.</li>
+                <li>For another shoe, try <code>get_alternatives</code>. For another seller
+                  of the same shoe, use <code>get_offers</code> with an authorized key.</li>
+                <li>Check stock and price for the exact size before recommending a seller.
+                  A catalog match alone cannot confirm checkout eligibility.</li>
+              </ol>
+              <details className="mt-4">
+                <summary className="cursor-pointer font-medium text-primary">Try a public search without a key</summary>
+                <div className="mt-3"><McpExample name="Public search_catalog" command={publicSearch} /></div>
+              </details>
               <div className={styles.actions}>
                 <a className={styles.primary} href="#sandbox">Try catalog search <ArrowRight aria-hidden /></a>
                 <Link href={routePaths.developersMerchPaz}>Compare offers</Link>
@@ -426,15 +448,6 @@ export default function DevelopersFirstCallPage() {
                 uses <code>commerce.mcp.pivota.cc</code>. Live purchases open after the go-live checks above.
               </p>
               <McpExample name="Production search_catalog" command={portalSearch} />
-            </details>
-            <details className="group py-4">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-2 font-semibold text-foreground">
-                Try a public search without a key <ChevronDown className="size-4 group-open:rotate-180" aria-hidden />
-              </summary>
-              <div className="mt-4">
-                <p className="mb-3">Read the product list in <code>result.structuredContent.products</code> on the public endpoint.</p>
-                <McpExample name="Public search_catalog" command={publicSearch} />
-              </div>
             </details>
             <details className="group py-4">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-2 font-semibold text-foreground">

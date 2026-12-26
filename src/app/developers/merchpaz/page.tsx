@@ -13,7 +13,7 @@ import styles from "../../home.module.css";
 import OfferDemo from "./OfferDemo";
 
 export const metadata = buildMarketingMetadata({
-  title: "MerchPaz for developers | Offer comparison and referrals",
+  title: "MerchPaz | Offer comparison and commission eligibility",
   description: "Compare offers for the same variant, recommend a seller and simulate a referral. Try MerchPaz with a sandbox key and learn how qualifying sales earn commission.",
   path: routePaths.developersMerchPaz,
 });
@@ -77,9 +77,20 @@ export default function MerchPazGuide() {
         <section id="api" className="grid gap-8 py-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16 lg:py-16">
           <div>
             <p className={styles.eyebrow}>Sandbox API</p>
-            <h2 className="text-3xl font-semibold tracking-tight">Compare real catalog results.</h2>
+            <h2 className="text-3xl font-semibold tracking-tight">How can a shopping agent compare the same item across stores?</h2>
             <div className="mt-4 space-y-4 leading-7 text-zinc-600">
-              <p><Link className="font-medium text-primary hover:underline" href={routePaths.developersFirstCall}>Get a test key</Link> and
+              <p>Use <code>get_offers</code> with an authorized MCP key to compare sellers of the same product.
+                Check each offer against the shopper’s exact variant. Public <code>search_catalog</code> and
+                {" "}<code>get_alternatives</code> need no key.</p>
+              <div className="rounded-xl bg-zinc-50 p-5 text-[15px] leading-6">
+                <h3 className="font-semibold text-foreground">Example · Retro Runner, Orange / Cream, US 9</h3>
+                <p className="mt-2">Both fictional sellers have this size. Stride Supply offers it for $22 with delivery in four days.
+                  City Sport offers it for $26 with delivery in two days. Choose Stride for price or City for a two-day deadline.
+                  If Stride sells out, exclude its $22 offer.</p>
+                <p className="mt-2">A $19 Sprint Lite is a different shoe. Show it separately with
+                  {" "}<code>get_alternatives</code> if the shopper wants other models.</p>
+              </div>
+              <p><Link className="font-medium text-primary hover:underline" href={routePaths.developersFirstCall + "#sandbox"}>Get a test key</Link> and
                 set <code>SANDBOX_AGENT_KEY</code> locally. These requests need no buyer token.
                 Use <code>tools/list</code> to check tool access.</p>
               <p>Stop on a JSON-RPC error, <code>result.isError</code> or a missing
@@ -114,16 +125,20 @@ export default function MerchPazGuide() {
         <section id="cps" className="grid gap-6 border-t border-border py-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
           <div>
             <p className={styles.eyebrow}>CPS · Early access</p>
-            <h2 className="text-3xl font-semibold tracking-tight">How does my agent get credit?</h2>
+            <h2 className="text-3xl font-semibold tracking-tight">Can a shopping assistant earn a commission?</h2>
           </div>
           <div className="space-y-4 leading-7 text-zinc-600">
-            <p>Confirm the merchant’s program is active and check your agreement for eligible sales and your share of net commission.
-              Rank offers by shopper needs. A lower price or faster delivery may come from a seller outside the program.</p>
+            <p>Yes. MerchPaz offers cost-per-sale commissions in early access. Your platform needs an active
+              merchant program and a qualifying sale. Your agreement sets the eligibility rules and share of net commission.
+              Rank offers by shopper needs, even if the best offer pays no commission.</p>
             <p>For a live referral, use your own production key and pass the returned <code>affiliate_url</code> unchanged.
               Record the agent, time, seller, product and variant alongside any recommendation and order references.
               Keep secrets and buyer tokens out of attribution records.</p>
-            <p>Check <a className="font-medium text-primary hover:underline" href="https://developer.pivota.cc/earnings">Earnings</a> for
-              program availability and credit status. Returns and cancellations can reverse credit. Sandbox orders earn no commission.</p>
+            <p>In the <a className="font-medium text-primary underline" href="#attribution">fictional referral example</a>,
+              a qualifying Stride Supply sale through the original link earns pending credit. A return reverses it.
+              City Sport has no active program. Sandbox orders earn no commission.</p>
+            <p>Check <a className="font-medium text-primary underline" href="https://developer.pivota.cc/earnings">Earnings</a> for
+              program availability and credit status, or <Link className="font-medium text-primary underline" href="/#contact">discuss a channel partnership</Link>.</p>
             <div className={styles.actions}>
               <Link className={styles.primary} href={routePaths.developersFirstCall + "#checkout"}>
                 Try AgenPaz checkout <ArrowRight aria-hidden />
