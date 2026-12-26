@@ -3,15 +3,15 @@ import { routePaths } from "@/lib/marketing";
 // Press announcements and case-study facts. Every statement here must trace to a linked
 // primary source; partner wording is summarised, not extended. Newest announcement first.
 
-export const pressIndexModifiedIso = "2026-12-12";
-export const pressIndexUpdatedLabel = "12 December 2026";
+export const pressIndexModifiedIso = "2026-12-26";
+export const pressIndexUpdatedLabel = "26 December 2026";
 
 export const founder = { name: "Peng Xu", jobTitle: "Founder and CEO" } as const;
 
 export const pressEmail = "contact@pivota.cc";
 
 export const companyDescription =
-  "Pivota makes the web shoppable for AI agents. Its commerce graph and decision layer, MerchPaz, helps agents match products to merchant offers and compare prices, availability, and promotions. Agent platforms earn commissions on qualifying sales. AgenPaz automates checkout at participating stores after the buyer approves each order and its spending limit. It brings Visa Intelligent Commerce and Mastercard Agent Pay tokens into one integration and supports digital wallets where available.";
+  "Pivota makes the web shoppable for AI agents. Its commerce graph and decision layer, MerchPaz, helps agents match products to merchant offers and compare prices, availability, and promotions. Participating agent platforms can earn commissions on qualifying sales through early access programs. AgenPaz automates checkout at participating stores after the buyer approves each order and its spending limit. It brings Visa Intelligent Commerce and Mastercard Agent Pay tokens into one integration and supports digital wallets where available.";
 
 export type PressLink = { label: string; href: string };
 

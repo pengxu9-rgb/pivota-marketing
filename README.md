@@ -46,3 +46,7 @@ Each deploy tells IndexNow search engines (Bing, Yandex, Seznam, Naver and other
 - The key is public by design and lives in `public/<key>.txt`, where `<key>` is 32 lowercase hex characters (served at `https://pivota.cc/<key>.txt`). Keep exactly one such file.
 - One-off submission: `node scripts/indexnow.mjs urls https://pivota.cc/page …` (add `--dry-run` to preview).
 - Tests: `node --test scripts/indexnow.test.mjs` (also run by `build.yml` on every PR).
+
+## Discovery and partner activation
+
+[Run the weekly report](docs/partner-report.md) to compare named and unbranded search results, AI citations, seven-day portal activation and reviewed channel inquiries. Run `node --test scripts/*.test.mjs tests/*.test.mjs` to test the reporting rules and public guides offline.
