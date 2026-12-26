@@ -481,6 +481,11 @@ export default function DevelopersFirstCallPage() {
                 OAuth alone cannot start this pilot. Follow the buyer approval URL and poll
                 <code> get_checkout</code> for confirmation.
               </p>
+              <p className="mt-3">
+                Keep the same session ID throughout checkout. With <code>X-Agent-User-JWT</code>,
+                sign it in the <code>sid</code> claim. If your OAuth token has no session claim,
+                send the ID in the <code>Mcp-Session-Id</code> header on every checkout call.
+              </p>
             </details>
           </div>
         </section>

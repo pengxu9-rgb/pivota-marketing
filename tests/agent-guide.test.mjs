@@ -18,7 +18,22 @@ test("the starting points cover all three guides and retain the detailed develop
   }
 });
 
-test("every local guide link and section resolves to a public destination", () => {
+test("integration choices link to both public portals and the guide list offers their Markdown", () => {
+  const lines = guide.split("\n");
+  const choices = lines.filter(line => line.startsWith("| "));
+  const resources = lines.filter(line => line.startsWith("- "));
+  for (const host of ["developer.pivota.cc", "merchant.pivota.cc"]) {
+    const url = `https://${host}/agents`;
+    assert.ok(choices.some(row => row.includes(`](${url})`)), url);
+    assert.ok(resources.some(item => item.includes(`](${url}.md)`)), url + ".md");
+  }
+});
+
+test("guide links use public portal destinations and existing local pages and sections", () => {
+  const portalLinks = new Set([
+    "https://developer.pivota.cc/agents", "https://developer.pivota.cc/agents.md", "https://developer.pivota.cc/llms.txt",
+    "https://merchant.pivota.cc/agents", "https://merchant.pivota.cc/agents.md", "https://merchant.pivota.cc/signup",
+  ]);
   const pages = new Map([
     ["/", read("src/components/ContactSection.tsx")],
     ["/developers/first-call", firstCall],
@@ -28,10 +43,11 @@ test("every local guide link and section resolves to a public destination", () =
   assert.ok(links.length > 0);
   for (const [, href] of links) {
     const url = new URL(href);
-    if (url.protocol === "mailto:") continue;
-    assert.equal(url.protocol, "https:");
+    if (href === "mailto:contact@pivota.cc" || portalLinks.has(href)) continue;
+    assert.equal(url.origin, "https://pivota.cc", href);
+    assert.ok(!url.username && !url.password && !url.search, href);
     assert.doesNotMatch(url.pathname, /^\/(dashboard|share|orders|api-keys)\b/);
-    if (url.hostname !== "pivota.cc" || url.pathname === "/llms.txt") continue;
+    if (url.pathname === "/llms.txt") continue;
     const page = pages.get(url.pathname) ?? read("src/app" + url.pathname + "/page.tsx");
     if (url.hash) assert.ok(page.includes(`id="${url.hash.slice(1)}"`), href);
   }
@@ -53,4 +69,7 @@ test("UCP storefront and agentic pilot credentials are distinguished", () => {
     assert.match(text, /agentic[ _]checkout.{0,30}pilot[\s\S]{0,200}X-Agent-User-JWT/);
     assert.doesNotMatch(text, /(?:requires|needs) OAuth buyer identity/);
   }
+  const ucp = firstCall.split('id="protocol-merchants"')[1].split("</details>")[0];
+  assert.match(ucp, /X-Agent-User-JWT[\s\S]{0,100}<code>sid<\/code>/);
+  assert.match(ucp, /OAuth token has no session claim[\s\S]{0,100}Mcp-Session-Id/);
 });
