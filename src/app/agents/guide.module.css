@@ -1,4 +1,5 @@
 .guide {
+  overflow-wrap: anywhere;
   color: #52525b;
   line-height: 1.75;
 }
@@ -87,6 +88,12 @@
   border-left: 3px solid var(--pv-primary);
   padding-left: 1.25rem;
   color: #302864;
+}
+
+.guide ol {
+  max-width: 49rem;
+  list-style: decimal;
+  padding-left: 1.3rem;
 }
 
 .guide li {

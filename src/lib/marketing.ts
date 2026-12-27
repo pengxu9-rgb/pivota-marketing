@@ -9,6 +9,10 @@ export const developerSignupPath = "https://developer.pivota.cc/signup";
 export const developerSandboxPath = "https://developer.pivota.cc/sandbox";
 export const developerGoLivePath = "https://developer.pivota.cc/go-live";
 export const developerGuidePath = "https://developer.pivota.cc/llms.txt";
+export const developerRestPath = "https://developer.pivota.cc/reference/rest";
+export const developerWebhooksPath = "https://developer.pivota.cc/reference/webhooks";
+export const developerEventsJsonPath = "https://developer.pivota.cc/reference/webhooks.json";
+export const developerOpenApiPath = "https://developer.pivota.cc/developers/openapi.json";
 export const developerLoginPath = "https://developer.pivota.cc/login";
 export const aiReadinessSignupPath = "/merchant/signup/ai-readiness";
 // Public share link of a Pivota-owned demo audit (HoverAir category demo).
@@ -56,7 +60,7 @@ export const routePaths = {
 
 export const homepageTitle = `${siteName} | ${valueProposition}`;
 export const homepageMetaDescription =
-  "Pivota helps AI agents compare offers across stores with MerchPaz and complete eligible purchases with the buyer’s approval through AgenPaz.";
+  "Turn a merchant product link into a buyer-approved order with AgenPaz. Compare sellers, prices and availability for the same item with MerchPaz.";
 export const defaultOgTitle = homepageTitle;
 export const defaultOgDescription = homepageMetaDescription;
 export const defaultOgImage = "/og-shoppable-web.png";
@@ -119,7 +123,7 @@ export const shoppingJourney =
   "MerchPaz helps your agent find the exact item a buyer wants and compare offers across stores. With the buyer’s approval, AgenPaz handles checkout and tracks the order.";
 
 export const commissionEligibility =
-  "MerchPaz attributes qualifying sales to the partner who brought the buyer. This includes eligible AgenPaz orders that start with your own product URL. During early access, confirm that your written agreement and an active merchant program cover the seller, market and route.";
+  "MerchPaz attributes qualifying sales to the partner who brought the buyer. This includes eligible AgenPaz orders that start with your own product URL. During early access, confirm that your written agreement and an active merchant program cover the seller, market and route. Pivota must verify the sale and your attribution separately from order confirmation.";
 
 export const coreAnswerBlock = [
   "Pivota makes the web shoppable for AI agents.",
@@ -175,7 +179,7 @@ export const merchantFaqItems = [
 export const developerFaqItems = [
   {
     question: "We already use Stripe. Where does Pivota fit?",
-    answer: "Keep your existing search and recommendations. MerchPaz helps your agent compare offers for the exact variant across stores. AgenPaz checks a product link, coordinates buyer approval and tracks merchant confirmation. Verify which payment methods and credentials each seller and checkout route support.",
+    answer: "Keep Stripe for your existing checkout. Pilot Pivota when your app recommends another merchant’s product. AgenPaz checks that link, coordinates buyer approval and tracks merchant confirmation. If the item sells out, MerchPaz helps compare offers for the exact variant across stores. Check payment support for each seller and market.",
   },
   {
     question: "Can my app earn commission on purchases from its own product links?",
@@ -207,15 +211,15 @@ export const developerFaqItems = [
   },
   {
     question: "How do I know when a purchase succeeds?",
-    answer: "A checkout link is an invitation for the buyer to review. It does not mean payment succeeded or the merchant accepted the order. Track the original attempt through the API or available verified webhooks. Report a placed order only after merchant confirmation, and report payment as successful only after payment confirmation. If the result is pending, check the same attempt rather than starting another.",
+    answer: "For an AgenPaz purchase, poll get_order with the order ID from start_purchase. Only completed confirms placement. While the order is open, keep checking the same ID to avoid a duplicate charge. A checkout link by itself confirms neither payment nor order placement.",
   },
   {
     question: "What can I track with webhooks?",
-    answer: "Use the events available to your account and checkout route. Merchants handle refunds under their own policies; your app receives cancellation or refund updates only on integrations that expose those events. Verify each webhook signature.",
+    answer: "AgenPaz purchases send no webhooks in production or sandbox. Other supported integrations can subscribe to signed events for order creation, payments, refunds and cancellations. Check the events available to your account and verify each signature.",
   },
   {
     question: "Is there a supported Python SDK?",
-    answer: "Use the REST API. The pivota-agent package on PyPI is unmaintained and points to a retired host.",
+    answer: "Use the published API reference for supported REST integrations and native MCP for AgenPaz purchases. The pivota-agent package on PyPI is unmaintained and points to a retired host.",
   },
 ] as const;
 

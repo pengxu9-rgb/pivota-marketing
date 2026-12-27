@@ -6,8 +6,8 @@ import JsonLd from "@/components/JsonLd";
 import McpExample from "@/components/McpExample";
 import { ProductLogo } from "@/components/ProductLogo";
 import PageChrome from "@/components/PageChrome";
-import { portalSearch, publicSearch, sandboxExamples, sandboxItems } from "@/lib/first-call.mjs";
-import { buildMarketingMetadata, developerGoLivePath, developerGuidePath, developerSandboxPath, developerSignupPath, routePaths } from "@/lib/marketing";
+import { portalSearch, productLinkRequest, publicSearch, sandboxExamples, sandboxItems } from "@/lib/first-call.mjs";
+import { buildMarketingMetadata, developerGoLivePath, developerGuidePath, developerRestPath, developerWebhooksPath, developerSandboxPath, developerSignupPath, routePaths } from "@/lib/marketing";
 import { buildBreadcrumbJsonLd } from "@/lib/schema";
 import styles from "../../home.module.css";
 
@@ -135,7 +135,7 @@ const sandboxSteps = [
     body: (
       <>
         Replace <code>ORDER_ID</code> and use the same buyer. Whenever <code>next_action.action_url</code> is present,
-        give it to the buyer unchanged, whatever the <code>kind</code>. Each answer has a fresh link, so use the newest. Poll after{" "}
+        give it to the buyer unchanged, whatever the <code>kind</code>. Use the newest link for each step. Poll after{" "}
         <code>poll_after_seconds</code> until the status is <code>completed</code>, <code>failed</code>,{" "}
         <code>refused</code> or <code>expired</code>. Only <code>status: completed</code> confirms success.
         Amounts in <code>totals</code> are in minor units: <code>our_price_minor</code>, <code>shipping_minor</code>,{" "}
@@ -168,9 +168,9 @@ export default function DevelopersFirstCallPage() {
         </nav>
         <header className="border-b border-border py-10 lg:py-14">
           <p className={styles.eyebrow}>First API call</p>
-          <h1 className="portal-heading">Choose where to start.</h1>
+          <h1 className="portal-heading">Start with a product link.</h1>
           <p className="mt-5 max-w-3xl leading-7 text-muted-foreground">
-            Building with a coding agent? Give it the{" "}
+            Check the merchant’s product page with AgenPaz. If you need another seller, compare offers with MerchPaz. Give your coding agent the{" "}
             <a className="font-medium text-primary underline" href={developerGuidePath}>full integration guide</a>.
             It is plain text, needs no sign-in and covers every field, order state and error.
           </p>
@@ -183,16 +183,27 @@ export default function DevelopersFirstCallPage() {
               </p>
               <p className="mt-4 text-sm font-medium">Example · One Retro Runner, Orange / Cream, US 9</p>
               <code className="mt-1 block break-all text-sm text-muted-foreground">https://stride.example/products/retro-runner?variant=901</code>
+              <details className="mt-3">
+                <summary className="cursor-pointer font-medium text-primary">View the prepare_purchase request body</summary>
+                <p className="my-3 text-sm leading-6 text-zinc-600">
+                  For production, replace the fictional store and item with the buyer’s selection.
+                  Send the request to <code className="break-all">https://commerce.mcp.pivota.cc/mcp</code> with
+                  {" "}<code>X-Agent-API-Key</code> and <code>X-Agent-User-JWT</code>.
+                </p>
+                <McpExample name="prepare_purchase · Request body" command={productLinkRequest} />
+              </details>
               <ol className="mt-3 list-decimal space-y-2 pl-5 text-[15px] leading-6 text-muted-foreground">
                 <li>In production, use your key and buyer token with <code>prepare_purchase</code>.
                   Check variant 901, quantity 1 and the US market. Suppose the store confirms US 9
                   at $22 before shipping and tax. If the item is ineligible, stop here and offer the store page instead.</li>
-                <li>Confirm the selection with the buyer. Call <code>start_purchase</code> once,
-                  save the order ID and pass the latest private approval link unchanged.
-                  Only the buyer can approve the maximum charge.</li>
-                <li>Follow that ID with <code>get_order</code>. Report the order as placed only
+                <li>Confirm the selection, price and address with the buyer. After consent, call <code>start_purchase</code> once.
+                  Pass the returned <code>consent_version</code> unchanged or use the version of the terms the buyer accepted if none was returned.
+                  Save the order ID even if there is no link yet.</li>
+                <li>Whenever <code>next_action.action_url</code> appears, share the latest link unchanged with the buyer alone.
+                  They may need to add a card first. Only the buyer can approve the maximum charge.</li>
+                <li>Poll <code>get_order</code> for the same order, buyer and session even without a link. Respect <code>poll_after_seconds</code> when provided. Report the order as placed only
                   at <code>completed</code>. While it’s pending, keep checking the same order.
-                  Don’t send the buyer to another checkout.</li>
+                  Don’t send the buyer to another checkout. AgenPaz purchases send no webhooks in production or sandbox.</li>
               </ol>
               <p className="mt-3 text-sm leading-6 text-muted-foreground">
                 This URL is fictional. The sandbox uses a verified test item. In production, your own product
@@ -358,7 +369,7 @@ export default function DevelopersFirstCallPage() {
             </aside>
             <div className="mt-6 flex flex-wrap gap-5 text-sm font-medium text-primary">
               <a className="inline-flex items-center gap-2 hover:underline" href="https://developer.pivota.cc/docs?tab=sandbox">
-                Portal documentation <ArrowRight className="size-4" aria-hidden />
+                Sandbox documentation (sign in) <ArrowRight className="size-4" aria-hidden />
               </a>
               <a className="hover:underline" href="/developers/quickstart.json">Request templates (JSON)</a>
               <a className="hover:underline" href="/developers/sandbox-examples.schema.json">Test item schema</a>
@@ -437,7 +448,8 @@ export default function DevelopersFirstCallPage() {
             <div className="mt-5 flex flex-wrap gap-5 text-sm font-medium text-primary">
               <Link href={routePaths.developersRequestTypes}>Request types</Link>
               <Link href={routePaths.developersAuthWebhooks}>Auth & webhooks</Link>
-              <a href="https://api.pivota.cc/agent/docs/openapi.json">REST reference</a>
+              <a href={developerRestPath}>Public REST reference</a>
+              <a href={developerWebhooksPath}>Public webhook reference</a>
             </div>
           </div>
           <div className="min-w-0 divide-y divide-border border-y border-border text-[15px] leading-7 text-muted-foreground">

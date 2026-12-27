@@ -5,9 +5,10 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import JsonLd from "@/components/JsonLd";
 import McpExample from "@/components/McpExample";
-import { sandboxExamples } from "@/lib/first-call.mjs";
+import { productLinkRequest } from "@/lib/first-call.mjs";
 import {
   buildMarketingMetadata, developerSandboxPath, developerSignupPath, developerLoginPath, routePaths,
+  developerRestPath, developerWebhooksPath, developerOpenApiPath, developerEventsJsonPath,
 } from "@/lib/marketing";
 import { buildBreadcrumbJsonLd, buildSoftwareApplicationJsonLd } from "@/lib/schema";
 import styles from "../home.module.css";
@@ -31,7 +32,7 @@ const requestSnippet = `curl -X POST "https://api.pivota.cc/agent/v1/checkout/in
 const responseSnippet = `A 200 returns intent_id, checkout_url and expires_at.
 The buyer follows checkout_url to review and pay.
 Confirm the order and payment through order reads or
-webhooks before reporting success.
+supported signed events before reporting success.
 Without quote_id the call returns 400 QUOTE_REQUIRED_BEFORE_PURCHASE.
 
 Production REST example. IDs are placeholders.
@@ -40,7 +41,7 @@ For simulated purchases, use the separate MCP sandbox.`;
 export const metadata = buildMarketingMetadata({
   title: "Integrate MerchPaz and AgenPaz | Pivota for developers",
   description:
-    "Add offer recommendations, sales commissions, and buyer-approved checkout to your AI agent. Sign up with Pivota and test the integration in a sandbox.",
+    "Use AgenPaz to turn a product URL into a buyer-approved order. Compare offers with MerchPaz, test checkout and read the public REST and webhook docs.",
   path: routePaths.agentIntegration,
 });
 
@@ -52,9 +53,10 @@ const breadcrumbJsonLd = buildBreadcrumbJsonLd([
 const softwareJsonLd = buildSoftwareApplicationJsonLd({
   name: "Pivota Agent Integration",
   description:
-    "Integrate MerchPaz for offer selection and AgenPaz for buyer-approved orders. Explore Pivota’s MCP tools, REST APIs, and webhooks.",
+    "AgenPaz checks product URLs and tracks buyer-approved orders over MCP. MerchPaz compares offers and attributes qualifying sales. Explore REST and webhooks for supported integrations.",
   path: routePaths.agentIntegration,
   featureList: [
+    "Product URL verification and buyer-approved checkout",
     "REST API integration",
     "Hosted remote MCP endpoint and configuration guidance",
     "Webhook delivery and verification",
@@ -63,10 +65,15 @@ const softwareJsonLd = buildSoftwareApplicationJsonLd({
 });
 
 const docs = [
+  ["AgenPaz product-link example", routePaths.developersFirstCall + "#product-link"],
   ["Agent and partner guide", routePaths.agents],
   ["Developer quickstart", "https://developer.pivota.cc/agents"],
-  ["First API call", routePaths.developersFirstCall],
+  ["REST API reference", developerRestPath],
+  ["Webhook reference", developerWebhooksPath],
+  ["OpenAPI JSON", developerOpenApiPath],
+  ["Webhook event catalog JSON", developerEventsJsonPath],
   ["MerchPaz offers and referrals", routePaths.developersMerchPaz],
+  ["Commission eligibility", routePaths.developersMerchPaz + "#cps"],
   ["AgenPaz sandbox purchase", routePaths.developersFirstCall + "#checkout"],
   ["Go-live steps", routePaths.developersFirstCall + "#go-live"],
   ["Request types", routePaths.developersRequestTypes],
@@ -82,9 +89,15 @@ const docs = [
 
 const steps = [
   {
+    product: "AgenPaz",
+    heading: "Verify a product link",
+    body: "Check the seller, variant, quantity and price with prepare_purchase. Confirm the selection and delivery address with the buyer. If the item is ineligible, offer the store page before starting an order.",
+    link: "See the product-link example", href: routePaths.developersFirstCall + "#product-link",
+  },
+  {
     product: "MerchPaz",
-    heading: "Choose an offer",
-    body: "Compare sellers for one variant. Try changing the buyer’s priority from price to delivery speed, then see how a referral and a return affect commission in a local example.",
+    heading: "Compare sellers when the buyer needs options",
+    body: "A $22 pair of shoes arrives in four days. A $26 pair arrives in two. For a three-day deadline, recommend the faster seller after checking the same size, color and stock.",
     link: "Compare offers", href: routePaths.developersMerchPaz,
   },
   {
@@ -95,7 +108,7 @@ const steps = [
   },
   {
     heading: "Go live",
-    body: "Live purchases open on their own once your agent passes every check. There is no review. AgenPaz buys in the US, Canada, Hong Kong and Japan, in each market’s own currency. Commission programs have separate eligibility.",
+    body: "After the go-live checks, eligible purchases require a verified buyer and supported seller. AgenPaz supports domestic delivery in the US, Canada, Hong Kong and Japan. Check the seller’s payment options for each route.",
     link: "See the go-live steps", href: routePaths.developersFirstCall + "#go-live",
   },
 ] as const;
@@ -110,29 +123,49 @@ export default function AgentIntegrationPage() {
         <section className="grid items-center gap-10 py-10 lg:grid-cols-[1.06fr_1fr] lg:gap-16 lg:py-16">
           <div>
             <p className={styles.eyebrow}>For developers</p>
-            <h1 className="portal-title">Add shopping and checkout to <span className="text-primary">your AI agent.</span></h1>
+            <h1 className="portal-title">Turn a product link into a <span className="text-primary">buyer-approved order.</span></h1>
             <p className="mt-6 max-w-xl text-lg leading-8 text-zinc-600">
-              Start with a test key. Compare offers with MerchPaz and simulate a buyer-approved order with AgenPaz.
+              Already recommending a product? AgenPaz checks the merchant’s link, handles eligible checkout
+              with buyer approval and tracks the order. The item can be outside Pivota’s catalog.
+            </p>
+            <p className="mt-4 max-w-xl leading-7 text-zinc-600">
+              Keep Stripe for your existing checkout. Pilot Pivota with a product another store sells.
+              If that seller runs out, use MerchPaz to compare offers for the same variant across stores.
             </p>
             <div className={styles.actions}>
-              <Link href={routePaths.developersFirstCall} className={styles.primary}>Start in the sandbox <ArrowRight aria-hidden /></Link>
-              <Link href={routePaths.developersMerchPaz}>Try an example</Link>
+              <Link href={routePaths.developersFirstCall + "#product-link"} className={styles.primary}>Start with a link <ArrowRight aria-hidden /></Link>
+              <Link href={routePaths.developersFirstCall + "#checkout"}>Simulate checkout</Link>
             </div>
           </div>
-          <div className="space-y-4">
+          <div className="min-w-0 space-y-4">
             <p className="text-[15px] leading-6 text-zinc-600">
-              <a href={developerSignupPath} className="font-medium text-primary hover:underline">Register your agent</a>,
-              then <a href={developerSandboxPath} className="font-medium text-primary hover:underline">open Sandbox</a>.
-              Save the separate <code>ak_test_</code> key as <code>SANDBOX_AGENT_KEY</code> in your terminal.
+              Example native MCP request with a fictional store. In production, send your agent key
+              and verified buyer token to <code>https://commerce.mcp.pivota.cc/mcp</code>.
+              This check places no order.
             </p>
-            <McpExample name="Sandbox search_catalog" command={sandboxExamples.search} />
-            <p className="text-sm leading-6 text-zinc-600">No key yet? <Link className="font-medium text-primary hover:underline" href={routePaths.developersVerify}>Try four public tools</Link> without registering.</p>
+            <McpExample name="prepare_purchase · Request body" command={productLinkRequest} />
+            <p className="text-sm leading-6 text-zinc-600">
+              After consent, call <code>start_purchase</code> once. Whenever <code>next_action.action_url</code> appears,
+              share the latest link unchanged with the buyer alone. Poll <code>get_order</code> for the same order
+              even without a link, until you reach a final status.
+              Only <code>completed</code> confirms placement.
+            </p>
+            <p className="text-sm leading-6 text-zinc-600">
+              To test, <a href={developerSignupPath} className="font-medium text-primary hover:underline">register your agent</a> and
+              get a separate <a href={developerSandboxPath} className="font-medium text-primary hover:underline">sandbox key</a>.
+              Simulate checkout with a verified test item in place of the fictional link.
+            </p>
           </div>
         </section>
 
         <section className="grid gap-10 border-y border-border py-14 lg:grid-cols-[1fr_1.45fr] lg:gap-20 lg:py-20">
           <div>
-            <h2 className="portal-heading max-w-md">From discovery to checkout.</h2>
+            <h2 className="portal-heading max-w-md">Build your first purchase flow.</h2>
+            <p className="mt-5 max-w-md leading-7 text-zinc-600">
+              Can you earn from links you already have? Yes, if your written agreement and an active merchant
+              program cover your seller, market and route. MerchPaz verifies attribution separately from
+              AgenPaz order confirmation. <Link className="text-primary underline" href={routePaths.developersMerchPaz + "#cps"}>Check commission eligibility</Link>.
+            </p>
             <Link className="mt-7 inline-flex items-center gap-2 font-medium text-primary hover:underline" href={routePaths.developersProtocols}>
               Protocols and payment support <ArrowRight size={16} aria-hidden />
             </Link>
@@ -157,15 +190,16 @@ export default function AgentIntegrationPage() {
 
         <section className="grid gap-10 py-14 lg:grid-cols-[1fr_1.25fr] lg:gap-20 lg:py-20">
           <div className="space-y-6 leading-7 text-zinc-600">
-            <p className="font-semibold text-primary">Production REST example</p>
+            <p className="font-semibold text-primary">Production REST for authorized merchants</p>
             <h2 className="portal-heading text-foreground">Create a hosted checkout link</h2>
             <p>
-              First request a quote using <code>POST /agent/v1/quotes/preview</code>.
+              This is a separate integration. AgenPaz purchases use native MCP and <code>get_order</code> polling.
+              For a REST checkout intent, first request a quote using <code>POST /agent/v1/quotes/preview</code>.
               Pass the returned <code>quote_id</code> when creating a checkout intent.
               The buyer follows the link and pays on the merchant’s page.
             </p>
             <p>
-              For this REST flow an API key is sufficient. Include <code>X-Agent-User-JWT</code> to
+              Use a key authorized for that merchant. Include <code>X-Agent-User-JWT</code> to
               associate the order with a signed-in user. Checkout via MCP or UCP requires a verified buyer.
             </p>
             <p>
@@ -176,8 +210,11 @@ export default function AgentIntegrationPage() {
               <Link href={routePaths.developersFirstCall + "#checkout"} className="inline-flex items-center gap-2 hover:underline">
                 Test a sandbox order <ArrowRight size={16} aria-hidden />
               </Link>
-              <a href="https://api.pivota.cc/agent/docs/openapi.json" className="inline-flex items-center gap-2 hover:underline">
-                REST reference <ArrowUpRight size={16} aria-hidden />
+              <a href={developerRestPath} className="inline-flex items-center gap-2 hover:underline">
+                Public REST reference <ArrowUpRight size={16} aria-hidden />
+              </a>
+              <a href={developerWebhooksPath} className="inline-flex items-center gap-2 hover:underline">
+                Public webhook reference <ArrowUpRight size={16} aria-hidden />
               </a>
             </div>
           </div>
@@ -196,8 +233,9 @@ export default function AgentIntegrationPage() {
               MCP client that supports OAuth. Verify tool availability before relying on checkout or order actions.
             </p>
             <p className="text-zinc-600">
-              In the developer portal, manage API keys, review usage and order activity,
-              configure webhook destinations and inspect delivery attempts.
+              Read REST and webhook documentation without signing in. Sign in to manage keys,
+              configure supported webhook destinations or inspect private delivery attempts.
+              AgenPaz purchases send no webhooks in production or sandbox.
             </p>
             <div className="flex flex-wrap gap-5 font-medium text-primary">
               <a className="hover:underline" href={developerLoginPath}>Developer login</a>

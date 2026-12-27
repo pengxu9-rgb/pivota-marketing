@@ -67,9 +67,12 @@ export default function MerchPazGuide() {
           <div className="leading-7 text-zinc-600">
             <p>Change the shopper’s priority, then simulate a sale to see who gets credit.
               These two stores and their offers are fictional.</p>
-            <a className="mt-3 inline-flex items-center gap-2 font-medium text-primary hover:underline" href="#api">
-              Try the sandbox API <ArrowRight size={16} aria-hidden />
-            </a>
+            <nav className="mt-3 flex flex-wrap gap-x-5 gap-y-3 font-medium text-primary" aria-label="MerchPaz guide">
+              <a className="inline-flex items-center gap-2 hover:underline" href="#cps">
+                Check commission rules <ArrowRight size={16} aria-hidden />
+              </a>
+              <a className="hover:underline" href="#api">Try the sandbox API</a>
+            </nav>
           </div>
         </div>
         <OfferDemo />
@@ -122,38 +125,70 @@ export default function MerchPazGuide() {
           </ol>
         </section>
 
-        <section id="cps" className="grid gap-6 border-t border-border py-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
-          <div>
-            <p className={styles.eyebrow}>Cost per sale (CPS) · Early access</p>
-            <h2 className="text-3xl font-semibold tracking-tight">Can a shopping assistant earn a commission?</h2>
-          </div>
-          <div className="space-y-4 leading-7 text-zinc-600">
-            <p>Yes. {commissionEligibility}</p>
-            <p><strong>Your own product link.</strong> Check the merchant’s{" "}
-              <Link className="font-medium text-primary underline" href={routePaths.developersFirstCall + "#product-link"}>product URL with AgenPaz</Link>.
-              Order confirmation alone does not establish credit. Pivota verifies the qualifying sale and the referring
-              partner separately. Standard AgenPaz checkout removes third-party affiliate tracking.</p>
-            <p><strong>Referral to store checkout.</strong> Pass the returned <code>affiliate_url</code> unchanged.
-              A click alone earns nothing. Choose the route before starting a purchase.</p>
-            <p>For live purchases and referrals, use your own production key. Record the agent, time, seller,
-              product and variant alongside any recommendation and order references. Keep secrets and buyer
-              tokens out of attribution records.</p>
-            <p>Your agreement sets your share of net commission. Resolve overlapping claims with Pivota and count each qualifying sale once.
-              Returns and cancellations can reverse credit.
-              Rank offers by shopper needs even when the best offer pays no commission.
-              Disclose any commission relationship beside the offer.</p>
-            <p>In the <a className="font-medium text-primary underline" href="#attribution">fictional referral example</a>,
-              a qualifying Stride Supply sale through the original link earns pending credit. A return reverses it.
-              City Sport has no active program. Sandbox orders earn no commission.</p>
-            <p>Review the <a className="font-medium text-primary underline" href="https://developer.pivota.cc/earnings">Earnings guide</a> or{" "}
-              <Link className="font-medium text-primary underline" href="/#contact">discuss a partnership</Link>.
-              Choose “Channel partner” and share a public product URL, market and checkout route.</p>
-            <div className={styles.actions}>
-              <Link className={styles.primary} href={routePaths.developersFirstCall + "#checkout"}>
-                Try AgenPaz checkout <ArrowRight aria-hidden />
-              </Link>
-              <a href={developerSandboxPath}>Open sandbox</a>
+        <section id="cps" className="border-t border-border py-10 [overflow-wrap:anywhere]">
+          <p className={styles.eyebrow}>Cost per sale (CPS) · Early access</p>
+          <h2 className="text-3xl font-semibold tracking-tight">Can a shopping assistant earn a commission?</h2>
+          <p className="mt-4 max-w-3xl leading-7 text-zinc-600">Yes. {commissionEligibility}</p>
+
+          <table className="my-7 w-full table-fixed text-left text-sm leading-6 text-zinc-600 md:text-base">
+            <caption className="pb-3 text-left text-lg font-semibold text-foreground">Choose a route before starting a purchase</caption>
+            <thead className="border-y border-border bg-[var(--pv-primary-50)] text-foreground">
+              <tr>
+                <th scope="col" className="w-[29%] p-2 md:p-4">Route</th>
+                <th scope="col" className="p-2 md:p-4">What to send</th>
+                <th scope="col" className="p-2 md:p-4">When credit applies</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-border border-b border-border align-top">
+              <tr>
+                <th scope="row" className="p-2 font-medium text-foreground md:p-4">Your own product link</th>
+                <td className="p-2 md:p-4">
+                  Send the final <Link className="text-primary underline" href={routePaths.developersFirstCall + "#product-link"}>merchant product URL to AgenPaz</Link>.
+                  Your app can supply a link it already found.
+                </td>
+                <td className="p-2 md:p-4">
+                  Pivota verifies a qualifying sale from your integration. Order confirmation alone does not establish credit.
+                  Standard AgenPaz checkout removes third-party affiliate tracking.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" className="p-2 font-medium text-foreground md:p-4">Referral to store checkout</th>
+                <td className="p-2 md:p-4">Pass the returned <code>affiliate_url</code> unchanged. Keep all tracking parameters.</td>
+                <td className="p-2 md:p-4">The buyer completes a qualifying sale at the store and Pivota verifies attribution. A click alone earns nothing.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div className="grid gap-6 lg:grid-cols-2 lg:gap-14">
+            <div className="space-y-4 leading-7 text-zinc-600">
+              <h3 className="text-xl font-semibold text-foreground">What does the agreement cover?</h3>
+              <p>Confirm your share of net commission, attribution window, approval period, payout timing and any minimum
+                for each route. A store referral agreement can have different terms from a direct AgenPaz purchase.</p>
+              <p>For live purchases and referrals, use your own production key. Record the agent, time, seller,
+                product and variant alongside any recommendation and order references. Keep secrets and buyer
+                tokens out of attribution records.</p>
+              <p>Resolve overlapping claims with Pivota and count each qualifying sale once.
+                Rank offers by shopper needs even when the best offer pays no commission.
+                Disclose any commission relationship beside the offer.</p>
             </div>
+            <div className="space-y-4 leading-7 text-zinc-600">
+              <h3 className="text-xl font-semibold text-foreground">Which sales qualify?</h3>
+              <p>Suppose your app already has the link for the $22 shoes at Stride Supply.
+                If the program covers your AgenPaz route and Pivota verifies the sale and attribution,
+                the order can earn commission. If only store referrals are covered, that AgenPaz order earns nothing.</p>
+              <p>In the <a className="font-medium text-primary underline" href="#attribution">fictional referral example</a>,
+                a qualifying Stride Supply sale through the original link earns pending credit. A return reverses it.
+                Cancellations can also reverse credit. City Sport has no active program. Sandbox orders earn no commission.</p>
+              <p>Review <a className="font-medium text-primary underline" href="https://developer.pivota.cc/earnings">Earnings (sign in)</a> or{" "}
+                <Link className="font-medium text-primary underline" href="/#contact">request terms for your route</Link>.
+                Choose “Channel partner” and share a public product URL, market and checkout route.</p>
+            </div>
+          </div>
+          <div className={styles.actions}>
+            <Link className={styles.primary} href={routePaths.developersFirstCall + "#checkout"}>
+              Try AgenPaz checkout <ArrowRight aria-hidden />
+            </Link>
+            <a href={developerSandboxPath}>Open sandbox</a>
           </div>
         </section>
       </main>
