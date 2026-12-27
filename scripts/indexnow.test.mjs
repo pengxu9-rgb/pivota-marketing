@@ -52,12 +52,15 @@ test("a different date format for the same instant is not a change", () => {
   assert.deepEqual(changedUrls(after, reformatted), []);
 });
 
-test("updates to the guide, home and product-link pages are visible after a same-day release", () => {
+test("the sitemap exposes all updated partner commission pages for recrawling", () => {
   const source = readFileSync(new URL("../src/app/sitemap.ts", import.meta.url), "utf8");
   const revisions = new Map([...source.matchAll(/^  (\[routePaths\.agents\]|"[^"]+"): "([^"]+)"/gm)]
     .map(([, key, stamp]) => [key === "[routePaths.agents]" ? "/agents" : JSON.parse(key), stamp]));
-  const paths = ["/agents", "/", "/developers/first-call"];
-  const initial = "2026-12-26T00:00:00.000Z";
+  const paths = [
+    "/agents", "/", "/developers/first-call", "/developers/merchpaz", "/faq", "/about", "/merchants",
+    "/merchant-gateway-for-agent-native-commerce", "/how-pivota-works", "/decisions-and-execution", "/blog",
+  ];
+  const initial = "2026-12-26T15:07:02Z";
   const urls = paths.map(path => "https://pivota.cc" + path);
   const next = sitemap(paths.map((path, i) => {
     const stamp = revisions.get(path);

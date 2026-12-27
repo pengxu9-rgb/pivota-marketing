@@ -138,7 +138,8 @@ export default function MerchPazGuide() {
             <p>For live purchases and referrals, use your own production key. Record the agent, time, seller,
               product and variant alongside any recommendation and order references. Keep secrets and buyer
               tokens out of attribution records.</p>
-            <p>Your agreement sets your share of net commission. Returns and cancellations can reverse credit.
+            <p>Your agreement sets your share of net commission. Resolve overlapping claims with Pivota and count each qualifying sale once.
+              Returns and cancellations can reverse credit.
               Rank offers by shopper needs even when the best offer pays no commission.
               Disclose any commission relationship beside the offer.</p>
             <p>In the <a className="font-medium text-primary underline" href="#attribution">fictional referral example</a>,

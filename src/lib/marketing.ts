@@ -183,7 +183,7 @@ export const developerFaqItems = [
   },
   {
     question: "Can I keep my existing affiliate setup?",
-    answer: "Yes. Choose the route before checkout. For a third-party network, use its approved outbound link and follow its rules. Standard AgenPaz checkout removes external tracking. Pivota assesses its own commission separately. For a Pivota referral to store checkout, pass the returned affiliate_url unchanged.",
+    answer: "Yes. Choose the route before checkout. For a third-party network, use its approved outbound link and follow its rules. Standard AgenPaz checkout removes external tracking. Pivota assesses its own commission separately. For a Pivota referral to store checkout, pass the returned affiliate_url unchanged. Resolve overlapping claims with Pivota and count each qualifying sale once.",
   },
   {
     question: "What if the best offer pays no commission?",

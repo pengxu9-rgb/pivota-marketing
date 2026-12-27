@@ -144,6 +144,7 @@ test("both partner routes distinguish attribution from checkout and external tra
     assert.match(rules, /checkout eligibility and commission eligibility are separate/i);
     assert.match(rules, /external affiliate tracking does not carry over/i);
     assert.match(rules, /affiliate_url.*exactly.*click alone earns nothing/i);
+    assert.match(rules, /overlapping claims.*count each qualifying sale once/);
     assert.match(rules, /verify.*sale.*disclose.*reverse credit.*sandbox orders earn nothing/i);
   }
   const eligibility = section(offers, "cps");
@@ -163,6 +164,7 @@ test("public marketing explains the products together and keeps search prerequis
   assert.match(faq, /Can I start with a product link from my own catalog/);
   assert.match(faq, /qualifying sales.*own product URL.*written agreement.*active merchant program/);
   assert.match(faq, /answer: commissionEligibility/);
+  for (const text of [faq, section(offers, "cps")]) assert.match(text, /overlapping claims.*count each qualifying sale once/);
   assert.match(offers, /\{commissionEligibility\}/);
   for (const product of ["agenpaz", "merchpaz"]) {
     const card = section(home, product);
