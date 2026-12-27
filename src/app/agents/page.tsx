@@ -9,7 +9,7 @@ const markdownUrl = toAbsoluteUrl(routePaths.agents + ".md");
 const pageMetadata = buildMarketingMetadata({
   title: "How to integrate with Pivota | Agent and partner guide",
   description:
-    "Choose an integration for product discovery, offer comparison or buyer-approved checkout. Try a catalog search, connect a store or propose a partnership.",
+    "Start with your own product URL, check eligibility with AgenPaz and track a buyer-approved order. Compare offers with MerchPaz and check commission rules.",
   path: routePaths.agents,
 });
 

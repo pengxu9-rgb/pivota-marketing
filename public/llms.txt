@@ -2,27 +2,53 @@
 
 > Making the web shoppable for AI agents.
 
-MerchPaz helps your agent find the exact item a buyer wants and compare offers across stores. With the buyer’s approval, AgenPaz handles checkout and tracks the order. AgenPaz can check a merchant’s product page even for an item outside Pivota’s catalog.
+**Already recommending a product?** Give AgenPaz the merchant’s product URL, even for an item outside Pivota’s catalog. It checks the exact variant and price, handles eligible checkout with buyer approval and tracks the order through merchant confirmation.
+
+**Still choosing a seller?** MerchPaz compares offers for the same variant across stores. If one store sells out or can’t deliver in time, look for another seller or suggest an alternative.
+
+**Already use Stripe?** Keep your existing checkout. Pilot Pivota where your app recommends an item another merchant sells. Start with one product link.
 
 Partners can earn commission on qualifying sales, including eligible AgenPaz purchases that start with their own product URL. During early access, confirm that your written agreement and an active merchant program cover this route. Pivota must verify the sale and confirm you brought the buyer.
+
+## How do I turn a product URL into an order?
+
+1. **Verify the item.** In production, send the final merchant product page, variant, quantity and market to AgenPaz with `prepare_purchase` on native MCP. Use a production key and verified buyer token. If the item is ineligible, offer the store page before starting a purchase.
+2. **Confirm with the buyer.** Show the store, selection, price and delivery address. After consent, call `start_purchase` once and save the `order_id`. Give only the buyer the latest private approval link unchanged.
+3. **Check the same order.** Poll `get_order` with the same buyer and session. Wait `poll_after_seconds` between checks. Only `completed` confirms placement. Never send the buyer to a second checkout while an order is open.
+
+[See the product-link example](https://pivota.cc/developers/first-call#product-link) · [Simulate checkout with a verified sandbox item](https://pivota.cc/developers/first-call#checkout). The simulation creates no merchant order.
 
 ## Choose a starting point
 
 - [Choose an integration or propose a partnership](https://pivota.cc/agents.md)
-- [Start with your own product link](https://pivota.cc/developers/first-call#product-link). Use prepare_purchase to check the variant. If the item is ineligible, offer the store page before starting a purchase. After start_purchase, follow the same order until get_order returns a terminal status. Only completed confirms placement.
 - [Run a public search or test checkout](https://developer.pivota.cc/agents.md)
 - [Check or connect a store](https://merchant.pivota.cc/agents.md)
 - [Discuss a channel or payment integration](https://pivota.cc/#contact)
 
 ## How can partners earn a commission?
 
-**Bring your own product URL.** MerchPaz discovery is optional. You can send a merchant product URL directly to AgenPaz. MerchPaz attributes qualifying AgenPaz purchases to the partner who supplied the link. Checkout eligibility and commission eligibility are separate. External affiliate tracking does not carry over to standard AgenPaz orders.
+**Bring your own product URL.** MerchPaz discovery is optional. You can send a merchant product URL directly to AgenPaz. A partner-supplied URL can qualify directly through AgenPaz. MerchPaz verifies attribution for that route separately from order confirmation. Checkout eligibility and commission eligibility are separate. External affiliate tracking does not carry over to standard AgenPaz orders.
 
 **Refer a buyer to the store.** For a Pivota referral, preserve the returned `affiliate_url` exactly. A qualifying sale can earn credit when the buyer checks out at the store. A click alone earns nothing.
 
 Confirm that your written agreement and an active merchant program cover the seller, market and purchase route. Pivota must verify that the qualifying sale came from you. Resolve overlapping claims with Pivota and count each qualifying sale once. Rank offers for the buyer. Disclose any applicable commission beside the recommendation or link. Returns and cancellations can reverse credit. Sandbox orders earn nothing.
 
+Your agreement sets your share of net commission. Check the attribution window, settlement timing and payout threshold for each route.
+
 [Check program requirements](https://pivota.cc/developers/merchpaz#cps) · [Discuss your route](https://pivota.cc/#contact)
+
+## Public REST and webhook documentation
+
+AgenPaz purchases use MCP polling in both production and sandbox. They send no webhooks. For a hosted payment link from `create_payment_link`, use that flow’s REST order lookup. Signed webhooks apply to separately supported integrations.
+
+- [REST reference](https://developer.pivota.cc/reference/rest) · [OpenAPI JSON](https://developer.pivota.cc/developers/openapi.json)
+- [Webhook guide](https://developer.pivota.cc/reference/webhooks) · [Event catalog JSON](https://developer.pivota.cc/reference/webhooks.json)
+
+## Which stores can I connect?
+
+Sellers on these platforms serve buyers around the world. For catalog connections, use the merchant portal for Shopify, WooCommerce, Wix or BigCommerce. Ask Pivota about setup for SHOPLINE, Shoplazza or Cafe24. Confirm coverage for individual DHgate or Shopee listings. [Check store coverage](https://pivota.cc/merchants)
+
+Catalog support does not establish checkout eligibility. For AgenPaz product-link checkout, use a supported merchant’s product page. Marketplace listings, short links and cart URLs are unsupported.
 
 ## Products and access
 
@@ -47,10 +73,10 @@ For complete route discovery, see [sitemap.xml](https://pivota.cc/sitemap.xml).
 ## Developer documentation
 
 - [Verify Pivota](https://pivota.cc/developers/verify): A three-lane verification path covering commerce index, decision layer and checkout routing, with the expected result for each call. The four public read-only tools at https://mcp.pivota.cc/mcp — search_catalog, get_product, get_alternatives and get_intel — require no credentials. Lane 2 also includes recommend_products, which requires an API key on the authenticated native endpoint at https://commerce.mcp.pivota.cc/mcp and is absent from the UCP dialect. Checkout routing requires scoped access, buyer identity and merchant readiness; a ready session or payment link is not proof of payment.
-- [Developer overview](https://pivota.cc/agent-integration) starts with sandbox testing. [Request templates](https://pivota.cc/developers/quickstart.json) carry no credentials. Check tools/list with your own key before using a tool.
+- [Developer overview](https://pivota.cc/agent-integration) starts with an AgenPaz product URL check. [Request templates](https://pivota.cc/developers/quickstart.json) carry no credentials. Check tools/list with your own key before using a tool.
 - [Compare offers with MerchPaz](https://pivota.cc/developers/merchpaz#api) uses get_offers with an authorized key for the same product and get_alternatives for other products. Recommend based on buyer needs. Keep live referral links unchanged. The [local referral exercise](https://pivota.cc/developers/merchpaz#attribution) uses fictional stores and creates no earnings.
 - [Integration docs in plain text](https://developer.pivota.cc/llms.txt): start here to build or update an integration. No sign-in needed. Covers endpoints, keys, buyer identity, and how to read a search_catalog answer: every field, and what to do for each empty_reason (no_match, filtered_out, upstream_degraded).
-- [First call](https://pivota.cc/developers/first-call) starts with Run test search in the developer sandbox. For curl, set SANDBOX_AGENT_KEY locally to the one-time test key. A separate read-only production example uses https://commerce.mcp.pivota.cc/mcp with a production key.
+- [First call](https://pivota.cc/developers/first-call) shows the product URL flow and how to simulate checkout with a verified test item. For curl, set SANDBOX_AGENT_KEY locally to the one-time test key. A separate read-only production example uses https://commerce.mcp.pivota.cc/mcp with a production key.
 - [Sandbox starter](https://pivota.cc/developers/pivota-sandbox.mjs) requires Node.js 20 or later. Review the file before running. Use preview offline or search with a test key. Register a separate buyer issuer with init. After reviewing the item and demo terms, use checkout --confirm once and resume to check an interrupted attempt. Never publish the private signing key or buyer links.
 - GET https://sandbox.mcp.pivota.cc/sandbox/checkout-examples with X-Agent-API-Key only. [Response schema](https://pivota.cc/developers/sandbox-examples.schema.json). Require HTTP 200, sandbox true and a current verified example. Stop if empty or stale. Never use a referral link to simulate checkout.
 - [Simulated checkout](https://pivota.cc/developers/first-call#checkout) uses https://sandbox.mcp.pivota.cc/mcp with a separate ak_test_ key in X-Agent-API-Key. Check tools/list for available tools. Use search_catalog, get_offers, get_product, start_purchase and get_order. Reject JSON-RPC errors or result.isError. Require result._meta.sandbox true on each tool call, then parse the JSON in result.content[0].text. Public MCP search returns result.structuredContent.products instead. Register a buyer token issuer in the portal and send X-Agent-User-JWT on start_purchase and get_order. Forward next_action.action_url unchanged and poll get_order until a terminal status. Only completed confirms success. The sandbox sends no webhooks.

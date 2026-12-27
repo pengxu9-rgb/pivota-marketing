@@ -58,7 +58,7 @@ export default async function MerchantOnboardingPage({
         {
           heading: "How do I test automated checkout?",
           body:
-            "Check that your store receives the approved item, quantity, and total. Confirm that payment and order updates reach your team through the API or webhooks. AI agents can place live orders once they pass Pivota’s go-live checks.",
+            "Check that your store receives the approved item, quantity, and total. Check payment and order updates in your store. Agents poll get_order for AgenPaz orders. Live purchases require go-live checks, a verified buyer and an eligible store.",
         },
       ]}
       related={[

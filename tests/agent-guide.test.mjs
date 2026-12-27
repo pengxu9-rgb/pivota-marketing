@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { productLinkRequest, sandboxRequests } from "../src/lib/first-call.mjs";
 
 const read = file => readFileSync(new URL("../" + file, import.meta.url), "utf8");
 const guide = read("content/agents.md");
@@ -33,13 +34,15 @@ test("guide links use public portal destinations and existing local pages and se
   const portalLinks = new Set([
     "https://developer.pivota.cc/agents", "https://developer.pivota.cc/agents.md", "https://developer.pivota.cc/llms.txt",
     "https://merchant.pivota.cc/agents", "https://merchant.pivota.cc/agents.md", "https://merchant.pivota.cc/signup",
+    "https://developer.pivota.cc/developers/openapi.json", "https://developer.pivota.cc/reference/rest",
+    "https://developer.pivota.cc/reference/webhooks", "https://developer.pivota.cc/reference/webhooks.json",
   ]);
   const pages = new Map([
     ["/", read("src/components/ContactSection.tsx")],
     ["/developers/first-call", firstCall],
     ["/developers/merchpaz", read("src/app/developers/merchpaz/page.tsx") + read("src/app/developers/merchpaz/OfferDemo.tsx")],
   ]);
-  const links = [...guide.matchAll(/\]\(([^)]+)\)/g)];
+  const links = [...guide.matchAll(/\]\(([^)]+)\)/g), ...guide.matchAll(/<(https?:[^>]+)>/g)];
   assert.ok(links.length > 0);
   for (const [, href] of links) {
     const url = new URL(href);
@@ -181,4 +184,75 @@ test("the example separates merchant confirmation from the partner credit check"
   assert.doesNotMatch(receipt, /credit|commission/);
   assert.match(demo, /may earn a commission if you buy from Stride Supply/);
   assert.match(demo, /separately checks whether the sale qualifies[\s\S]+reverse credit[\s\S]+no order or earnings/);
+});
+
+const integration = read("src/app/agent-integration/page.tsx");
+const requestTypes = read("src/app/developers/request-types/page.tsx");
+const auth = read("src/app/developers/auth-webhooks/page.tsx");
+const verify = read("src/app/developers/verify/page.tsx");
+const marketing = read("src/lib/marketing.ts");
+
+test("the first shopping flow starts with a supplied product URL on every entry point", () => {
+  const home = read("src/app/page.tsx");
+  assert.match(home, /developersFirstCall \+ "#product-link"[\s\S]+developersFirstCall \+ "#checkout"/);
+  for (const doc of [index, guide]) {
+    const opening = doc.split("## ")[0];
+    assert.match(opening, /AgenPaz.*product URL.*outside Pivota’s catalog.*buyer approval/);
+    assert.match(opening, /MerchPaz compares offers.*across stores/);
+    assert.match(opening, /Stripe.*Keep your existing checkout/);
+    assert.match(doc, /prepare_purchase[\s\S]+After consent[\s\S]+start_purchase[\s\S]+get_order[\s\S]+completed/);
+    assert.match(doc, /first-call#product-link[\s\S]+first-call#checkout/);
+    assert.doesNotMatch(doc.split("prepare_purchase")[0], /search_catalog/);
+  }
+  assert.match(integration, /<McpExample name="prepare_purchase .*command=\{productLinkRequest\}/);
+  assert.match(integration, /command=\{productLinkRequest\}[\s\S]+After consent[\s\S]+start_purchase[\s\S]+get_order[\s\S]+completed/);
+  assert.match(firstCall, /command=\{productLinkRequest\}[\s\S]+command=\{publicSearch\}/);
+  assert.match(requestTypes, /prepare_purchase, start_purchase, get_order[\s\S]+search_catalog/);
+});
+
+test("the shared native MCP body checks a fictional product without initiating an order", () => {
+  const request = JSON.parse(productLinkRequest);
+  assert.deepEqual(request, {
+    jsonrpc: "2.0", id: 1, method: "tools/call",
+    params: { name: "prepare_purchase", arguments: {
+      merchant_domain: "stride.example", product_url: "https://stride.example/products/retro-runner?variant=901",
+      variant_id: "901", quantity: 1, market_country: "US",
+    } },
+  });
+  assert.ok(firstCall.includes(request.params.arguments.product_url));
+  assert.doesNotMatch(JSON.stringify(sandboxRequests), /stride\.example|prepare_purchase/);
+});
+
+test("REST and event references are public and separate AgenPaz polling from hosted link reads", () => {
+  for (const path of ["/reference/rest", "/reference/webhooks", "/reference/webhooks.json", "/developers/openapi.json"]) {
+    const url = "https://developer.pivota.cc" + path;
+    assert.ok(index.includes("(" + url + ")"));
+    assert.ok(guide.includes("<" + url + ">") || guide.includes("(" + url + ")"));
+    assert.ok(marketing.includes('"' + url + '"'));
+  }
+  for (const doc of [index, guide]) assert.match(doc, /MCP polling in both production and sandbox.*no webhooks.*create_payment_link/);
+  for (const page of [auth, integration, firstCall, verify, requestTypes]) {
+    assert.ok(page.includes("developerRestPath") && page.includes("developerWebhooksPath"));
+    assert.match(page, /no webhooks in production or sandbox|production or sandbox, poll get_order\. These purchases send no webhooks/);
+  }
+  assert.match(auth, /start_purchase[\s\S]+same order_id, buyer and session[\s\S]+create_payment_link[\s\S]+GET \/agent\/v2\/orders/);
+  assert.match(verify, /HOSTED_ORDER_ID[\s\S]+create_payment_link[\s\S]+start_purchase[\s\S]+get_order/);
+});
+
+test("global catalog connectivity is distinguished from marketplace and checkout eligibility", () => {
+  for (const text of [guide, index]) {
+    const coverage = text.split("## Which stores can I connect?")[1].split("## ")[0];
+    assert.match(coverage, /Shopify, WooCommerce, Wix or BigCommerce.*SHOPLINE, Shoplazza or Cafe24.*DHgate or Shopee/);
+    assert.match(coverage, /Marketplace listings, short links and cart URLs are unsupported/);
+    assert.doesNotMatch(coverage, /Asia.Pacific|APAC|worldwide checkout/i);
+  }
+});
+
+test("commission terms and separate examples cover merchant URLs and store referrals", () => {
+  const rules = section(offers, "cps");
+  assert.match(rules, /own product link.*AgenPaz.*Referral to store checkout.*affiliate_url.*unchanged.*click alone/);
+  assert.match(rules, /share of net commission.*attribution window.*payout timing.*minimum/);
+  assert.match(rules, /If only store referrals are covered, that AgenPaz order earns nothing/);
+  assert.match(rules, /Cancellations can also reverse credit.*Sandbox orders earn no commission/);
+  assert.doesNotMatch(rules, /\d+%|\$50|guaranteed/i);
 });

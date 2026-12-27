@@ -2,9 +2,21 @@
 
 > Making the web shoppable for AI agents.
 
-MerchPaz helps your agent find the exact item a buyer wants and compare offers across stores. With the buyer’s approval, AgenPaz handles checkout and tracks the order. AgenPaz can check a merchant’s product page even for an item outside Pivota’s catalog.
+**Already recommending a product?** Give AgenPaz the merchant’s product URL, even for an item outside Pivota’s catalog. It checks the exact variant and price, handles eligible checkout with buyer approval and tracks the order through merchant confirmation.
+
+**Still choosing a seller?** MerchPaz compares offers for the same variant across stores. If one store sells out or can’t deliver in time, look for another seller or suggest an alternative.
+
+**Already use Stripe?** Keep your existing checkout. Pilot Pivota where your app recommends an item another merchant sells. Start with one product link.
 
 Partners can earn commission on qualifying sales, including eligible AgenPaz purchases that start with their own product URL. During early access, confirm that your written agreement and an active merchant program cover this route. Pivota must verify the sale and confirm you brought the buyer. Merchants can keep their own checkout.
+
+## How do I turn a product URL into an order?
+
+1. **Verify the item.** In production, send the final merchant product page, variant, quantity and market to AgenPaz with `prepare_purchase` on native MCP. Use a production key and verified buyer token. If the item is ineligible, offer the store page before starting a purchase.
+2. **Confirm with the buyer.** Show the store, selection, price and delivery address. After consent, call `start_purchase` once and save the `order_id`. Give only the buyer the latest private approval link unchanged.
+3. **Check the same order.** Poll `get_order` with the same buyer and session. Wait `poll_after_seconds` between checks. Only `completed` confirms placement. Never send the buyer to a second checkout while an order is open.
+
+[See the product-link example](https://pivota.cc/developers/first-call#product-link) · [Simulate checkout with a verified sandbox item](https://pivota.cc/developers/first-call#checkout). The simulation creates no merchant order.
 
 ## Which integration fits my product?
 
@@ -17,15 +29,15 @@ Partners can earn commission on qualifying sales, including eligible AgenPaz pur
 | Make my store discoverable | [Check my store](https://pivota.cc/ai-readiness) · [Connect a catalog](https://merchant.pivota.cc/agents) | Can an agent find the right size or shade and open its product page? |
 | Integrate a sales channel or payment service | [Talk to Pivota](https://pivota.cc/#contact) | Share your market, who handles checkout and how a buyer would use your service. |
 
-## Can I use AgenPaz with my own catalog?
-
-Yes. Keep your search and recommendations. In production, pass the merchant’s product URL and selected variant directly to `prepare_purchase` to check eligibility. If the item is ineligible, offer the store page instead. Once a purchase starts, follow that order to avoid duplicate charges.
-
-For a first test, [simulate a purchase](https://pivota.cc/developers/first-call#checkout) with a verified sandbox item. The simulation creates no merchant order.
-
 ## How can an AI agent compare offers across stores?
 
-Search the public MCP catalog without a key. For the same shoe in the same color and size, use `get_offers` with an authorized key. Exclude sold-out offers before comparing prices. Use `get_alternatives` for a different model. [Compare two sellers](https://pivota.cc/developers/merchpaz#api)
+For the same shoe in the same color and size, use `get_offers` with an authorized key. Exclude sold-out offers before comparing prices. A $26 pair delivered in two days may beat a $22 pair that takes four if the buyer needs it by day three. Use `get_alternatives` for a different model. [Compare two sellers](https://pivota.cc/developers/merchpaz#api)
+
+## Which stores can I connect?
+
+Sellers on these platforms serve buyers around the world. For catalog connections, use the merchant portal for Shopify, WooCommerce, Wix or BigCommerce. Ask Pivota about setup for SHOPLINE, Shoplazza or Cafe24. Confirm coverage for individual DHgate or Shopee listings. [Check store coverage](https://pivota.cc/merchants)
+
+Catalog support does not establish checkout eligibility. For AgenPaz product-link checkout, use a supported merchant’s product page. Marketplace listings, short links and cart URLs are unsupported.
 
 ## Can I keep my Shopify checkout?
 
@@ -39,13 +51,22 @@ AgenPaz supports eligible purchases in the US, Canada, Hong Kong and Japan, with
 
 Only the buyer can approve the store, items, delivery details and maximum charge. Report an order as placed only when AgenPaz returns `completed` from `get_order`. The merchant remains the seller and handles fulfillment, returns and refunds. [How Pivota tracks order confirmation](https://pivota.cc/decisions-and-execution)
 
+## Which order updates can I receive?
+
+AgenPaz purchases use MCP polling in both production and sandbox. They send no webhooks. For a hosted payment link from `create_payment_link`, use that flow’s REST order lookup. Signed webhooks apply to separately supported integrations.
+
+- Public REST reference · <https://developer.pivota.cc/reference/rest> · [OpenAPI](https://developer.pivota.cc/developers/openapi.json)
+- Supported events · <https://developer.pivota.cc/reference/webhooks> · <https://developer.pivota.cc/reference/webhooks.json>
+
 ## How can partners earn a commission?
 
-**Bring your own product URL.** Keep your search and recommendations. MerchPaz attributes qualifying AgenPaz purchases to the partner who supplied the link. Checkout eligibility and commission eligibility are separate. External affiliate tracking does not carry over to standard AgenPaz orders.
+**Bring your own product URL.** Keep your search and recommendations. A partner-supplied URL can qualify directly through AgenPaz. MerchPaz verifies attribution for that route separately from order confirmation. Checkout eligibility and commission eligibility are separate. External affiliate tracking does not carry over to standard AgenPaz orders.
 
 **Refer a buyer to the store.** For a Pivota referral, preserve the returned `affiliate_url` exactly. A qualifying sale can earn credit when the buyer checks out at the store. A click alone earns nothing.
 
 Confirm that your written agreement and an active merchant program cover the seller, market and purchase route. Pivota must verify that the qualifying sale came from you. Resolve overlapping claims with Pivota and count each qualifying sale once. Rank offers for the buyer. Disclose any applicable commission beside the recommendation or link. Returns and cancellations can reverse credit. Sandbox orders earn nothing.
+
+Your agreement sets your share of net commission. Check the attribution window, settlement timing and payout threshold for each route.
 
 [Check program requirements](https://pivota.cc/developers/merchpaz#cps) · [Discuss your route](https://pivota.cc/#contact)
 

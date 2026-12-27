@@ -8,6 +8,8 @@ import { Button } from "@/components/ui/button";
 import {
   buildMarketingMetadata,
   developerSignupPath,
+  developerRestPath,
+  developerWebhooksPath,
   routePaths,
 } from "@/lib/marketing";
 import { buildBreadcrumbJsonLd } from "@/lib/schema";
@@ -27,7 +29,7 @@ const intelSnippet = `{"name":"get_intel","arguments":{"product_id":"sig_..."}}
 
 {"name":"get_alternatives","arguments":{"product_id":"sig_...","limit":5}}`;
 
-const orderReadSnippet = `curl https://api.pivota.cc/agent/v2/orders/<order_id> \\
+const orderReadSnippet = `curl https://api.pivota.cc/agent/v2/orders/HOSTED_ORDER_ID \\
   -H "Authorization: Bearer YOUR_API_KEY"`;
 
 type Lane = {
@@ -161,7 +163,7 @@ const notFailures = [
 
 const knownLimits = [
   "Coverage is strongest in beauty and personal care. Other categories can return few matches, irrelevant results or missing prices. Check relevance for your target category and contact us early if you need more coverage.",
-  "For production hosted payment links, check GET /agent/v2/orders/{order_id}. For a simulated purchase started with start_purchase in the partner sandbox, poll get_order.",
+  "For a production hosted payment link, check GET /agent/v2/orders/{order_id}. For AgenPaz purchases started with start_purchase in production or sandbox, poll get_order. These purchases send no webhooks.",
   "Use the native MCP endpoint for create_payment_link, recommend_products and variant selection. These are currently unavailable through UCP.",
   "get_alternatives may return fewer matches than requested. If the currency or amount is missing, verify the price before comparing products.",
 ];
@@ -204,7 +206,9 @@ export default function DevelopersVerifyPage() {
                 Test how your agent finds and buys a product.
               </h1>
               <p className="max-w-3xl text-base leading-8 text-muted-foreground">
-                Start with four public research tools. No account is required.
+                Already have a merchant product URL?{" "}
+                <Link href={routePaths.developersFirstCall + "#product-link"} className="text-primary underline">Check it with AgenPaz</Link>.
+                To find an item, try the four public research tools without an account.
                 To call <code>recommend_products</code> on the native MCP endpoint, use an API key.
                 Checkout also requires a verified buyer and a supported merchant.
               </p>
@@ -293,8 +297,9 @@ export default function DevelopersVerifyPage() {
                   {lane.id === "checkout" ? (
                     <>
                       <p className="mt-6 text-sm leading-7 text-muted-foreground">
-                        Check this hosted checkout over REST. For a simulated order, follow the{" "}
-                        <Link href={routePaths.developersFirstCall + "#checkout"} className="text-primary underline">sandbox guide</Link>.
+                        Replace <code>HOSTED_ORDER_ID</code> with the <code>order_id</code> from{" "}
+                        <code>create_payment_link</code> for this hosted checkout. For an AgenPaz order from{" "}
+                        <code>start_purchase</code>, use <code>get_order</code> on MCP in both production and sandbox.
                       </p>
                       <pre className="mt-3 overflow-x-auto rounded-xl bg-[#211f37] p-4 text-sm leading-6 text-zinc-100">
                         <code>{orderReadSnippet}</code>
@@ -366,6 +371,8 @@ export default function DevelopersVerifyPage() {
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-4 text-sm">
+                  <a className="text-primary underline" href={developerRestPath}>REST reference</a>
+                  <a className="text-primary underline" href={developerWebhooksPath}>Webhook reference</a>
                   <Link
                     href={routePaths.developersAuthWebhooks}
                     className="inline-flex items-center text-foreground underline underline-offset-4 hover:decoration-primary"

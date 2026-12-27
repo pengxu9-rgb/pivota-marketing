@@ -62,15 +62,15 @@ export default async function Home({ searchParams }: { searchParams?: Promise<Se
               ))}
             </h1>
             <p>
-              Already know what your customer wants to buy? Send AgenPaz an eligible product link.
-              The buyer reviews and approves the purchase, and your app can track whether the merchant
-              confirmed the order.
+              Already recommending a product? Give AgenPaz the merchant’s product link.
+              It checks the exact item, handles eligible checkout with the buyer’s approval
+              and tracks the order through merchant confirmation.
             </p>
             <div className={styles.actions}>
-              <Link className={styles.primary} href={routePaths.developersFirstCall + "#checkout"}>
-                Simulate a purchase <ArrowRight aria-hidden />
+              <Link className={styles.primary} href={routePaths.developersFirstCall + "#product-link"}>
+                Start with a product link <ArrowRight aria-hidden />
               </Link>
-              <Link href={routePaths.developersFirstCall + "#go-live"}>See how to go live</Link>
+              <Link href={routePaths.developersFirstCall + "#checkout"}>Simulate a purchase</Link>
               <Link href={readinessHref}>
                 <Store aria-hidden /> Check my store
               </Link>

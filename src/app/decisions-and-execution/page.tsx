@@ -1,5 +1,5 @@
 import EvidencePage from "@/components/EvidencePage";
-import { buildMarketingMetadata, routePaths } from "@/lib/marketing";
+import { buildMarketingMetadata, developerRestPath, developerWebhooksPath, developerOpenApiPath, routePaths } from "@/lib/marketing";
 
 const title = "From offer selection to order confirmation";
 const summary =
@@ -37,7 +37,7 @@ const faqs = [
   },
   {
     question: "What proves an order succeeded?",
-    answer: "A checkout intent, ready_for_payment session or checkout URL leaves payment unconfirmed. Check the merchant order and payment status through order reads and verified webhook events. Keep failed and unknown outcomes visible.",
+    answer: "A checkout intent, ready_for_payment session or checkout URL leaves payment unconfirmed. For AgenPaz purchases, poll get_order in production and sandbox. Only completed confirms placement. Check payment separately on other routes using the appropriate order read or supported signed events.",
   },
   {
     question: "What should an attribution receipt contain?",
@@ -55,7 +55,9 @@ const faqs = [
 
 const sources = [
   { title: "Verify Pivota and check current limits", url: routePaths.developersVerify },
-  { title: "OpenAPI reference", url: "https://api.pivota.cc/agent/docs/openapi.json" },
+  { title: "Public REST reference", url: developerRestPath },
+  { title: "Webhook reference", url: developerWebhooksPath },
+  { title: "OpenAPI JSON", url: developerOpenApiPath },
   { title: "UCP Insights", url: "/ucp/insights" },
 ];
 

@@ -5,12 +5,18 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import JsonLd from "@/components/JsonLd";
 import PageChrome from "@/components/PageChrome";
-import { buildMarketingMetadata, routePaths } from "@/lib/marketing";
+import { buildMarketingMetadata, developerRestPath, developerWebhooksPath, routePaths } from "@/lib/marketing";
 import { buildBreadcrumbJsonLd } from "@/lib/schema";
 
 const requestFamilies = [
   {
-    family: "First authenticated call",
+    family: "AgenPaz product URL",
+    examples: "prepare_purchase, start_purchase, get_order",
+    path: "Production native MCP with X-Agent-API-Key and X-Agent-User-JWT",
+    summary: "Verify the merchant link and exact variant. After consent, start one order, pass the approval link to the buyer and poll that order. Only completed confirms placement.",
+  },
+  {
+    family: "Test catalog search",
     examples: "search_catalog",
     path: "Sandbox MCP with X-Agent-API-Key",
     summary: "Use the ak_test_ key from Sandbox for a catalog search. No buyer token is needed.",
@@ -67,7 +73,7 @@ const requestFamilies = [
     family: "Webhooks",
     examples: "Portal-managed destinations and delivery history (account-scoped contract)",
     path: "REST + portal-managed lifecycle",
-    summary: "Subscribe to events, test delivery and verify signatures before updating the order in your app.",
+    summary: "Subscribe to supported events, test delivery and verify signatures. AgenPaz purchases send no webhooks in production or sandbox.",
   },
 ] as const;
 
@@ -106,9 +112,12 @@ export default function DevelopersRequestTypesPage() {
               Which request does your agent need?
             </h1>
             <p className="max-w-3xl text-base leading-8 text-muted-foreground">
-              Use MerchPaz to compare products and offers. For stores that support AgenPaz,
-              confirm the buyer’s approval before placing an order. These examples cover
-              the main requests and events at each step.
+              Start with a{" "}
+              <Link href={routePaths.developersFirstCall + "#product-link"} className="text-primary underline">merchant product URL</Link>{" "}
+              and AgenPaz. To choose a seller, compare offers with MerchPaz.
+              For other integrations, read the public{" "}
+              <a className="text-primary underline" href={developerRestPath}>REST reference</a> and{" "}
+              <a className="text-primary underline" href={developerWebhooksPath}>webhook reference</a> before signing in.
             </p>
           </div>
 

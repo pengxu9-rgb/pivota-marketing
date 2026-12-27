@@ -40,7 +40,7 @@ export default function PivotaImplementationEffortPage() {
         {
           heading: "For automated checkout",
           body:
-            "Work with your payment and engineering teams to test AgenPaz orders. Check what happens when payment succeeds, fails, or stays pending. Verify that your store receives the right order and that API responses or webhook events reflect its status.",
+            "Work with your payment and engineering teams to test AgenPaz orders. Check what happens when payment succeeds, fails, or stays pending. Verify that your store receives the right order. The agent polls get_order for an AgenPaz purchase in both sandbox and production.",
         },
       ]}
       faqs={[

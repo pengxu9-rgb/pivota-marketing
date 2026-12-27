@@ -1,43 +1,62 @@
 import Link from "next/link";
 import { ChevronRight, KeyRound, ShieldCheck, Webhook } from "lucide-react";
+import ComparisonTable from "@/components/ComparisonTable";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import JsonLd from "@/components/JsonLd";
 import PageChrome from "@/components/PageChrome";
-import { buildMarketingMetadata, routePaths } from "@/lib/marketing";
+import {
+  buildMarketingMetadata, developerRestPath, developerWebhooksPath,
+  developerEventsJsonPath, developerOpenApiPath, routePaths,
+} from "@/lib/marketing";
 import { buildBreadcrumbJsonLd } from "@/lib/schema";
 
-const signatureSnippet = `import crypto from "crypto";
+const signatureSnippet = `import { createHmac, timingSafeEqual } from 'node:crypto';
 
 export function verifyPivotaSignature({ rawBody, timestamp, signature, secret }) {
-  const payload = \`${"${timestamp}.${rawBody}"}\`;
-  const digest = crypto
-    .createHmac("sha256", secret)
-    .update(payload, "utf8")
-    .digest("hex");
-
-  const expected = Buffer.from(\`v1=\${digest}\`);
-  const received = Buffer.from(signature ?? "");
-  return received.length === expected.length && crypto.timingSafeEqual(received, expected);
+  if (!Buffer.isBuffer(rawBody) || typeof secret !== 'string' || !secret ||
+      typeof timestamp !== 'string' || !/^\\d+$/.test(timestamp) ||
+      typeof signature !== 'string' || !/^v1=[a-f0-9]{64}$/.test(signature)) {
+    return false;
+  }
+  const expected = createHmac('sha256', secret)
+    .update(timestamp + '.')
+    .update(rawBody)
+    .digest();
+  return timingSafeEqual(expected, Buffer.from(signature.slice(3), 'hex'));
 }`;
+
+const orderUpdates = [
+  {
+    flow: "AgenPaz product link or sandbox simulation",
+    source: "Native MCP · start_purchase",
+    status: "Poll get_order using the same order_id, buyer and session. Wait poll_after_seconds between calls. Only completed confirms placement. Keep checking a pending order and avoid starting a duplicate.",
+  },
+  {
+    flow: "Hosted payment link",
+    source: "create_payment_link",
+    status: "Use GET /agent/v2/orders/{order_id} with the hosted link’s order ID. A payment link alone does not mean the buyer paid or the merchant accepted the order.",
+  },
+  {
+    flow: "Supported order integrations",
+    source: "Configured event subscriptions",
+    status: "Verify signed notifications for each subscribed event. Order creation, payment success and order completion are separate events. Confirm unresolved status with the appropriate order read.",
+  },
+] as const;
 
 const webhookEvents = [
   "order.created",
-  "order.payment_attempted",
   "order.payment_succeeded",
   "order.payment_failed",
   "order.completed",
   "order.refunded",
   "order.cancelled",
-  "api.rate_limited",
-  "api.request_failed",
-  "webhook.test",
 ] as const;
 
 export const metadata = buildMarketingMetadata({
   title: "Auth & Webhooks | Pivota Agent Integration",
   description:
-    "Use an API key for Pivota REST requests, verify webhook signatures and track payment and order events for your shopping agent.",
+    "Use get_order for AgenPaz, REST for hosted payment links and signed events for supported integrations. Browse public API and webhook references.",
   path: routePaths.developersAuthWebhooks,
 });
 
@@ -70,10 +89,17 @@ export default function DevelopersAuthWebhooksPage() {
                 Connect your agent and track each order.
               </h1>
               <p className="max-w-3xl text-base leading-8 text-muted-foreground">
-                Your API key identifies your application. For AgenPaz purchases, the buyer
-                approves each order separately. Use signed webhooks to distinguish a new
-                order from a successful payment, refund or cancellation.
+                AgenPaz purchases send no webhooks in production or sandbox. For a{" "}
+                <Link href={routePaths.developersFirstCall + "#product-link"} className="text-primary underline">product URL purchase</Link>,
+                poll <code>get_order</code> with the <code>order_id</code> from <code>start_purchase</code>.
+                Other supported integrations can receive signed events.
               </p>
+              <nav aria-label="Public API references" className="flex flex-wrap gap-x-5 gap-y-3 text-sm font-medium text-primary">
+                <a className="hover:underline" href={developerRestPath}>REST reference</a>
+                <a className="hover:underline" href={developerWebhooksPath}>Webhook reference</a>
+                <a className="hover:underline" href={developerOpenApiPath}>OpenAPI JSON</a>
+                <a className="hover:underline" href={developerEventsJsonPath}>Event catalog JSON</a>
+              </nav>
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
@@ -87,7 +113,7 @@ export default function DevelopersAuthWebhooksPage() {
                 <p className="mt-3 text-sm leading-7 text-muted-foreground">
                   Send <code>X-API-Key</code> for REST requests to /agent/v1.
                   For MCP API keys, send <code>X-Agent-API-Key</code>.
-                  Sandbox buyer calls also require <code>X-Agent-User-JWT</code>.
+                  AgenPaz purchase calls also require <code>X-Agent-User-JWT</code> in both environments.
                 </p>
               </div>
               <div className="section-frame px-5 py-5">
@@ -98,20 +124,30 @@ export default function DevelopersAuthWebhooksPage() {
                   Webhook lifecycle
                 </h2>
                 <p className="mt-3 text-sm leading-7 text-muted-foreground">
-                  For production events, set a destination URL and test delivery in the developer portal.
-                  The <Link href={routePaths.developersFirstCall + "#sandbox"} className="text-primary underline">partner sandbox</Link>{" "}
-                  uses <code>get_order</code> polling and sends no webhooks.
+                  For supported integrations, sign in to the developer portal to set a destination URL,
+                  choose events, test delivery and inspect delivery attempts.
                 </p>
               </div>
             </div>
           </div>
+
+          <ComparisonTable
+            label="How to track an order"
+            heading="h2"
+            rows={orderUpdates}
+            columns={[
+              { field: "flow", label: "Checkout route" },
+              { field: "source", label: "Starting point" },
+              { field: "status", label: "How to confirm the result" },
+            ]}
+          />
 
           <div className="section-frame px-6 py-6 sm:px-7">
             <h2 className="text-xl font-semibold tracking-tight text-foreground">
               Signature verification
             </h2>
             <p className="mt-3 text-sm leading-7 text-muted-foreground">
-              Verify incoming deliveries with <code className="rounded bg-background px-1.5 py-1 font-mono text-xs text-foreground">X-Pivota-Timestamp</code> and <code className="rounded bg-background px-1.5 py-1 font-mono text-xs text-foreground">X-Pivota-Signature</code>. The full signing secret is shown only once when rotated.
+              Pass the unchanged request body as a Node.js Buffer before parsing JSON. Verify incoming deliveries with <code className="rounded bg-background px-1.5 py-1 font-mono text-xs text-foreground">X-Pivota-Timestamp</code> and <code className="rounded bg-background px-1.5 py-1 font-mono text-xs text-foreground">X-Pivota-Signature</code>. Save the signing secret on your server when it is shown.
             </p>
             <pre className="mt-5 overflow-x-auto rounded-xl bg-[#211f37] p-4 text-sm leading-6 text-zinc-100">
               <code>{signatureSnippet}</code>
@@ -134,9 +170,13 @@ export default function DevelopersAuthWebhooksPage() {
               <div className="flex items-center gap-3">
                 <ShieldCheck className="h-5 w-5 text-primary" />
                 <h2 className="text-xl font-semibold tracking-tight text-foreground">
-                  Core event catalog
+                  Example order events
                 </h2>
               </div>
+              <p className="mt-3 text-sm leading-7 text-muted-foreground">
+                Check the <a className="text-primary underline" href={developerWebhooksPath}>webhook reference</a> for
+                delivery examples and event availability. A test notification does not create an order.
+              </p>
               <div className="mt-5 grid gap-3 sm:grid-cols-2">
                 {webhookEvents.map((eventType) => (
                   <div key={eventType} className="rounded-xl border border-border/70 bg-background/55 px-4 py-3">

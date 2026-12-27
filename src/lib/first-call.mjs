@@ -16,6 +16,19 @@ function example(endpoint, headers, body) {
   ].join(" \\\n  ");
 }
 
+// Illustrative native MCP request only. The fictional URL cannot place a live
+// order. Sandbox purchases use the verified IDs in sandboxRequests instead.
+export const productLinkRequest = JSON.stringify(rpc(1, {
+  name: "prepare_purchase",
+  arguments: {
+    merchant_domain: "stride.example",
+    product_url: "https://stride.example/products/retro-runner?variant=901",
+    variant_id: "901",
+    quantity: 1,
+    market_country: "US",
+  },
+}), null, 2);
+
 export const publicSearch = example("mcp.pivota.cc", ["Accept: application/json, text/event-stream"], rpc(1, search));
 export const portalSearch = example("commerce.mcp.pivota.cc", ["X-Agent-API-Key: $PIVOTA_API_KEY"], rpc(1, search));
 

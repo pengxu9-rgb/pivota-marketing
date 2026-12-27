@@ -20,7 +20,7 @@ const protocolLayers = [
     title: "ACP (Agentic Commerce Protocol)",
     status: "Internal beta",
     availability: "Selected technical-partner workflows",
-    body: "ACP helps agents and merchants coordinate checkout. For production integrations, use the REST API and webhooks.",
+    body: "ACP helps agents and merchants coordinate checkout. Use native MCP for AgenPaz purchases. Other integrations may support REST and signed webhooks.",
     icon: Cable,
   },
   {
