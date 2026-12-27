@@ -36,7 +36,7 @@ mkdir "$INPUT/$BASE"
 node scripts/partner-report.mjs template "$BASE" > "$INPUT/$BASE/discovery-web.json"
 ```
 
-Fill out the sheet before running the comparison. Keep search results and generated answers in separate sheets when the engines differ. For later weeks create the next dated directory under the same root and use that week's date in the template. Keep `BASE` fixed. Each run reads available observations, even if only the initial discovery sheet is ready.
+The comparison ignores labeled discovery sheets without any completed searches or answers. At least one observation or another valid source is required. Keep search results and generated answers in separate sheets when the engines differ. For later weeks create the next dated directory under the same root and use that week's date in the template. Keep `BASE` fixed. Each run reads available observations, even if only the initial discovery sheet is ready.
 
 ```sh
 node scripts/partner-checkpoints.mjs "$BASE" "$INPUT" > "$INPUT/comparison.md"
@@ -112,7 +112,12 @@ Each portal rate uses its new-account count. Do not combine the two populations 
 
 ## Channel inquiries
 
-For a checkpoint, use the dated subdirectory as the destination of the receipt export below. Set `WEEK` and `END` to that week's start and exclusive end.
+Set `WEEK` and `END` to the requested week's start and exclusive end. For a checkpoint, keep `INPUT` as the comparison root and run the following before exporting. For a single weekly report, use `RECEIPT_DIR="$INPUT"` instead.
+
+```sh
+RECEIPT_DIR="${INPUT:?}/${WEEK:?}"
+mkdir -p "$RECEIPT_DIR"
+```
 
 After the mail provider accepts a **Channel partner** submission, the marketing service writes one structured receipt. Its opaque reference also appears in the internal email. No name, contact details, message, buyer identifier or credential belongs in these files. The existing browser event `contact_form_submit` remains useful for consented website measurement. Use server receipts for this report to avoid duplicates. Direct email inquiries are outside this measure.
 
@@ -122,11 +127,11 @@ With read access to the marketing service's Cloud Logging records, export the th
 set -euo pipefail
 gcloud logging read "resource.type=\"cloud_run_revision\" AND resource.labels.service_name=\"marketing\" AND jsonPayload.event=\"channel_inquiry_received\" AND jsonPayload.acceptedAt >= \"${WEEK}T00:00:00.000Z\" AND jsonPayload.acceptedAt < \"${END}T00:00:00.000Z\"" \
   --project=pivota-prod --freshness=30d --format=json |
-  jq '[.[].jsonPayload | {event,reference,acceptedAt}]' > "$INPUT/inquiries.tmp"
-mv "$INPUT/inquiries.tmp" "$INPUT/inquiries.json"
+  jq '[.[].jsonPayload | {event,reference,acceptedAt}]' > "$RECEIPT_DIR/inquiries.tmp"
+mv "$RECEIPT_DIR/inquiries.tmp" "$RECEIPT_DIR/inquiries.json"
 ```
 
-For older cohorts, adjust the log window to cover the full week and check retention. Ask the partner owner to record the latest decision for each reviewed inquiry in `reviews.json`. Use the reference from the notification. For example, a review file with a fictitious reference looks like this.
+For older cohorts, adjust the log window to cover the full week and check retention. Ask the partner owner to record the latest decision for each reviewed inquiry in `reviews.json` beside `inquiries.json`. Use the reference from the notification. For example, a review file with a fictitious reference looks like this.
 
 ```json
 [{"reference":"81dac109-b6d0-4f15-9320-b8d57fb547aa","stage":"qualified"}]

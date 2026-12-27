@@ -152,3 +152,24 @@ test("a wrong directory or misplaced weekly inputs cannot look like a successful
   save("developer", { ...days[0], ...developer });
   assert.throws(() => report(), /UTC start date/);
 });
+
+test("an empty discovery sheet is not a measured zero", t => {
+  const { save, report } = inputs(t);
+  const source = { ...template(days[0].start, days[0].end), engine: "Example", market: "US" };
+  save("discovery-web", source, 0);
+  assert.throws(() => report(), /No observations/);
+  save("merchant-checkpoints", batch(merchant));
+  assert.doesNotMatch(report(), /Example · US/);
+  source.questions[0].answers[0] = { mentioned: false, citations: [] };
+  save("discovery-web", source, 0);
+  assert.match(report(), /Direct citation \| 0\/1 \(0.0%\)/);
+});
+
+test("combined exports inside a weekly folder must not disappear when other data exists", t => {
+  for (const [portal, counts] of [["developer", developer], ["merchant", merchant]]) {
+    const { save, report } = inputs(t);
+    save("inquiries", [], 0);
+    save(portal + "-checkpoints", batch(counts), 1);
+    assert.throws(() => report(), /comparison root/);
+  }
+});

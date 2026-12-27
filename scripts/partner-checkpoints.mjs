@@ -26,6 +26,11 @@ function readCheckpoints(baseline, directory, today) {
   const periods = schedule(baseline).map(period => {
     const data = entries.has(period.start)
       ? loadWeek(period, join(directory, period.start)) : { discovery: new Map() };
+    // A labeled template may already exist for the next round. Only a
+    // completed search or answer constitutes an observation.
+    for (const [id, { scores }] of data.discovery) {
+      if (!scores.some(s => s.searches || s.trials)) data.discovery.delete(id);
+    }
     if (today < period.start && data.discovery.size) throw new Error("Discovery week has not started");
     if (today < period.end && data.inquiries) throw new Error("Wait for the full week of receipts");
     return { ...period, ...data };
@@ -162,7 +167,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     if (process.argv.length !== 4) throw new Error();
     console.log(compare(process.argv[2], process.argv[3]));
   } catch {
-    console.error("Comparison unavailable. Use node scripts/partner-checkpoints.mjs YYYY-MM-DD INPUT_DIRECTORY. Check dates, coverage and duplicate sources in docs/partner-report.md.");
+    console.error("Comparison unavailable. Use node scripts/partner-checkpoints.mjs YYYY-MM-DD INPUT_DIRECTORY. Check dates, nonempty observations, file locations and duplicate sources in docs/partner-report.md.");
     process.exitCode = 1;
   }
 }

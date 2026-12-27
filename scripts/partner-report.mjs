@@ -71,7 +71,11 @@ export function readInput(directory, name) {
 export function loadWeek(period, directory) {
   const read = name => readInput(directory, name);
   const discovery = new Map();
-  const files = readdirSync(directory).filter(name => /^discovery-[\w.-]+\.json$/.test(name)).sort();
+  const entries = readdirSync(directory);
+  if (entries.includes("developer-checkpoints.json") || entries.includes("merchant-checkpoints.json")) {
+    throw new Error("Keep combined portal exports at the comparison root, outside weekly folders");
+  }
+  const files = entries.filter(name => /^discovery-[\w.-]+\.json$/.test(name)).sort();
   for (const name of files) {
     const batch = read(name);
     if (batch?.start !== period.start || batch.end !== period.end) throw new Error("Report sources must cover the same UTC week");
