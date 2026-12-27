@@ -157,12 +157,12 @@ export default function DevelopersAuthWebhooksPage() {
           <div className="grid gap-6 xl:grid-cols-[0.95fr_1.05fr]">
             <div className="section-frame px-6 py-6 sm:px-7">
               <h2 className="text-xl font-semibold tracking-tight text-foreground">
-                Managed receiver pattern
+                Test your endpoint
               </h2>
               <p className="mt-3 text-sm leading-7 text-muted-foreground">
-                Set up a managed receiver for your account in the developer portal.
-                Use it to test delivery before switching to a merchant or partner endpoint.
-                These settings are outside the public OpenAPI specification.
+                Sign in to the developer portal, add your HTTPS endpoint and enable it.
+                Send a test event, verify the signature and check the delivery history.
+                If your account offers a managed receiver, you can use it to inspect example deliveries.
               </p>
             </div>
 

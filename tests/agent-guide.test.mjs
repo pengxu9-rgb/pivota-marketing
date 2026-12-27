@@ -210,6 +210,15 @@ test("the first shopping flow starts with a supplied product URL on every entry 
   assert.match(requestTypes, /prepare_purchase, start_purchase, get_order[\s\S]+search_catalog/);
 });
 
+test("partners follow an accepted order even before a buyer link is available", () => {
+  for (const doc of [index, guide, firstCall, integration]) {
+    assert.match(doc, /Whenever [^\n]*next_action\.action_url[\s\S]+?latest link unchanged with the buyer alone/);
+    assert.match(doc, /get_order[\s\S]+?even (?:without a link|if no link)/);
+  }
+  assert.match(auth, /add your HTTPS endpoint and enable it[\s\S]*Send a test event[\s\S]*verify the signature/);
+  assert.doesNotMatch(auth, /Set up a managed receiver/);
+});
+
 test("the shared native MCP body checks a fictional product without initiating an order", () => {
   const request = JSON.parse(productLinkRequest);
   assert.deepEqual(request, {

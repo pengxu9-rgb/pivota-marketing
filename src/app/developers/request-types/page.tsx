@@ -13,7 +13,7 @@ const requestFamilies = [
     family: "AgenPaz product URL",
     examples: "prepare_purchase, start_purchase, get_order",
     path: "Production native MCP with X-Agent-API-Key and X-Agent-User-JWT",
-    summary: "Verify the merchant link and exact variant. After consent, start one order, pass the approval link to the buyer and poll that order. Only completed confirms placement.",
+    summary: "Verify the merchant link and exact variant. After consent, start one order and poll it. Share each new action link unchanged with the buyer alone. Only completed confirms placement.",
   },
   {
     family: "Test catalog search",

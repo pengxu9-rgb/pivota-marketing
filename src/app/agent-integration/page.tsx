@@ -145,8 +145,9 @@ export default function AgentIntegrationPage() {
             </p>
             <McpExample name="prepare_purchase · Request body" command={productLinkRequest} />
             <p className="text-sm leading-6 text-zinc-600">
-              After consent, call <code>start_purchase</code> once. Share the private approval link only with
-              the buyer. Poll <code>get_order</code> for the same order until you reach a final status.
+              After consent, call <code>start_purchase</code> once. Whenever <code>next_action.action_url</code> appears,
+              share the latest link unchanged with the buyer alone. Poll <code>get_order</code> for the same order
+              even without a link, until you reach a final status.
               Only <code>completed</code> confirms placement.
             </p>
             <p className="text-sm leading-6 text-zinc-600">

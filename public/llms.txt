@@ -13,8 +13,8 @@ Partners can earn commission on qualifying sales, including eligible AgenPaz pur
 ## How do I turn a product URL into an order?
 
 1. **Verify the item.** In production, send the final merchant product page, variant, quantity and market to AgenPaz with `prepare_purchase` on native MCP. Use a production key and verified buyer token. If the item is ineligible, offer the store page before starting a purchase.
-2. **Confirm with the buyer.** Show the store, selection, price and delivery address. After consent, call `start_purchase` once and save the `order_id`. Give only the buyer the latest private approval link unchanged.
-3. **Check the same order.** Poll `get_order` with the same buyer and session. Wait `poll_after_seconds` between checks. Only `completed` confirms placement. Never send the buyer to a second checkout while an order is open.
+2. **Confirm with the buyer.** Show the store, selection, price and delivery address. After consent, call `start_purchase` once and save the `order_id`. Whenever `next_action.action_url` appears, share the latest link unchanged with the buyer alone. They may need to add a card before approval.
+3. **Check the same order.** Poll `get_order` with the same buyer and session even if no link has appeared yet. Respect `poll_after_seconds` when provided. Only `completed` confirms placement. Never send the buyer to a second checkout while an order is open.
 
 [See the product-link example](https://pivota.cc/developers/first-call#product-link) · [Simulate checkout with a verified sandbox item](https://pivota.cc/developers/first-call#checkout). The simulation creates no merchant order.
 

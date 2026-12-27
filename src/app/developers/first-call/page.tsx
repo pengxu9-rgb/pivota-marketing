@@ -135,7 +135,7 @@ const sandboxSteps = [
     body: (
       <>
         Replace <code>ORDER_ID</code> and use the same buyer. Whenever <code>next_action.action_url</code> is present,
-        give it to the buyer unchanged, whatever the <code>kind</code>. Each answer has a fresh link, so use the newest. Poll after{" "}
+        give it to the buyer unchanged, whatever the <code>kind</code>. Use the newest link for each step. Poll after{" "}
         <code>poll_after_seconds</code> until the status is <code>completed</code>, <code>failed</code>,{" "}
         <code>refused</code> or <code>expired</code>. Only <code>status: completed</code> confirms success.
         Amounts in <code>totals</code> are in minor units: <code>our_price_minor</code>, <code>shipping_minor</code>,{" "}
@@ -196,10 +196,12 @@ export default function DevelopersFirstCallPage() {
                 <li>In production, use your key and buyer token with <code>prepare_purchase</code>.
                   Check variant 901, quantity 1 and the US market. Suppose the store confirms US 9
                   at $22 before shipping and tax. If the item is ineligible, stop here and offer the store page instead.</li>
-                <li>Confirm the selection, price and address with the buyer. After consent, call <code>start_purchase</code> once,
-                  save the order ID and pass the latest private approval link unchanged.
-                  Only the buyer can approve the maximum charge.</li>
-                <li>Follow that ID with <code>get_order</code> using the same buyer and session. Wait <code>poll_after_seconds</code> between checks. Report the order as placed only
+                <li>Confirm the selection, price and address with the buyer. After consent, call <code>start_purchase</code> once.
+                  Pass the returned <code>consent_version</code> unchanged or use the version of the terms the buyer accepted if none was returned.
+                  Save the order ID even if there is no link yet.</li>
+                <li>Whenever <code>next_action.action_url</code> appears, share the latest link unchanged with the buyer alone.
+                  They may need to add a card first. Only the buyer can approve the maximum charge.</li>
+                <li>Poll <code>get_order</code> for the same order, buyer and session even without a link. Respect <code>poll_after_seconds</code> when provided. Report the order as placed only
                   at <code>completed</code>. While it’s pending, keep checking the same order.
                   Don’t send the buyer to another checkout. AgenPaz purchases send no webhooks in production or sandbox.</li>
               </ol>
