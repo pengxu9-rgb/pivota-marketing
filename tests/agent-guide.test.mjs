@@ -133,3 +133,50 @@ test("Shopify setup links the corrected variant to store checkout and distinguis
   assert.match(page, /imported catalog data.*cannot guarantee a recommendation or enable automated checkout/);
   assert.ok(page.includes("https://merchant.pivota.cc/agents#shopify-variants"));
 });
+
+test("both partner routes distinguish attribution from checkout and external tracking", () => {
+  for (const doc of [guide, index]) {
+    const intro = doc.split("## ")[0];
+    assert.match(intro, /commission.*qualifying sales.*own product URL/i);
+    assert.match(intro, /early access.*written agreement.*active merchant program/i);
+    assert.doesNotMatch(doc, /draft for review/i);
+    const rules = doc.split("## How can partners earn a commission?")[1].split("## ")[0];
+    assert.match(rules, /checkout eligibility and commission eligibility are separate/i);
+    assert.match(rules, /external affiliate tracking does not carry over/i);
+    assert.match(rules, /affiliate_url.*exactly.*click alone earns nothing/i);
+    assert.match(rules, /verify.*sale.*disclose.*reverse credit.*sandbox orders earn nothing/i);
+  }
+  const eligibility = section(offers, "cps");
+  assert.match(eligibility, /your own product link.*order confirmation alone does not establish credit/i);
+  assert.match(eligibility, /removes third-party affiliate tracking.*referral to store checkout.*affiliate_url.*unchanged/i);
+  assert.match(eligibility, /rank offers by shopper needs.*disclose/i);
+});
+
+test("public marketing explains the products together and keeps search prerequisites in the technical index", () => {
+  const home = read("src/app/page.tsx");
+  const faq = read("src/lib/marketing.ts");
+  const optionality = /MerchPaz (?:discovery )?is optional|without (?:using )?MerchPaz|skip (?:MerchPaz|seller comparison)/i;
+  for (const text of [home, faq, guide, index.split("## ")[0]]) {
+    assert.doesNotMatch(text, optionality);
+  }
+  assert.match(index.split("## How can partners earn a commission?")[1], /MerchPaz discovery is optional/);
+  assert.match(faq, /Can I start with a product link from my own catalog/);
+  assert.match(faq, /qualifying sales.*own product URL.*written agreement.*active merchant program/);
+  assert.match(faq, /answer: commissionEligibility/);
+  assert.match(offers, /\{commissionEligibility\}/);
+  for (const product of ["agenpaz", "merchpaz"]) {
+    const card = section(home, product);
+    assert.ok(card.includes("Check commission eligibility"), product);
+  }
+  assert.match(section(home, "merchpaz"), /qualifying sales.*own product links.*early access/);
+  assert.match(read("src/app/merchants/page.tsx"), /Reward recommendations[^}]*routePaths.developersMerchPaz \+ "#cps"/);
+});
+
+test("the example separates merchant confirmation from the partner credit check", () => {
+  const demo = read("src/components/ShoppingExample.tsx");
+  const receipt = demo.split('id: "confirmation",')[1].split("}")[0];
+  assert.match(receipt, /Stride Supply confirms.*\$26\.50.*order number/);
+  assert.doesNotMatch(receipt, /credit|commission/);
+  assert.match(demo, /may earn a commission if you buy from Stride Supply/);
+  assert.match(demo, /separately checks whether the sale qualifies[\s\S]+reverse credit[\s\S]+no order or earnings/);
+});

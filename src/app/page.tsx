@@ -19,6 +19,7 @@ import {
   homepageTitle,
   merchantSignupPath,
   routePaths,
+  shoppingJourney,
   siteName,
 } from "@/lib/marketing";
 import { appendSearchParamRecordToPath, type SearchParamRecord } from "@/lib/merchant-signup";
@@ -91,30 +92,34 @@ export default async function Home({ searchParams }: { searchParams?: Promise<Se
             <h2><ProductLogo product="AgenPaz" /></h2>
             <h3 className={styles.subheading}>The buyer approves. AgenPaz checks out.</h3>
             <p>
-              The buyer reviews the store, items, shipping details, and spending limit. Once they approve,
-              AgenPaz automates checkout with a payment partner and reports the order status to your
-              agent.
+              Start with a product link from your app or an offer your agent found with MerchPaz.
+              The buyer reviews the store, items, shipping details and spending limit. Once they approve,
+              AgenPaz handles checkout for eligible purchases and reports the order status to your agent.
             </p>
             <p>
               One integration brings together agentic payment tokens from Visa Intelligent Commerce and
               Mastercard Agent Pay. Buyers can also fund purchases with digital wallets around the world,
               depending on the market and payment provider.
             </p>
-            <Link href={routePaths.developersFirstCall + "#checkout"}>
-              Simulate a purchase <ArrowRight aria-hidden />
-            </Link>
+            <div className="mt-auto flex flex-wrap gap-x-6">
+              <Link href={routePaths.developersFirstCall + "#checkout"}>
+                Simulate a purchase <ArrowRight aria-hidden />
+              </Link>
+              <Link href={routePaths.developersMerchPaz + "#cps"}>
+                Check commission eligibility <ArrowRight aria-hidden />
+              </Link>
+            </div>
           </section>
 
           <section id="merchpaz" className={styles.product}>
             <h2><ProductLogo product="MerchPaz" /></h2>
             <h3 className={styles.subheading}>Recommend the right offer. Earn on the sale.</h3>
             <p>
-              Use MerchPaz when your app needs product discovery or offer comparison. It connects
-              products, variants, and merchant offers so your agent can compare prices, stock, and
-              promotions for the exact item a shopper wants.
+              MerchPaz matches the exact size, color or pack a shopper wants across stores. Your agent can
+              compare prices, stock and promotions to recommend the offer that fits the buyer’s needs.
             </p>
             <p>
-              Participating agent platforms can earn cost-per-sale (CPS) commissions on eligible sales.
+              Partners can earn commission on qualifying sales, including purchases that start with their own product links.
               Revenue sharing is in early access.
             </p>
             <div className="mt-auto flex flex-wrap gap-x-6">
@@ -132,6 +137,7 @@ export default async function Home({ searchParams }: { searchParams?: Promise<Se
           <ShoppingExample>
             <p className="mb-2 text-sm font-semibold text-primary">How it works</p>
             <h2 className={styles.journeyHeading}>From a question to an order.</h2>
+            <p className="mb-5 max-w-xl leading-7 text-zinc-600">{shoppingJourney}</p>
           </ShoppingExample>
         </section>
 

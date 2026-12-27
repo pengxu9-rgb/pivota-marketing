@@ -19,7 +19,7 @@ import styles from "../home.module.css";
 export const metadata = buildMarketingMetadata({
   title: "MerchPaz and AgenPaz | Pivota platform",
   description:
-    "MerchPaz helps AI agents compare offers. Their platforms earn commissions on eligible sales. AgenPaz automates checkout with buyer approval.",
+    "MerchPaz helps AI agents compare offers. Partners can earn commissions on qualifying sales. AgenPaz automates checkout with buyer approval.",
   path: routePaths.merchantGateway,
 });
 
@@ -39,7 +39,7 @@ const products = [
     heading: "Choose an offer for the exact item.",
     details: [
       "MerchPaz connects products, variants and merchant offers in a commerce graph. Its decision layer lets your agent compare current prices, stock and promotions across stores.",
-      "When a shopper buys an eligible offer, MerchPaz attributes the sale to the referring agent platform. The platform earns a cost-per-sale (CPS) commission under the merchant’s program terms.",
+      "MerchPaz attributes qualifying sales to the partner who brought the buyer. Partners can earn cost-per-sale (CPS) commissions under an active program and written agreement, including on eligible orders from their own product links.",
     ],
     link: "Try product discovery",
     path: routePaths.developersVerify,

@@ -97,6 +97,13 @@ const ContactSection = () => {
             Tell us about your agent or store. We can help you check platform coverage, explore sales
             commissions, or plan a payment integration.
           </p>
+          {formData.interest === "Channel partner" && (
+            <p className="max-w-md leading-7 text-zinc-600">
+              Interested in a pilot? With partner permission, we’d like to test how verified purchases
+              and affiliate outcomes can improve offer matching, and how to choose a payment route
+              the merchant accepts and the buyer can authorize.
+            </p>
+          )}
           <a
             className="inline-block font-medium text-[var(--pv-primary)] hover:underline"
             href="mailto:contact@pivota.cc"
@@ -175,8 +182,8 @@ const ContactSection = () => {
               <Label htmlFor="message">Message</Label>
               {formData.interest === "Channel partner" && (
                 <p id="partner-brief" className="text-sm leading-5 text-zinc-600">
-                  Which market and use case do you have in mind? Tell us who handles checkout and
-                  what you’d like to test. Please leave out credentials and buyer details.
+                  Share your target market, one public product URL and where the buyer would check out.
+                  Tell us what you’d like to test. Please leave out credentials and buyer details.
                 </p>
               )}
               <Textarea
