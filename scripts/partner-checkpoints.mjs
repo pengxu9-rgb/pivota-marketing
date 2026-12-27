@@ -77,7 +77,8 @@ function comparison(label, cells) {
 }
 
 function section(lines, title, periods, rows, select, ready) {
-  lines.push("", "## " + title, "", "| Measure | Baseline | Week 2 | Week 4 |", "| --- | --- | --- | --- |");
+  lines.push("", "## " + title, "", "| Measure | " + periods.map(p => p.label).join(" | ") + " |",
+    "| --- |" + " --- |".repeat(periods.length));
   for (const [name, measure] of rows) {
     lines.push(comparison(name, periods.map(p => {
       if (!ready(p)) return { text: "Pending" };
@@ -130,8 +131,14 @@ export function compare(baseline, directory, now = new Date()) {
     "Pending means the observation window is still open or has yet to start. Unavailable means no input. A dash means no denominator.",
     "Changes in percentage points (pp) use the baseline. Discovery changes require complete observations for that measure in both periods.",
   ];
-  discoverySections(lines, periods, today);
-  section(lines, "Developer accounts", periods, [
+  return appendMeasures(lines, today, periods);
+}
+
+// The rolling report uses different weeks for each source. Reuse exactly
+// the same labels, denominators and comparability thresholds in both views.
+export function appendMeasures(lines, today, discovery, activation = discovery, receipts = discovery) {
+  discoverySections(lines, discovery, today);
+  section(lines, "Developer accounts", activation, [
     ["New accounts", s => count(s.newAccounts)],
     ["Linked a sandbox agent", perAccount("linked")],
     ["Search with matches", perAccount("searched")],
@@ -140,7 +147,7 @@ export function compare(baseline, directory, now = new Date()) {
     ["Completed / searched", s => rate(s.activated, s.searched)],
     ["Anonymous search calls (separate)", s => count(s.anonymousSearches)],
   ], p => p.developer, p => p.mature <= today);
-  section(lines, "Merchant accounts", periods, [
+  section(lines, "Merchant accounts", activation, [
     ["New accounts", s => count(s.newAccounts)],
     ["Connected within 24 hours", perAccount("connected24h")],
     ["Connected within 7 days", perAccount("connected")],
@@ -151,7 +158,7 @@ export function compare(baseline, directory, now = new Date()) {
   ], p => p.merchant, p => p.mature <= today);
   // A qualified partner can still progress to a test. Review data lacks an
   // observation cutoff, so even fully reviewed weeks can differ in age.
-  section(lines, "Channel inquiries", periods, [
+  section(lines, "Channel inquiries", receipts, [
     ["Received", s => count(s.received)],
     ["Awaiting review", s => count(s.received - s.reviewed)],
     ["Qualified / reviewed", s => rate(s.qualified, s.reviewed, false)],

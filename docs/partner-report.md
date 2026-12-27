@@ -1,5 +1,7 @@
 # Weekly discovery and integration report
 
+For recurring collection, use the [weekly reporting runner](weekly-reporting.md). This guide documents the scoring rules, inputs and offline comparison commands.
+
 Run from the marketing checkout using Node 22 or newer. Keep inputs in a private directory **outside the checkout and Docker context**. The report has no network calls. It can run with just one source. Omitted sources show as unavailable. Empty or malformed data files should be investigated before publishing.
 
 For example, use the UTC week starting 2 November 2026 and ending immediately before 9 November. Substitute the week you are measuring.
