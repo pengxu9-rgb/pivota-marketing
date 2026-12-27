@@ -41,6 +41,11 @@ export default async function MerchantOnboardingPage({
             "Yes. Connect your catalog in the merchant portal so MerchPaz can match products to offers. Shoppers follow links to your product pages and check out with you. You can also connect WooCommerce, Wix or BigCommerce, or ask us about a feed.",
         },
         {
+          heading: "How do I connect Shopify?",
+          body:
+            "Sign in to the merchant portal as a store administrator. Start a check, choose “Connect your store” and select Shopify. Follow the setup guide for your myshopify.com domain. Enter credentials only in the signed-in portal. In Settings → Manage store connections, choose “Sync products” if needed.",
+        },
+        {
           heading: "What does a successful sync prove?",
           body:
             "It confirms Pivota imported catalog data. Check the latest sync time and product count, then open each size’s link as a shopper. Compare the selected variant, price, currency and stock with your store. Sync alone cannot guarantee a recommendation or enable automated checkout.",

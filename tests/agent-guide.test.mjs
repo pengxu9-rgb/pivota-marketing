@@ -128,6 +128,8 @@ test("Shopify setup links the corrected variant to store checkout and distinguis
   assert.match(page, /50 mL offer opens the 30 mL bottle at \$24/);
   assert.match(page, /50 mL offer opens \/products\/serum\?variant=501 at \$36/);
   assert.match(page, /keep my Shopify checkout/i);
+  assert.match(page, /“Connect your store” and select Shopify.*myshopify\.com.*Settings → Manage store connections.*“Sync products”/);
+  assert.doesNotMatch(page, /sales channels/i);
   assert.match(page, /imported catalog data.*cannot guarantee a recommendation or enable automated checkout/);
   assert.ok(page.includes("https://merchant.pivota.cc/agents#shopify-variants"));
 });
