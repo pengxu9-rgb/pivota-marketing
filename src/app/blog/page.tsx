@@ -7,7 +7,7 @@ import { buildMarketingMetadata, demotedBlogSlugs, routePaths } from "@/lib/mark
 export const metadata = buildMarketingMetadata({
   title: "The Pivota blog | Shopping with AI agents",
   description:
-    "Read how AI agents compare offers, how merchants keep control of checkout, and how creators earn commissions on eligible sales.",
+    "Read how AI agents compare offers, how merchants keep control of checkout, and how participating creators can earn commissions on qualifying sales.",
   path: routePaths.blog,
 });
 
@@ -42,7 +42,7 @@ export default async function BlogIndex() {
         </h1>
         <p className="mt-5 max-w-2xl text-lg leading-8 text-muted-foreground">
           How AI agents find the right offer, how merchants keep control of checkout,
-          and how creators earn a share of the sales they drive.
+          and how participating creators can earn commission on qualifying sales.
         </p>
       </div>
 

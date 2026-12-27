@@ -178,8 +178,8 @@ export default function DevelopersFirstCallPage() {
             <section id="product-link" className="min-w-0 rounded-xl border border-border p-6">
               <h2 className="text-xl font-semibold">How can my app buy from a product URL?</h2>
               <p className="mt-3 leading-7 text-muted-foreground">
-                Keep your catalog and recommendations. AgenPaz can check the store’s product page
-                and place an eligible order after buyer approval.
+                Keep your catalog and recommendations. AgenPaz can check the merchant’s product page
+                even if the item is outside Pivota’s catalog. The buyer must approve each eligible order.
               </p>
               <p className="mt-4 text-sm font-medium">Example · One Retro Runner, Orange / Cream, US 9</p>
               <code className="mt-1 block break-all text-sm text-muted-foreground">https://stride.example/products/retro-runner?variant=901</code>
@@ -195,7 +195,10 @@ export default function DevelopersFirstCallPage() {
                   Don’t send the buyer to another checkout.</li>
               </ol>
               <p className="mt-3 text-sm leading-6 text-muted-foreground">
-                This URL is fictional. The sandbox uses a verified test item.
+                This URL is fictional. The sandbox uses a verified test item. In production, your own product
+                link can qualify under an active merchant program and written agreement. Check{" "}
+                <Link className="text-primary underline" href={routePaths.developersMerchPaz + "#cps"}>commission eligibility</Link>{" "}
+                separately from order status.
               </p>
               <div className={styles.actions}>
                 <a className={styles.primary} href="#checkout">Simulate a purchase <ArrowRight aria-hidden /></a>

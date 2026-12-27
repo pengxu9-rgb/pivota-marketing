@@ -17,9 +17,9 @@ const merchantStages = [
   },
   {
     title: "Reward recommendations",
-    body: "With cost-per-sale (CPS) revenue sharing, agent platforms earn a commission on eligible sales attributed to their recommendations.",
-    path: routePaths.promotionReadiness,
-    link: "Check your offers",
+    body: "Under an active cost-per-sale program, partners can earn commission on qualifying sales they bring to your store, including orders that start with their own product links.",
+    path: routePaths.developersMerchPaz + "#cps",
+    link: "Check commission eligibility",
   },
   {
     title: "Accept approved orders",

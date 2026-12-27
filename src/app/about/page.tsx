@@ -26,7 +26,7 @@ const stories = [
     title: "What can I buy?",
     href: "/#merchpaz",
     link: "Explore MerchPaz",
-    text: "An agent can use MerchPaz to compare the same shade across stores, check which offers are in stock and recommend a seller. When a recommendation leads to a qualifying sale, the agent platform earns a commission.",
+    text: "An agent can use MerchPaz to compare the same shade across stores, check which offers are in stock and recommend a seller. Participating partners may earn a commission on qualifying sales under their agreement.",
   },
   {
     title: "Who decides what I spend?",

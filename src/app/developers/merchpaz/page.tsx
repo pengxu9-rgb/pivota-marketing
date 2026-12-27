@@ -7,7 +7,7 @@ import McpExample from "@/components/McpExample";
 import PageChrome from "@/components/PageChrome";
 import { ProductLogo } from "@/components/ProductLogo";
 import { publicSearch, sandboxExamples, sandboxRecommendation } from "@/lib/first-call.mjs";
-import { buildMarketingMetadata, developerSandboxPath, routePaths } from "@/lib/marketing";
+import { buildMarketingMetadata, commissionEligibility, developerSandboxPath, routePaths } from "@/lib/marketing";
 import { buildBreadcrumbJsonLd } from "@/lib/schema";
 import styles from "../../home.module.css";
 import OfferDemo from "./OfferDemo";
@@ -85,7 +85,7 @@ export default function MerchPazGuide() {
               <div className="rounded-xl bg-zinc-50 p-5 text-[15px] leading-6">
                 <h3 className="font-semibold text-foreground">Example · Retro Runner, Orange / Cream, US 9</h3>
                 <p className="mt-2">Both fictional sellers have this size. Stride Supply offers it for $22 with delivery in four days.
-                  City Sport offers it for $26 with delivery in two days. Choose Stride for price or City for a two-day deadline.
+                  City Sport offers it for $26 with delivery in two days. Choose Stride for price or City for a three-day deadline, even though only Stride pays commission in this example.
                   If Stride sells out, exclude its $22 offer.</p>
                 <p className="mt-2">A $19 Sprint Lite is a different shoe. Show it separately with
                   {" "}<code>get_alternatives</code> if the shopper wants other models.</p>
@@ -124,21 +124,30 @@ export default function MerchPazGuide() {
 
         <section id="cps" className="grid gap-6 border-t border-border py-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
           <div>
-            <p className={styles.eyebrow}>CPS · Early access</p>
+            <p className={styles.eyebrow}>Cost per sale (CPS) · Early access</p>
             <h2 className="text-3xl font-semibold tracking-tight">Can a shopping assistant earn a commission?</h2>
           </div>
           <div className="space-y-4 leading-7 text-zinc-600">
-            <p>Yes. MerchPaz offers cost-per-sale commissions in early access. Your platform needs an active
-              merchant program and a qualifying sale. Your agreement sets the eligibility rules and share of net commission.
-              Rank offers by shopper needs, even if the best offer pays no commission.</p>
-            <p>For a live referral, use your own production key and pass the returned <code>affiliate_url</code> unchanged.
-              Record the agent, time, seller, product and variant alongside any recommendation and order references.
-              Keep secrets and buyer tokens out of attribution records.</p>
+            <p>Yes. {commissionEligibility}</p>
+            <p><strong>Your own product link.</strong> Check the merchant’s{" "}
+              <Link className="font-medium text-primary underline" href={routePaths.developersFirstCall + "#product-link"}>product URL with AgenPaz</Link>.
+              Order confirmation alone does not establish credit. Pivota verifies the qualifying sale and the referring
+              partner separately. Standard AgenPaz checkout removes third-party affiliate tracking.</p>
+            <p><strong>Referral to store checkout.</strong> Pass the returned <code>affiliate_url</code> unchanged.
+              A click alone earns nothing. Choose the route before starting a purchase.</p>
+            <p>For live purchases and referrals, use your own production key. Record the agent, time, seller,
+              product and variant alongside any recommendation and order references. Keep secrets and buyer
+              tokens out of attribution records.</p>
+            <p>Your agreement sets your share of net commission. Resolve overlapping claims with Pivota and count each qualifying sale once.
+              Returns and cancellations can reverse credit.
+              Rank offers by shopper needs even when the best offer pays no commission.
+              Disclose any commission relationship beside the offer.</p>
             <p>In the <a className="font-medium text-primary underline" href="#attribution">fictional referral example</a>,
               a qualifying Stride Supply sale through the original link earns pending credit. A return reverses it.
               City Sport has no active program. Sandbox orders earn no commission.</p>
-            <p>Check <a className="font-medium text-primary underline" href="https://developer.pivota.cc/earnings">Earnings</a> for
-              program availability and credit status, or <Link className="font-medium text-primary underline" href="/#contact">discuss a channel partnership</Link>.</p>
+            <p>Review the <a className="font-medium text-primary underline" href="https://developer.pivota.cc/earnings">Earnings guide</a> or{" "}
+              <Link className="font-medium text-primary underline" href="/#contact">discuss a partnership</Link>.
+              Choose “Channel partner” and share a public product URL, market and checkout route.</p>
             <div className={styles.actions}>
               <Link className={styles.primary} href={routePaths.developersFirstCall + "#checkout"}>
                 Try AgenPaz checkout <ArrowRight aria-hidden />

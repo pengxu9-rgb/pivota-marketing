@@ -56,7 +56,7 @@ export const routePaths = {
 
 export const homepageTitle = `${siteName} | ${valueProposition}`;
 export const homepageMetaDescription =
-  "Use AgenPaz to turn eligible product links into buyer-approved orders. Add MerchPaz when your app needs product discovery or offer comparison.";
+  "Pivota helps AI agents compare offers across stores with MerchPaz and complete eligible purchases with the buyer’s approval through AgenPaz.";
 export const defaultOgTitle = homepageTitle;
 export const defaultOgDescription = homepageMetaDescription;
 export const defaultOgImage = "/og-shoppable-web.png";
@@ -115,8 +115,15 @@ export const footerColumns = [
   { title: "Resources", links: resourceNavItems },
 ] as const;
 
+export const shoppingJourney =
+  "MerchPaz helps your agent find the exact item a buyer wants and compare offers across stores. With the buyer’s approval, AgenPaz handles checkout and tracks the order.";
+
+export const commissionEligibility =
+  "MerchPaz attributes qualifying sales to the partner who brought the buyer. This includes eligible AgenPaz orders that start with your own product URL. During early access, confirm that your written agreement and an active merchant program cover the seller, market and route.";
+
 export const coreAnswerBlock = [
-  "Pivota makes the web shoppable for AI agents. AgenPaz helps apps turn an eligible merchant product link into a buyer-approved order. MerchPaz is optional for discovery, offer comparison, and commissions on qualifying sales.",
+  "Pivota makes the web shoppable for AI agents.",
+  shoppingJourney,
   "Merchants keep their storefront, payment providers, and fulfillment systems.",
 ] as const;
 
@@ -167,6 +174,26 @@ export const merchantFaqItems = [
 
 export const developerFaqItems = [
   {
+    question: "We already use Stripe. Where does Pivota fit?",
+    answer: "Keep your existing search and recommendations. MerchPaz helps your agent compare offers for the exact variant across stores. AgenPaz checks a product link, coordinates buyer approval and tracks merchant confirmation. Verify which payment methods and credentials each seller and checkout route support.",
+  },
+  {
+    question: "Can my app earn commission on purchases from its own product links?",
+    answer: "Yes. An eligible AgenPaz purchase can qualify under your written agreement and an active merchant program for the seller, market and route. Pivota verifies the sale and who referred the buyer. Order confirmation alone does not establish commission credit.",
+  },
+  {
+    question: "Can I keep my existing affiliate setup?",
+    answer: "Yes. Choose the route before checkout. For a third-party network, use its approved outbound link and follow its rules. Standard AgenPaz checkout removes external tracking. Pivota assesses its own commission separately. For a Pivota referral to store checkout, pass the returned affiliate_url unchanged. Resolve overlapping claims with Pivota and count each qualifying sale once.",
+  },
+  {
+    question: "What if the best offer pays no commission?",
+    answer: "Recommend it. Compare the exact variant, delivered cost, stock, timing and payment compatibility against the buyer’s request. Disclose any applicable commission alongside the offer. Keep compensation out of ranking and payment selection.",
+  },
+  {
+    question: "Does one integration mean every payment method works?",
+    answer: "Support depends on the seller, buyer, market and payment provider. A wallet can require the buyer’s own approval. Confirm support for the specific route before offering it.",
+  },
+  {
     question: "How do I test checkout with AgenPaz?",
     answer: "Register your agent, open Sandbox and save the test key. Choose a verified test item, register a test buyer issuer and follow the buyer approval links. This simulates a purchase without charging a card or creating a merchant order. Live purchases open on their own once your agent passes the go-live checks.",
   },
@@ -194,8 +221,8 @@ export const developerFaqItems = [
 
 export const homepageFaqItems = [
   {
-    question: "Can I use AgenPaz without MerchPaz?",
-    answer: "Yes. Keep your own catalog, recommendations, and affiliate setup. AgenPaz can start from an eligible product link. Affiliate attribution and commissions are separate and depend on the applicable program.",
+    question: "Can I start with a product link from my own catalog?",
+    answer: "Yes. Send AgenPaz the merchant’s product page to check the exact item, even if it’s outside Pivota’s catalog. If the seller runs out or delivery is too slow, MerchPaz can help your agent find the same item at another store.",
   },
   {
     question: "Does Pivota hold or fund a shopper’s payment?",
@@ -203,8 +230,8 @@ export const homepageFaqItems = [
   },
   {
     question: "How does my agent earn a commission?",
-    answer:
-      "Commissions are in early access. When a merchant’s program is active, use your own production key and pass referral links to shoppers unchanged. MerchPaz attributes qualifying sales to your platform under the program terms. Returns or cancellations can reverse credit. A sandbox purchase earns no commission.",
+    answer: commissionEligibility +
+      " For a referral to store checkout, pass the Pivota link unchanged. Returns or cancellations can reverse credit. Sandbox orders earn nothing.",
   },
   {
     question: "What can AgenPaz do after a buyer approves?",

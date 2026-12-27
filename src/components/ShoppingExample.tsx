@@ -14,14 +14,14 @@ const conversation = [
     id: "find",
     label: "Find",
     title: "Find a matching product",
-    body: "MerchPaz matches the shopper’s request to the right product and size across connected stores.",
-    prompt: "Find me orange sneakers in size 9 for under $30.",
+    body: "A reader shares a product link from a running guide. MerchPaz matches the Orange / Cream Retro Runner in US 9 across stores.",
+    prompt: "Can you find these shoes from my running guide in US 9 for under $30?",
   },
   {
     id: "compare",
     label: "Compare",
     title: "Compare offers",
-    body: "The agent uses MerchPaz to compare the same pair at two stores. Both have size 9, so it recommends the lower price.",
+    body: "Both stores have the exact pair. The agent recommends Stride Supply at $22, saving $4 before shipping and tax.",
     prompt: "Which store has the best price in my size?",
   },
   {
@@ -45,7 +45,7 @@ const steps = [
     id: "confirmation",
     label: "Receipt",
     title: "Order confirmation",
-    body: "Stride Supply confirms the order at $26.50. The agent gets the order number, and MerchPaz credits the referral on eligible sales.",
+    body: "Stride Supply confirms the order at $26.50. The agent gets the order number.",
   },
 ] as const;
 
@@ -174,7 +174,7 @@ export default function ShoppingExample({ children }: { children?: ReactNode }) 
                   </div>
                   <p className="mt-4 flex items-start gap-2 text-sm leading-6 text-zinc-600">
                     <ProductMark product="MerchPaz" />
-                    MerchPaz found size 9 in stock at both stores.
+                    MerchPaz found your size at both stores. We may earn a commission if you buy from Stride Supply.
                   </p>
                 </>
               )}
@@ -224,6 +224,13 @@ export default function ShoppingExample({ children }: { children?: ReactNode }) 
               step={id === "confirmation" ? "done" : placing ? "placing" : "approve"}
               onApprove={() => setPlacing(true)}
             />
+            {id === "confirmation" && (
+              <p className="mt-3 text-sm leading-6 text-zinc-700">
+                <strong>Partner commission.</strong> Pivota separately checks whether the sale qualifies
+                and which partner brought the buyer. A cancellation or return can reverse credit.
+                This example creates no order or earnings.
+              </p>
+            )}
           </TabsContent>
         ))}
       </div>

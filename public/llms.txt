@@ -1,6 +1,10 @@
 # Pivota
 
-> Pivota helps shopping agents find products, compare offers and place buyer-approved orders. Apps can use their own catalog. Merchants can keep their existing checkout.
+> Making the web shoppable for AI agents.
+
+MerchPaz helps your agent find the exact item a buyer wants and compare offers across stores. With the buyer’s approval, AgenPaz handles checkout and tracks the order. AgenPaz can check a merchant’s product page even for an item outside Pivota’s catalog.
+
+Partners can earn commission on qualifying sales, including eligible AgenPaz purchases that start with their own product URL. During early access, confirm that your written agreement and an active merchant program cover this route. Pivota must verify the sale and confirm you brought the buyer.
 
 ## Choose a starting point
 
@@ -10,9 +14,19 @@
 - [Check or connect a store](https://merchant.pivota.cc/agents.md)
 - [Discuss a channel or payment integration](https://pivota.cc/#contact)
 
+## How can partners earn a commission?
+
+**Bring your own product URL.** MerchPaz discovery is optional. You can send a merchant product URL directly to AgenPaz. MerchPaz attributes qualifying AgenPaz purchases to the partner who supplied the link. Checkout eligibility and commission eligibility are separate. External affiliate tracking does not carry over to standard AgenPaz orders.
+
+**Refer a buyer to the store.** For a Pivota referral, preserve the returned `affiliate_url` exactly. A qualifying sale can earn credit when the buyer checks out at the store. A click alone earns nothing.
+
+Confirm that your written agreement and an active merchant program cover the seller, market and purchase route. Pivota must verify that the qualifying sale came from you. Resolve overlapping claims with Pivota and count each qualifying sale once. Rank offers for the buyer. Disclose any applicable commission beside the recommendation or link. Returns and cancellations can reverse credit. Sandbox orders earn nothing.
+
+[Check program requirements](https://pivota.cc/developers/merchpaz#cps) · [Discuss your route](https://pivota.cc/#contact)
+
 ## Products and access
 
-- [MerchPaz](https://pivota.cc/#merchpaz) is Pivota’s commerce graph and decision layer. Agents can compare variants, stock, prices, and promotions. [Cost-per-sale commission eligibility](https://pivota.cc/developers/merchpaz#cps) depends on an active early access program and a qualifying sale. Returns can reverse credit. Sandbox orders earn no commission.
+- [MerchPaz](https://pivota.cc/#merchpaz) is Pivota’s commerce graph and decision layer. It also manages attribution for eligible partner sales. Agents can compare variants, stock, prices, and promotions. Its attribution rules can apply whether you found the product yourself or used MerchPaz.
 - [AgenPaz](https://pivota.cc/#agenpaz) automates checkout through a payment partner after the buyer approves the merchant, items, shipping details, and maximum charge. Only the buyer can approve the purchase. Read the order status before reporting success.
 - [Self-service developer signup](https://developer.pivota.cc/signup) provides a production API key for catalog search. Open the [developer sandbox](https://developer.pivota.cc/sandbox) to set up a test agent and save its test key when it appears. The portal shows the key only once. Live purchases open on their own once the agent passes the [go-live checks](https://pivota.cc/developers/first-call#go-live). There is no review.
 

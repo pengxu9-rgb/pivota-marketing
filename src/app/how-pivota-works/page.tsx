@@ -12,6 +12,7 @@ import {
   developerSignupPath,
   merchantSignupPath,
   routePaths,
+  shoppingJourney,
 } from "@/lib/marketing";
 import { buildBreadcrumbJsonLd, buildServiceJsonLd } from "@/lib/schema";
 import styles from "../home.module.css";
@@ -38,9 +39,9 @@ const roles = [
   {
     label: <ProductLogo product="MerchPaz" height={28} />,
     title: "Which store has the right pair?",
-    body: "MerchPaz connects each size and color to the stores that carry it. The agent can compare offers for that exact pair, including prices, promotions, and stock. On qualifying purchases, MerchPaz credits the referring agent platform with a cost-per-sale (CPS) commission.",
-    link: "Explore more shopping examples",
-    href: routePaths.useCases,
+    body: "MerchPaz connects each size and color to the stores that carry it. The agent can compare offers for that exact pair, including prices, promotions, and stock. Partners can earn a commission on qualifying sales, including purchases that start with a link from their own guide.",
+    link: "Check commission eligibility",
+    href: routePaths.developersMerchPaz + "#cps",
   },
   {
     label: <ProductLogo product="AgenPaz" height={28} />,
@@ -70,8 +71,7 @@ export default function HowPivotaWorksPage() {
         <section className="py-10 lg:py-16">
           <h1 className={styles.heading}>How Pivota works</h1>
           <p className="mt-5 max-w-3xl text-lg leading-8 text-muted-foreground">
-            Follow an AI agent shopping for a pair of sneakers. MerchPaz helps it find the right
-            offer. Once the buyer approves, AgenPaz places the order at a participating store.
+            {shoppingJourney}
           </p>
           <div className="mt-8">
             <ShoppingExample />
