@@ -71,7 +71,7 @@ const routeRevisionDates: Readonly<Record<string, string>> = {
   "/ai-readiness": "2026-12-12",
   "/promotion-readiness": "2026-12-12",
   "/how-pivota-works": "2026-12-22",
-  "/merchant-onboarding": "2026-12-26",
+  "/merchant-onboarding": "2026-12-27",
   "/use-cases": "2026-12-12",
   "/decisions-and-execution": "2026-12-14",
   "/make-products-discoverable-to-ai-shopping-agents": "2026-12-12",

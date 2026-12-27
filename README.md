@@ -49,4 +49,4 @@ Each deploy tells IndexNow search engines (Bing, Yandex, Seznam, Naver and other
 
 ## Discovery and partner activation
 
-[Run the weekly report](docs/partner-report.md) to compare named and unbranded search results, AI citations, seven-day portal activation and reviewed channel inquiries. Run `node --test scripts/*.test.mjs tests/*.test.mjs` to test the reporting rules and public guides offline.
+[Run the weekly report](docs/partner-report.md) to compare named and unbranded search results, AI citations, seven-day portal activation and reviewed channel inquiries. Use the [baseline comparison](docs/partner-report.md#compare-the-baseline-with-weeks-two-and-four) to check changes after two and four weeks. Run `node --test scripts/*.test.mjs tests/*.test.mjs` to test the reporting rules and public guides offline.

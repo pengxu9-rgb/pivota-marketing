@@ -1,20 +1,20 @@
 // Local-only weekly report. Read only the files listed in docs/partner-report.md.
 // Never print an inquiry reference, URL, account identifier or raw input line.
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { scoreDiscovery, template } from "./discovery.mjs";
 
 export function week(start) {
   const date = new Date(start);
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(start) || Number.isNaN(date.getTime()) || !date.toISOString().startsWith(start)) {
+  if (typeof start !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(start) || !Number.isFinite(date.getTime()) || !date.toISOString().startsWith(start)) {
     throw new Error("Use a UTC week start in YYYY-MM-DD format");
   }
   date.setUTCDate(date.getUTCDate() + 7);
   return { start, end: date.toISOString().slice(0, 10) };
 }
 
-const fraction = (n, d) => d ? `${n}/${d} (${(n * 100 / d).toFixed(1)}%)` : "—";
+export const fraction = (n, d) => d ? `${n}/${d} (${(n * 100 / d).toFixed(1)}%)` : "—";
 const uuid = /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/;
 export function countInquiries(receipts, reviews, period) {
   const received = new Map();
@@ -42,44 +42,68 @@ export function countInquiries(receipts, reviews, period) {
   };
 }
 
-function cohort(source, fields) {
-  const [first, second, independent] = fields;
-  if (!["newAccounts", ...fields].every(key => Number.isSafeInteger(source[key]) && source[key] >= 0) ||
-      source[first] > source.newAccounts || source[second] > source[first] ||
-      (independent === "diagnostics" && source.diagnostics > source.newAccounts)) {
-    throw new Error("Expected valid portal counts and an ordered activation funnel");
+export function checkCohort(portal, data, period, extended = false) {
+  if (data?.start !== period.start || data.end !== period.end) throw new Error("Report sources must cover the same UTC week");
+  const isDeveloper = portal === "developer";
+  const extra = isDeveloper ? ["linked", "activated24h"] : ["connected24h", "synced24h"];
+  const enhanced = extended || extra.some(key => Object.hasOwn(data, key));
+  const fields = isDeveloper ? ["searched", "activated", "anonymousSearches"] : ["connected", "synced", "diagnostics"];
+  if (enhanced) fields.push(...extra);
+  const valid = ["newAccounts", ...fields].every(key => Number.isSafeInteger(data[key]) && data[key] >= 0);
+  const ordered = isDeveloper
+    ? data.activated <= data.searched && data.searched <= data.newAccounts &&
+      (!enhanced || (data.activated24h <= data.activated && data.searched <= data.linked && data.linked <= data.newAccounts))
+    : data.synced <= data.connected && data.connected <= data.newAccounts && data.diagnostics <= data.newAccounts &&
+      (!enhanced || (data.synced24h <= data.synced && data.synced24h <= data.connected24h && data.connected24h <= data.connected));
+  if (!valid || !ordered) throw new Error("Expected valid portal counts and an ordered activation funnel");
+}
+
+export function readInput(directory, name) {
+  const file = join(directory, name);
+  try { return JSON.parse(readFileSync(file, "utf8")); }
+  catch (error) {
+    if (error.code === "ENOENT") return undefined;
+    throw new Error("Cannot read report input as JSON");
   }
+}
+
+// Both reports use exactly the same denominators, receipt deduplication and answer scoring.
+export function loadWeek(period, directory) {
+  const read = name => readInput(directory, name);
+  const discovery = new Map();
+  const files = readdirSync(directory).filter(name => /^discovery-[\w.-]+\.json$/.test(name)).sort();
+  for (const name of files) {
+    const batch = read(name);
+    if (batch?.start !== period.start || batch.end !== period.end) throw new Error("Report sources must cover the same UTC week");
+    const scores = scoreDiscovery(batch);
+    const key = [batch.engine, batch.market].join(" · ");
+    if (discovery.has(key.toLowerCase())) throw new Error("Duplicate engine and market");
+    discovery.set(key.toLowerCase(), { key, scores });
+  }
+  const developer = read("developer.json");
+  const merchant = read("merchant.json");
+  if (developer !== undefined) checkCohort("developer", developer, period);
+  if (merchant !== undefined) checkCohort("merchant", merchant, period);
+  const receipts = read("inquiries.json");
+  const reviews = read("reviews.json");
+  let inquiries;
+  if (receipts !== undefined || reviews !== undefined) {
+    if (!Array.isArray(receipts) || (reviews !== undefined && !Array.isArray(reviews))) throw new Error("Check inquiry and review arrays");
+    inquiries = countInquiries(receipts, reviews ?? [], period);
+  }
+  return { discovery, developer, merchant, inquiries };
 }
 
 export function weeklyReport(start, directory) {
   const period = week(start);
-  const read = name => {
-    const file = join(directory, name);
-    if (!existsSync(file)) return undefined;
-    try { return JSON.parse(readFileSync(file, "utf8")); }
-    catch { throw new Error("Cannot read report input as JSON"); }
-  };
-  const dated = name => {
-    const data = read(name);
-    if (data !== undefined && (data?.start !== period.start || data.end !== period.end)) {
-      throw new Error("Report sources must cover the same UTC week");
-    }
-    return data;
-  };
+  const { discovery, developer, merchant, inquiries } = loadWeek(period, directory);
   const lines = [
     `# Pivota discovery and integration · ${start}`, "",
     `UTC week ending before ${period.end}. A dash means no denominator. Missing sources are marked unavailable.`,
     "", "## Discovery", "",
   ];
-  const batches = readdirSync(directory).filter(name => /^discovery-[\w.-]+\.json$/.test(name)).sort();
-  if (!batches.length) lines.push("Unavailable");
-  const seen = new Set();
-  for (const name of batches) {
-    const batch = dated(name);
-    const scores = scoreDiscovery(batch);
-    const key = [batch.engine, batch.market].join(" · ");
-    if (seen.has(key.toLowerCase())) throw new Error("Duplicate engine and market");
-    seen.add(key.toLowerCase());
+  if (!discovery.size) lines.push("Unavailable");
+  for (const { key, scores } of discovery.values()) {
     lines.push(`### ${key}`, "",
       "| Prompts | Top five | Preferred page | AI trials | Mentions | Direct citations | Supported citations | Correct next step | Critical errors |",
       "| --- | --- | --- | --- | --- | --- | --- | --- | --- |");
@@ -96,27 +120,20 @@ export function weeklyReport(start, directory) {
     lines.push("");
   }
 
-  const developer = dated("developer.json");
-  const merchant = dated("merchant.json");
   lines.push("", "## First seven days after signup", "");
   if (developer) {
-    cohort(developer, ["searched", "activated", "anonymousSearches"]);
     lines.push(`- Developer accounts · ${developer.newAccounts} new, ${fraction(developer.searched, developer.newAccounts)} searched the sandbox, ${fraction(developer.activated, developer.newAccounts)} searched then completed a simulation.`,
       `- Anonymous public searches during the week · ${developer.anonymousSearches}`);
   } else lines.push("- Developer accounts · unavailable");
   if (merchant) {
-    cohort(merchant, ["connected", "synced", "diagnostics"]);
     lines.push(`- Merchant accounts · ${merchant.newAccounts} new, ${fraction(merchant.connected, merchant.newAccounts)} connected, ${fraction(merchant.synced, merchant.newAccounts)} synced.`,
       `- Merchants with a URL diagnostic · ${fraction(merchant.diagnostics, merchant.newAccounts)}. May overlap with syncs.`);
   } else lines.push("- Merchant accounts · unavailable");
 
   lines.push("", "## Channel inquiries received this week", "");
-  const receipts = read("inquiries.json");
-  const reviews = read("reviews.json");
-  if (receipts === undefined && reviews === undefined) lines.push("Unavailable");
+  if (!inquiries) lines.push("Unavailable");
   else {
-    if (!Array.isArray(receipts) || (reviews !== undefined && !Array.isArray(reviews))) throw new Error("Check inquiry and review arrays");
-    const { received, reviewed, qualified, tested } = countInquiries(receipts, reviews ?? [], period);
+    const { received, reviewed, qualified, tested } = inquiries;
     lines.push(`- ${received} accepted by the mail provider, ${received - reviewed} awaiting review.`);
     if (reviewed) lines.push(`- Qualified conversations · ${fraction(qualified, reviewed)} reviewed. Integrations tested · ${fraction(tested, qualified)} qualified.`);
     else lines.push("- Qualification and testing · unavailable");
