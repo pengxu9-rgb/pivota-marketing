@@ -44,7 +44,7 @@ test("an unsafe log window, missing day, routing change or malformed result cann
     { sink: { disabled: true } }, { sink: { exclusions: [{}] } }, { sink: { destination: "other" } },
     { sink: { filter: 'resource.type="other"' } }, { bucket: { retentionDays: 7 } },
     { bucket: { lifecycleState: "DELETING" } }, { gap: "2026-12-31" }, { failure: true }, { noStdout: true },
-    { entries: [{ jsonPayload: { ...event, acceptedAt: "2027-01-03T00:00:00.000Z" } }] },
+    { entries: [{ jsonPayload: { ...event, acceptedAt: "invalid" } }] },
   ]) assert.throws(() => exportReceipts(period, now, cloud(options)));
   for (const day of ["2027-01-02", "2027-01-26"]) {
     assert.throws(() => exportReceipts(period, Date.parse(day), cloud()), /window/);
@@ -74,4 +74,18 @@ test("use fixed companion CLIs, explicit profiles and only the agreed portal agg
     assert.throws(() => exportPortal(key, period, env, () => ({ ...counts, start: period.end })));
     assert.throws(() => exportPortal(key, period, env, () => ({ ...counts, newAccounts: 0 })));
   }
+});
+
+test("validate log-time matches before assigning receipts by acceptance week", () => {
+  const query = entries => (cmd, args) => {
+    if (args.includes("--freshness=30d") && !args[2].includes("timestamp >=")) return [];
+    return cloud({ entries })(cmd, args);
+  };
+  const logged = acceptedAt => ({ timestamp: event.acceptedAt, jsonPayload: { ...event, acceptedAt } });
+  for (const value of ["bad", null, "2026-12-27", "2026-12-27T00:00:00.000+00:00"]) {
+    assert.throws(() => exportReceipts(period, now, query([logged(value)])));
+  }
+  const entries = [logged("2026-12-26T23:59:59.999Z"), logged("2027-01-03T00:00:00.000Z"),
+    { ...logged(event.acceptedAt), timestamp: "2027-01-03T00:00:00.001Z" }];
+  assert.deepEqual(exportReceipts(period, now, query(entries)), [event]);
 });

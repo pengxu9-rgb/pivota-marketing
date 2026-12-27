@@ -68,17 +68,25 @@ export function exportReceipts(period, now, query = read) {
     const time = Date.parse(sample[0]?.timestamp);
     if (!(time >= at && time < at + day)) throw new Error("Missing marketing heartbeat");
   }
-  const window = ' AND timestamp >= "' + period.start + 'T00:00:00Z" AND timestamp < "' + period.end + 'T00:00:00Z"';
+  const logged = 'timestamp >= "' + period.start + 'T00:00:00Z" AND timestamp < "' + period.end + 'T00:00:00Z"';
+  const window = " AND " + logged;
   const stdout = logs("read", service + window + ' AND log_id("run.googleapis.com/stdout")', "--limit=1");
   if (!Array.isArray(stdout) || !stdout.length) throw new Error("Missing application log stream");
   const failed = logs("read", service + window +
     ' AND (textPayload:"Could not record channel inquiry" OR textPayload:"channel_inquiry_received"' +
     ' OR (jsonPayload.event="channel_inquiry_received" AND NOT jsonPayload.acceptedAt:*))', "--limit=1");
   if (!Array.isArray(failed) || failed.length) throw new Error("Receipt logging failed");
+  // Include in-week logs even when acceptedAt is malformed. Delayed records
+  // belong to the week of acceptance, regardless of log ingestion time.
+  const accepted = 'jsonPayload.acceptedAt >= "' + period.start + 'T00:00:00.000Z"' +
+    ' AND jsonPayload.acceptedAt < "' + period.end + 'T00:00:00.000Z"';
   const entries = logs("read", service + ' AND jsonPayload.event="channel_inquiry_received"' +
-    ' AND jsonPayload.acceptedAt >= "' + period.start + 'T00:00:00.000Z"' +
-    ' AND jsonPayload.acceptedAt < "' + period.end + 'T00:00:00.000Z"', "--freshness=30d");
-  const receipts = entries.map(({ jsonPayload: { event, acceptedAt, reference } }) => ({ event, acceptedAt, reference }));
+    " AND ((" + logged + ") OR (" + accepted + "))", "--freshness=30d");
+  const receipts = entries.map(({ jsonPayload: { event, acceptedAt, reference } }) => {
+    if (typeof acceptedAt !== "string" || !Number.isFinite(Date.parse(acceptedAt)) ||
+        new Date(acceptedAt).toISOString() !== acceptedAt) throw new Error("Invalid receipt timestamp");
+    return { event, acceptedAt, reference };
+  }).filter(row => row.acceptedAt >= period.start && row.acceptedAt < period.end);
   countInquiries(receipts, [], period);
   return receipts;
 }
