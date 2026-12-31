@@ -32,6 +32,7 @@ function cloud(options = {}) {
     const filter = args[2];
     assert.match(filter, /service_name="marketing"/);
     const fields = f => assert.equal(args.at(-1), "--format=json(" + f + ")");
+    if (filter.includes('timestamp < "2026-12-27T00:00:00.000Z"')) return [];
     if (filter.includes("Could not record")) {
       fields("timestamp");
       assert.ok(args.includes("--limit=1"));
@@ -197,4 +198,70 @@ test("one missing pulse within an otherwise covered week leaves the whole week u
   const signals = Array.from({ length: 168 }, (_, h) => marker(at(start + h * hour)));
   signals.splice(92, 1);
   assert.throws(() => exportReceipts(period, now, cloud({ signals })), { code: "APPLICATION_COVERAGE" });
+});
+
+// The same request and outcomes are observed from both sides of Sunday midnight.
+function boundaryFixture({ forms, signals = [], entries = [], gap = false }) {
+  return (cmd, args) => {
+    if (args[1] !== "read") return cloud()(cmd, args);
+    const filter = args[2];
+    const from = Date.parse(filter.match(/timestamp >= "([^"]+)"/)[1]);
+    const until = Date.parse(filter.match(/timestamp < "([^"]+)"/)[1]);
+    const inside = time => from <= Date.parse(time) && Date.parse(time) < until;
+    if (filter.includes("Could not record")) return [];
+    if (filter.includes('httpRequest.requestMethod="POST"')) return forms.filter(r => inside(r.timestamp));
+    const rows = [];
+    for (let ms = from; ms < until; ms += hour) rows.push(marker(at(ms)));
+    if (filter.includes("run.googleapis.com/stdout")) return rows.concat(signals.filter(r => inside(r.timestamp)));
+    if (filter.includes("run.googleapis.com/requests")) return gap ? rows.slice(1) : rows;
+    if (filter.includes("jsonPayload.acceptedAt")) {
+      return entries.filter(r => inside(r.timestamp) || inside(r.jsonPayload.acceptedAt));
+    }
+    throw new Error("Unexpected query");
+  };
+}
+
+const boundary = Date.parse(period.end);
+const crossing = post(at(boundary - 1000), 200, "2s");
+const requestWindow = (days, after) => {
+  const cut = boundary + (after ? 0 : -days * 24 * hour);
+  return { start: at(cut).slice(0, 10), end: at(cut + days * 24 * hour).slice(0, 10) };
+};
+const boundaryRun = (days, after, options) => exportReceipts(requestWindow(days, after),
+  boundary + 8 * 24 * hour, boundaryFixture({ forms: [crossing], ...options }));
+
+test("only the UTC day and week of acceptance count a form spanning Sunday midnight", () => {
+  for (const offset of [-500, 0, 500]) {
+    const acceptedAt = at(boundary + offset);
+    const jsonPayload = { ...event, acceptedAt };
+    const delayed = { resource: resource(), timestamp: at(boundary + 2000), jsonPayload };
+    const signals = [marker(acceptedAt, "demo_non_channel_accepted")];
+    for (const days of [1, 7]) {
+      for (const after of [true, false]) {
+        const expected = after === (offset >= 0) ? [jsonPayload] : [];
+        assert.deepEqual(boundaryRun(days, after, { entries: [delayed] }), expected);
+        assert.deepEqual(boundaryRun(days, after, { signals }), []);
+      }
+    }
+  }
+});
+
+test("an adjacent observation cannot stand in for a missing outcome or incomplete coverage", () => {
+  for (const after of [true, false]) {
+    const adjacent = boundary + (after ? -500 : 500);
+    const signal = marker(at(adjacent), "demo_non_channel_accepted");
+    const other = post(at(boundary + (after ? -2000 : 100)), 200, after ? "1.5s" : "0.6s");
+    for (const options of [
+      { signals: [] },
+      { signals: [signal, signal] },
+      { signals: [signal], forms: [crossing, other] },
+      { signals: [marker(at(adjacent), "demo_non_channel_accepted", "marketing-00041-abc")] },
+      { signals: [marker(at(adjacent + (after ? -60_000 : 60_000)), "demo_non_channel_accepted")] },
+    ]) assert.throws(() => boundaryRun(1, after, options), { code: "FORM_COVERAGE" });
+    assert.throws(() => boundaryRun(7, after, { signals: [signal], gap: true }), { code: "REQUEST_COVERAGE" });
+    const malformed = { resource: resource(), timestamp: at(boundary + (after ? 100 : -100)),
+      jsonPayload: { ...event, acceptedAt: "invalid" } };
+    assert.throws(() => boundaryRun(7, after, { signals: [signal], entries: [malformed] }),
+      { code: "RECEIPT_FAILURE" });
+  }
 });

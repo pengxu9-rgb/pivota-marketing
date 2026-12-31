@@ -115,6 +115,12 @@ function checkTraffic(log, start, end) {
     if (hours.size !== 24) fail("REQUEST_COVERAGE");
   }
 
+  const { pulses, outcomes } = readSignals(log, start, end);
+  for (const key of active) if (!pulses.has(key)) fail("APPLICATION_COVERAGE");
+  return { active, outcomes };
+}
+
+function readSignals(log, start, end) {
   const markers = log.rows('log_id("run.googleapis.com/stdout") AND ' + between(start, end) +
     ' AND (jsonPayload.event="channel_inquiry_heartbeat" OR jsonPayload.event="demo_non_channel_accepted")',
     revisionFields + ",jsonPayload.event", 10_000, "APPLICATION_COVERAGE");
@@ -132,23 +138,22 @@ function checkTraffic(log, start, end) {
       outcomes.push({ name, ms });
     } else fail("APPLICATION_COVERAGE");
   }
-  for (const key of active) if (!pulses.has(key)) fail("APPLICATION_COVERAGE");
-  return { active, outcomes };
+  return { pulses, outcomes };
 }
 
 // Cloud Run timestamps requests at start. Include the preceding hour (the
 // maximum service timeout). Match accepted outcomes to the same revision
 // inside the observed request duration, allowing one second of clock skew.
 // The URL is filtered by Logging and is never returned to the reporter.
-function checkForms(log, start, end, { active, outcomes }) {
-  const form = requests + ' AND httpRequest.requestMethod="POST" AND ' + between(start - hour, end) +
+function readForms(log, start, end) {
+  const form = requests + ' AND httpRequest.requestMethod="POST" AND ' + between(start, end) +
     ' AND (httpRequest.requestUrl =~ "(?i)^(https?://[^/]+)?/+(api/+demo([/?#]|$)|[^?#]*%|[^?#]*[.][.]/)"' +
     ' OR NOT httpRequest.requestUrl:*)';
   const rows = log.rows(form, "timestamp,httpRequest.status,httpRequest.latency,resource.labels.revision_name",
     10_000, "FORM_COVERAGE");
-  const pending = [];
+  const forms = [];
   for (const row of rows) {
-    const ms = observed(row, start - hour, end, "FORM_COVERAGE");
+    const ms = observed(row, start, end, "FORM_COVERAGE");
     const name = revision(row, "FORM_COVERAGE");
     // Only pre-delivery validation failures return 400 from this handler.
     if (row.httpRequest?.status === 400) continue;
@@ -156,36 +161,51 @@ function checkForms(log, start, end, { active, outcomes }) {
     if (typeof elapsed !== "string" || !/^\d+(?:\.\d{1,9})?s$/.test(elapsed)) fail("FORM_COVERAGE");
     const duration = Math.ceil(Number(elapsed.slice(0, -1)) * 1000);
     if (duration > hour) fail("FORM_COVERAGE");
-    const finish = ms + duration;
-    if (finish + 1 < start) continue;
-    if (row.httpRequest.status !== 200 || legacy(name) ||
-        (ms >= start && !active.has(slot(name, ms)))) fail("FORM_COVERAGE");
-    pending.push({ name, ms, finish });
+    forms.push({ name, ms, finish: ms + duration, status: row.httpRequest.status });
   }
-  if (pending.length !== outcomes.length) fail("FORM_COVERAGE");
-  // Ambiguous concurrent matches cannot establish a zero. Do not guess
-  // which submission generated an anonymous marker or expose trace IDs.
-  for (const outcome of outcomes) {
-    const matches = pending.filter(row => row.name === outcome.name &&
-      row.ms - 1000 <= outcome.ms && outcome.ms <= row.finish + 1000);
-    if (matches.length !== 1 || matches[0].matched) fail("FORM_COVERAGE");
-    matches[0].matched = true;
-  }
+  return forms;
 }
 
-// Use the same per-day coverage checks for daily and Sunday. No partial
-// week, missing read or unmatched form may silently become a verified zero.
-export function exportReceipts(period, now, query = read) {
-  const start = Date.parse(period.start);
-  const end = Date.parse(period.end);
-  if (!Number.isFinite(now) || !Number.isFinite(start) || !Number.isFinite(end) ||
-      iso(start).slice(0, 10) !== period.start || iso(end).slice(0, 10) !== period.end ||
-      ![day, 7 * day].includes(end - start) || now < end + hour || now - (start - hour) >= 30 * day) {
-    throw new Error("Outside receipt window");
+function checkForms(log, start, end, { active, outcomes }, seen) {
+  const forms = readForms(log, start - hour, end);
+  const pending = forms.filter(row => row.finish + 1 >= start);
+  for (const row of pending) {
+    if (row.status !== 200 || legacy(row.name) ||
+        (row.ms >= start && !active.has(slot(row.name, row.ms)))) fail("FORM_COVERAGE");
   }
-  const log = logReader(query);
-  checkRouting(log, now - (start - hour));
-  const traffic = checkTraffic(log, start, end);
+
+  // A neighboring outcome can explain a crossing POST only if no other form
+  // could have generated it. An unpaired in-window outcome always fails.
+  const eligible = new Set(pending);
+  function reconcile(events, adjacent = false) {
+    for (const event of events) {
+      const matches = forms.filter(row => row.name === event.name &&
+        row.ms - 1000 <= event.ms && event.ms <= row.finish + 1000);
+      const target = matches.find(row => eligible.has(row));
+      if (!target && adjacent) continue;
+      if (!target || matches.length !== 1 || target.matched) fail("FORM_COVERAGE");
+      if (adjacent && (event.ms < start ? target.ms >= start : target.finish < end)) fail("FORM_COVERAGE");
+      target.matched = true;
+    }
+  }
+  reconcile(outcomes);
+  // Only read across a boundary when an unresolved form actually spans it.
+  // Pull potential competitors from the adjacent side before matching.
+  function adjacent(from, until, prior) {
+    const extra = readSignals(log, from, until).outcomes;
+    readReceipts(log, from, until, extra, seen);
+    if (!extra.length) fail("FORM_COVERAGE");
+    const competitors = prior ? readForms(log, from - hour - 1000, start - hour)
+      : readForms(log, end, until + 1000);
+    forms.push(...competitors);
+    reconcile(extra, true);
+  }
+  if (pending.some(row => !row.matched && row.ms < start)) adjacent(start - hour, start, true);
+  if (pending.some(row => !row.matched && row.finish >= end)) adjacent(end, end + hour, false);
+  if (pending.some(row => !row.matched)) fail("FORM_COVERAGE");
+}
+
+function readReceipts(log, start, end, outcomes, seen) {
   const logged = between(start, end);
   log.rows(logged + ' AND (textPayload:"Could not record channel inquiry" OR textPayload:"channel_inquiry_received"' +
     ' OR textPayload:"demo_non_channel_accepted" OR (jsonPayload.event="channel_inquiry_received" AND NOT jsonPayload.acceptedAt:*))',
@@ -195,19 +215,38 @@ export function exportReceipts(period, now, query = read) {
   const entries = log.receipts('jsonPayload.event="channel_inquiry_received" AND ((' + logged + ') OR (' + accepted + '))');
   if (!Array.isArray(entries)) fail("RECEIPT_FAILURE");
   const receipts = [];
-  const seen = new Map();
   for (const row of entries) {
     const { event, acceptedAt, reference } = row?.jsonPayload ?? {};
     if (event !== "channel_inquiry_received" || typeof acceptedAt !== "string" ||
         !Number.isFinite(Date.parse(acceptedAt)) || iso(Date.parse(acceptedAt)) !== acceptedAt) fail("RECEIPT_FAILURE");
-    if (acceptedAt < period.start || acceptedAt >= period.end) continue;
+    if (acceptedAt < iso(start) || acceptedAt >= iso(end)) continue;
     const name = revision(row, "RECEIPT_FAILURE");
-    if (seen.has(reference) && seen.get(reference) !== name) fail("RECEIPT_FAILURE");
-    if (!seen.has(reference)) traffic.outcomes.push({ name, ms: Date.parse(acceptedAt) });
-    seen.set(reference, name);
+    const prior = seen.get(reference);
+    if (prior && (prior.name !== name || prior.acceptedAt !== acceptedAt)) fail("RECEIPT_FAILURE");
+    if (!prior) outcomes.push({ name, ms: Date.parse(acceptedAt) });
+    seen.set(reference, { name, acceptedAt });
     receipts.push({ event, acceptedAt, reference });
   }
-  try { countInquiries(receipts, [], period); } catch { fail("RECEIPT_FAILURE"); }
-  checkForms(log, start, end, traffic);
+  try { countInquiries(receipts, [], { start: iso(start), end: iso(end) }); }
+  catch { fail("RECEIPT_FAILURE"); }
+  return receipts;
+}
+
+// Use the same per-day coverage checks for daily and Sunday. No partial
+// week, missing read or unmatched form may silently become a verified zero.
+export function exportReceipts(period, now, query = read) {
+  const start = Date.parse(period.start);
+  const end = Date.parse(period.end);
+  if (!Number.isFinite(now) || !Number.isFinite(start) || !Number.isFinite(end) ||
+      iso(start).slice(0, 10) !== period.start || iso(end).slice(0, 10) !== period.end ||
+      ![day, 7 * day].includes(end - start) || now < end + hour || now - (start - 2 * hour - 1000) >= 30 * day) {
+    throw new Error("Outside receipt window");
+  }
+  const log = logReader(query);
+  checkRouting(log, now - (start - 2 * hour - 1000));
+  const traffic = checkTraffic(log, start, end);
+  const seen = new Map();
+  const receipts = readReceipts(log, start, end, traffic.outcomes, seen);
+  checkForms(log, start, end, traffic, seen);
   return receipts;
 }
