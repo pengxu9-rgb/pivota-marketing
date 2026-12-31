@@ -29,4 +29,6 @@ jobs:
       - name: Test scripts
         run: node --test scripts/*.test.mjs tests/*.test.mjs
       - name: Build
-        run: docker build --target builder .
+        run: docker build --target builder -t marketing-builder .
+      - name: Verify bundled heartbeat and inquiry outcomes on loopback
+        run: docker run --rm --network none marketing-builder node --test scripts/verify-inquiry-build.mjs

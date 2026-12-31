@@ -1,13 +1,14 @@
 import { randomUUID } from "node:crypto";
+import { reportInquiryLogFailure } from "./inquiry-logging.mjs";
 
 const escapeHtml = (value) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 
 /**
- * Keep the private inquiry in the notification. Only its random reference, event
- * and acceptance timestamp go to Cloud Logging. Qualification happens later.
+ * Keep private details in the notification. Channel receipts carry a random
+ * reference and acceptance time. Other accepted demos emit only a count marker.
  * @param {{name: string, company: string, email: string, phone?: string|null, interest: string, message?: string|null}} data
  * @param {(mail: {subject: string, text: string, html: string, replyTo: string}) => Promise<boolean>} send
- * @param {(event: {event:string, reference:string, acceptedAt:string}) => void} record
+ * @param {(event: {event:"channel_inquiry_received", reference:string, acceptedAt:string} | {event:"demo_non_channel_accepted"}) => void} record
  */
 export async function deliverInquiry(data, send, record) {
   const { interest, name, company, email, phone, message } = data;
@@ -24,12 +25,14 @@ export async function deliverInquiry(data, send, record) {
       `<p><strong>${label}:</strong> ${escapeHtml(value).replace(/\r?\n/g, "<br/>")}</p>`).join(""),
     replyTo: email,
   });
-  if (sent && reference) {
+  if (sent) {
     // A reporting failure must never invite a retry of a delivered email.
     try {
-      record({ event: "channel_inquiry_received", reference, acceptedAt: new Date().toISOString() });
+      record(reference
+        ? { event: "channel_inquiry_received", reference, acceptedAt: new Date().toISOString() }
+        : { event: "demo_non_channel_accepted" });
     } catch {
-      console.error("Could not record channel inquiry");
+      reportInquiryLogFailure();
     }
   }
   return sent;

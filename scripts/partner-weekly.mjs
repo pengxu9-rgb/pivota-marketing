@@ -165,8 +165,16 @@ export async function run(directory, {
       const reviews = read(join(folder, "reviews.json"));
       if (!Array.isArray(received) || (reviews !== undefined && !Array.isArray(reviews))) throw new Error();
       p.inquiries = countInquiries(received, reviews ?? [], p);
-    } catch {
-      warnings.push("Channel inquiries · " + p.start + " · verify log coverage, permissions and review files");
+    } catch (error) {
+      // Never include provider output, log fields or reviewer input in reports.
+      const next = new Map([
+        ["REQUEST_COVERAGE", "check request logs for every UTC hour"],
+        ["APPLICATION_COVERAGE", "check hourly application heartbeats by serving revision"],
+        ["FORM_COVERAGE", "reconcile demo submissions and recorded outcomes"],
+        ["RECEIPT_FAILURE", "check for failed or malformed inquiry receipts"],
+        ["ETIMEDOUT", "retry the timed-out inquiry read"],
+      ]).get(error?.code) ?? "verify log coverage, permissions and review files";
+      warnings.push("Channel inquiries · " + p.start + " · " + next);
     }
   }
   for (const p of due(activation)) {

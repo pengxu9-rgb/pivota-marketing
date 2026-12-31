@@ -12,6 +12,17 @@ const sink = {
   destination: "logging.googleapis.com/projects/pivota-prod/locations/global/buckets/_Default",
   filter: 'NOT LOG_ID("cloudaudit.googleapis.com/activity") AND NOT LOG_ID("externalaudit.googleapis.com/activity")',
 };
+const hour = 3_600_000;
+const start = Date.parse(period.start);
+const at = ms => new Date(ms).toISOString();
+const resource = revision => ({ labels: { revision_name: revision || "marketing-00040-abc" } });
+const marker = (timestamp, event = "channel_inquiry_heartbeat", revision) => ({
+  timestamp, resource: resource(revision), jsonPayload: { event },
+});
+const post = (timestamp = event.acceptedAt, status = 200, latency = "1.2s") => ({
+  timestamp, resource: resource(), httpRequest: { status, latency },
+});
+
 function cloud(options = {}) {
   return (cmd, args) => {
     assert.equal(cmd, "gcloud");
@@ -20,16 +31,38 @@ function cloud(options = {}) {
     if (args[1] === "buckets") return { lifecycleState: "ACTIVE", retentionDays: 30, ...options.bucket };
     const filter = args[2];
     assert.match(filter, /service_name="marketing"/);
-    if (filter.includes("log_id(")) return options.noStdout ? [] : [{ timestamp: period.start }];
-    if (filter.includes("textPayload")) return options.failure ? [{}] : [];
-    if (filter.includes("jsonPayload.event")) {
-      assert.ok(args.includes("--freshness=30d") && !args.includes("--limit=1"));
-      assert.match(filter, /acceptedAt >= "2026-12-27T00:00:00.000Z" AND jsonPayload.acceptedAt < "2027-01-03T00:00:00.000Z"/);
-      return options.entries ?? [];
+    const fields = f => assert.equal(args.at(-1), "--format=json(" + f + ")");
+    if (filter.includes("Could not record")) {
+      fields("timestamp");
+      assert.ok(args.includes("--limit=1"));
+      return options.failure ? [{}] : [];
     }
-    assert.ok(args.includes("--format=json(timestamp)") && args.includes("--limit=1"));
-    const timestamp = filter.match(/timestamp >= "([^"]+)"/)[1];
-    return timestamp.startsWith(options.gap) ? [] : [{ timestamp }];
+    if (filter.includes('httpRequest.requestMethod="POST"')) {
+      fields("timestamp,httpRequest.status,httpRequest.latency,resource.labels.revision_name");
+      assert.ok(filter.includes("2026-12-26T23:00:00.000Z"));
+      assert.ok(filter.includes("api/+demo"));
+      return options.forms ?? (options.entries?.length ? [post()] : []);
+    }
+    if (filter.includes("run.googleapis.com/requests")) {
+      fields("timestamp,resource.labels.revision_name");
+      const from = Date.parse(filter.match(/timestamp >= "([^"]+)"/)[1]);
+      const rows = Array.from({ length: 24 }, (_, i) => ({
+        timestamp: at(from + i * hour), resource: resource(options.revision),
+      }));
+      if (rows[0].timestamp.startsWith(options.gap)) rows.splice(8, 1);
+      return options.requestRows ?? rows.concat(options.extraRevision && from === start
+        ? [{ timestamp: at(start), resource: resource(options.extraRevision) }] : []);
+    }
+    if (filter.includes("run.googleapis.com/stdout")) {
+      fields("timestamp,resource.labels.revision_name,jsonPayload.event");
+      assert.ok(filter.includes("channel_inquiry_heartbeat") && filter.includes("demo_non_channel_accepted"));
+      return options.signals ?? (options.noStdout ? [] :
+        Array.from({ length: 168 }, (_, i) => marker(at(start + i * hour))).concat(options.extra || []));
+    }
+    fields("jsonPayload.event,jsonPayload.acceptedAt,jsonPayload.reference,resource.labels.revision_name");
+    assert.ok(args.includes("--freshness=30d") && !args.includes("--limit=1"));
+    assert.match(filter, /acceptedAt >= "2026-12-27T00:00:00.000Z" AND jsonPayload.acceptedAt < "2027-01-03T00:00:00.000Z"/);
+    return (options.entries ?? []).map(e => ({ resource: resource(), ...e }));
   };
 }
 
@@ -88,4 +121,80 @@ test("validate log-time matches before assigning receipts by acceptance week", (
   const entries = [logged("2026-12-26T23:59:59.999Z"), logged("2027-01-03T00:00:00.000Z"),
     { ...logged(event.acceptedAt), timestamp: "2027-01-03T00:00:00.001Z" }];
   assert.deepEqual(exportReceipts(period, now, query(entries)), [event]);
+});
+
+test("every UTC hour and every serving revision-hour needs independent evidence", () => {
+  const rejects = (options, code) => assert.throws(() => exportReceipts(period, now, cloud(options)), { code });
+  rejects({ requestRows: Array(50_001).fill({}) }, "REQUEST_COVERAGE");
+  rejects({ gap: "2026-12-30" }, "REQUEST_COVERAGE");
+  rejects({ requestRows: [{ timestamp: at(start - hour) }] }, "REQUEST_COVERAGE");
+  rejects({ signals: [marker(at(start))] }, "APPLICATION_COVERAGE");
+  rejects({ signals: [marker(at(start), "startup")] }, "APPLICATION_COVERAGE");
+  rejects({ extraRevision: "marketing-00041-def" }, "APPLICATION_COVERAGE");
+  rejects({ signals: Array(10_001).fill({}) }, "APPLICATION_COVERAGE");
+  const combined = { extraRevision: "marketing-00041-def",
+    extra: [marker(at(start), "channel_inquiry_heartbeat", "marketing-00041-def")] };
+  assert.deepEqual(exportReceipts(period, now, cloud(combined)), []);
+  for (const input of [{ start: "invalid", end: period.end }, { ...period, end: period.start },
+    { ...period, end: "2026-12-29" }]) assert.throws(() => exportReceipts(input, now, cloud()), /window/);
+  assert.throws(() => exportReceipts(period, Date.parse(period.end) + hour - 1, cloud()), /window/);
+});
+
+test("legacy releases can certify quiet traffic only with complete request coverage", () => {
+  const options = { revision: "marketing-00039-abc", noStdout: true };
+  assert.deepEqual(exportReceipts(period, now, cloud(options)), []);
+  for (const change of [{ gap: "2026-12-28" }, { failure: true }, { forms: [post()] },
+    { entries: [{ jsonPayload: event }] }, { revision: "marketing-00040-new" }]) {
+    assert.throws(() => exportReceipts(period, now, cloud({ ...options, ...change })));
+  }
+});
+
+test("reconcile every successful POST including anonymous demos and duplicate deliveries", () => {
+  const entry = { jsonPayload: event };
+  const other = marker(at(start + hour), "demo_non_channel_accepted");
+  const read = options => exportReceipts(period, now, cloud(options));
+  assert.deepEqual(read({ forms: [post(other.timestamp)], extra: [other] }), []);
+  assert.deepEqual(read({ forms: [post(event.acceptedAt, 400)] }), []);
+  assert.deepEqual(read({ forms: [post(), post(other.timestamp)], extra: [other], entries: [entry, entry] }),
+    [event, event]);
+  for (const options of [{ forms: [post()] }, { forms: [post(event.acceptedAt, 500)] }, { extra: [other] },
+    { forms: [], entries: [entry] }, { forms: [post(), post()], entries: [entry, entry] },
+    { forms: [post(at(start + 2 * hour))], entries: [entry] }, { forms: Array(10_001).fill({}) }]) {
+    assert.throws(() => read(options), { code: "FORM_COVERAGE" });
+  }
+});
+
+test("separate previous UTC completions from submissions crossing midnight", () => {
+  const before = at(start - 5_000);
+  const midnight = { ...event, acceptedAt: at(start) };
+  const rows = forms => exportReceipts(period, now, cloud({ forms }));
+  assert.deepEqual(rows([post(before)]), []);
+  assert.throws(() => rows([post(before, 200, "invalid")]), { code: "FORM_COVERAGE" });
+  assert.throws(() => rows([post(before, 200, "6s")]), { code: "FORM_COVERAGE" });
+  assert.deepEqual(exportReceipts(period, now, cloud({
+    forms: [post(before, 200, "6s")], entries: [{ jsonPayload: midnight }],
+  })), [midnight]);
+});
+
+test("duplicate markers, mixed revisions and incompatible response times cannot hide lost receipts", () => {
+  const time = at(start + 120_000);
+  const other = marker(time, "demo_non_channel_accepted");
+  const mixed = "marketing-00041-abc";
+  const reject = options => assert.throws(() => exportReceipts(period, now, cloud(options)),
+    { code: "FORM_COVERAGE" });
+  reject({ forms: [post(at(start), 200, "0.05s"), post(time, 200, "0.05s")], extra: [other, other] });
+  reject({ forms: [post(at(start), 200, "0.05s")], extra: [other] });
+  reject({ forms: [post(time), post(time)], extra: [other, marker(at(start + 120_500), "demo_non_channel_accepted")] });
+  reject({ forms: [post(time)], extraRevision: mixed, extra: [
+    marker(at(start), "channel_inquiry_heartbeat", mixed), marker(time, "demo_non_channel_accepted", mixed),
+  ] });
+  // A quiet old release in the rollout hour cannot suppress a matched new-release submission.
+  assert.deepEqual(exportReceipts(period, now, cloud({ extraRevision: "marketing-00039-abc",
+    forms: [post(time)], extra: [other] })), []);
+});
+
+test("one missing pulse within an otherwise covered week leaves the whole week unavailable", () => {
+  const signals = Array.from({ length: 168 }, (_, h) => marker(at(start + h * hour)));
+  signals.splice(92, 1);
+  assert.throws(() => exportReceipts(period, now, cloud({ signals })), { code: "APPLICATION_COVERAGE" });
 });
