@@ -27,7 +27,7 @@ test("only accepted channel emails have a matching opaque receipt, with no conta
   await assert.rejects(deliverInquiry(contact, async () => { throw new Error("offline"); }, record));
   assert.equal(await deliverInquiry({ ...contact, interest: "Merchant" }, accept, record), true);
   assert.doesNotMatch(mails[0].text, /Inquiry reference/);
-  assert.deepEqual(events, []);
+  assert.deepEqual(events.splice(0), [{ event: "demo_non_channel_accepted" }]);
   await deliverInquiry(contact, accept, record);
   await deliverInquiry(contact, accept, record);
   assert.equal(events.length, 2);

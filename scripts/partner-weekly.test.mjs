@@ -176,3 +176,30 @@ test("stop before writing to a repository, a shared folder or a symlinked draft"
   assert.equal(cli.stdout, "");
   assert.ok(!cli.stderr.includes(root));
 });
+
+test("Sunday reports flag the missing source safely and never freeze a false zero", async t => {
+  const { root, fill, collect } = create(t);
+  const sunday = "2027-01-03";
+  fill(baseline);
+  await collect(baseline);
+  fill(sunday);
+  const file = join(root, "weeks", baseline, "inquiries.json");
+  let next = +at(sunday);
+  for (const [code, message] of [
+    ["APPLICATION_COVERAGE", "hourly application heartbeats"],
+    ["REQUEST_COVERAGE", "request logs for every UTC hour"],
+    ["FORM_COVERAGE", "reconcile demo submissions"],
+    ["RECEIPT_FAILURE", "failed or malformed"],
+  ]) {
+    const result = await collect(sunday, { now: new Date(next++), receipts() {
+      throw Object.assign(new Error("sensitive record"), { code, stdout: "sensitive record" });
+    } });
+    assert.ok(result.warnings.some(w => w.includes(message)));
+    assert.doesNotMatch(result.report, /sensitive record/);
+    assert.equal(existsSync(file), false);
+  }
+  const verified = await collect(sunday, { now: new Date(next), receipts: () => [] });
+  assert.deepEqual(verified.warnings, []);
+  assert.match(verified.report, /Received \| 0/);
+  assert.equal(existsSync(file), true);
+});

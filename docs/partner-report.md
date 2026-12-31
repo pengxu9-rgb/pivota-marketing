@@ -123,17 +123,11 @@ mkdir -p "$RECEIPT_DIR"
 
 After the mail provider accepts a **Channel partner** submission, the marketing service writes one structured receipt. Its opaque reference also appears in the internal email. No name, contact details, message, buyer identifier or credential belongs in these files. The existing browser event `contact_form_submit` remains useful for consented website measurement. Use server receipts for this report to avoid duplicates. Direct email inquiries are outside this measure.
 
-With read access to the marketing service's Cloud Logging records, export the three receipt fields. Allow for ingestion delay. Verify that the release was active and records are retained for the whole period. If coverage is missing, omit the file. An empty array means a verified week with no submissions.
+Run the [weekly collector](weekly-reporting.md#inquiry-coverage) on the private reporting host. It waits for ingestion, verifies routing and request coverage, and reconciles accepted form submissions with server events before it can create `inquiries.json`. A raw receipt query cannot establish a zero. Leave missing snapshots absent and retry the collector. An empty array represents a verified period with no accepted channel submissions.
 
-```bash
-set -euo pipefail
-gcloud logging read "resource.type=\"cloud_run_revision\" AND resource.labels.service_name=\"marketing\" AND jsonPayload.event=\"channel_inquiry_received\" AND jsonPayload.acceptedAt >= \"${WEEK}T00:00:00.000Z\" AND jsonPayload.acceptedAt < \"${END}T00:00:00.000Z\"" \
-  --project=pivota-prod --freshness=30d --format=json |
-  jq '[.[].jsonPayload | {event,reference,acceptedAt}]' > "$RECEIPT_DIR/inquiries.tmp"
-mv "$RECEIPT_DIR/inquiries.tmp" "$RECEIPT_DIR/inquiries.json"
-```
+The application emits a heartbeat on the first HTTP request per process per UTC hour. An accepted non-channel demo produces a separate anonymous marker. Neither event includes an inquiry reference or any contact fields. The report uses both for verification only. The retained receipt contains just the event name, opaque reference and acceptance time.
 
-For older cohorts, adjust the log window to cover the full week and check retention. Ask the partner owner to record the latest decision for each reviewed inquiry in `reviews.json` beside `inquiries.json`. Use the reference from the notification. For example, a review file with a fictitious reference looks like this.
+Ask the partner owner to record the latest decision for each reviewed inquiry in `reviews.json` beside `inquiries.json`. Use the reference from the notification. For example, a review file with a fictitious reference looks like this.
 
 ```json
 [{"reference":"81dac109-b6d0-4f15-9320-b8d57fb547aa","stage":"qualified"}]
